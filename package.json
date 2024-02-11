@@ -9,16 +9,28 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@planetscale/database": "^1.16.0",
+    "aws-amplify": "^6.0.15",
+    "dotenv": "^16.4.2",
+    "drizzle-orm": "^0.29.3",
+    "moment": "^2.30.1",
+    "next": "14.1.0",
     "react": "^18",
     "react-dom": "^18",
-    "next": "14.1.0"
+    "uuid": "^9.0.1"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@aws-amplify/backend": "^0.12.0",
+    "@aws-amplify/backend-cli": "^0.11.1",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "aws-cdk": "^2.126.0",
+    "aws-cdk-lib": "^2.126.0",
+    "constructs": "^10.3.0",
+    "drizzle-kit": "^0.20.14",
     "eslint": "^8",
-    "eslint-config-next": "14.1.0"
+    "eslint-config-next": "14.1.0",
+    "typescript": "^5.3.3"
   }
 }
