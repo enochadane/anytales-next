@@ -1,5 +1,4 @@
 import { timestamp, mysqlTable, varchar, json } from "drizzle-orm/mysql-core";
-import { sql } from "drizzle-orm";
 
 export const Users = mysqlTable("users", {
     uuid: varchar('uuid', { length: 48 }).primaryKey(),    
