@@ -30,6 +30,7 @@ export class StoryRepository {
         email: storyData['email'],
         style: storyData['style'],
         audioStyle: storyData['audioStyle'],
+        title: storyData['title'],
         createdAt: new Date(moment().toISOString()),
         updatedAt: new Date(moment().toISOString())        
     });
@@ -49,6 +50,14 @@ export class StoryRepository {
         });
     }
     return storyUuid;
+  }
+
+  getStoryList = async (email: any, page: any) => {
+    const limit = 20;
+    const sort = desc(Stories['createdAt']);
+    const storyResults = await this.db.select().from(Stories).where(eq(Stories['email'], email)).orderBy(sort).limit(limit).offset((page * limit));
+
+    return {"stories": storyResults};
   }
 
   getStoryInfo = async (storyUuid: any) => {

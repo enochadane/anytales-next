@@ -8,8 +8,19 @@ import { StoryRepository } from '@/repositories/StoryRepository';
 export const GET = async (req: NextRequest) => {
     console.log(req.nextUrl.searchParams);
     const storyDB = new StoryRepository();
-    const storyObj = await storyDB.getStoryInfo(req.nextUrl.searchParams.get('uuid'));
-  return NextResponse.json({ story:  storyObj}, { status: 200 });
+    let searchUuid = req.nextUrl.searchParams.get('uuid');
+    console.log(searchUuid);
+    let searchEmail = req.nextUrl.searchParams.get('email');
+    let page = req.nextUrl.searchParams.get('page');
+    if (searchUuid) {
+        const storyObj = await storyDB.getStoryInfo(searchUuid);
+        return NextResponse.json({ story:  storyObj}, { status: 200 });
+    } else if (searchEmail) {
+        const storyObj = await storyDB.getStoryList(searchEmail, page);
+        const stories = storyObj.stories;
+        return NextResponse.json({ stories }, { status: 200 });
+
+    }
 }
 
 export const PUT = async (req: Request) => {
