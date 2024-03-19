@@ -22,13 +22,13 @@ export class StoryRepository {
     const storyUuid = uuidv4();
     const result = await this.db.insert(Stories).values({
         uuid: storyUuid,
-        childName: storyData['Child Name'],
-        gender: storyData['Gender'],
-        age: storyData['Age'],
-        parentGoal: storyData['Parent\'s Goal'],
-        prompt: storyData['Provide a brief story description'],
-        email: storyData['Email Address to send to'],
-        style: storyData['Style'],
+        childName: storyData['childName'],
+        gender: storyData['gender'],
+        age: storyData['age'],
+        parentGoal: storyData['parentGoal'],
+        prompt: storyData['prompt'],
+        email: storyData['email'],
+        style: storyData['style'],
         createdAt: new Date(moment().toISOString()),
         updatedAt: new Date(moment().toISOString())        
     });
