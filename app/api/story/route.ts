@@ -11,7 +11,8 @@ export const GET = async (req: NextRequest) => {
     let searchUuid = req.nextUrl.searchParams.get('uuid');
     console.log(searchUuid);
     let searchEmail = req.nextUrl.searchParams.get('email');
-    let page = req.nextUrl.searchParams.get('page');
+    let page = parseInt(req.nextUrl.searchParams.get('page') as string, 10);
+    if (!page) page = 0;
     if (searchUuid) {
         const storyObj = await storyDB.getStoryInfo(searchUuid);
         return NextResponse.json({ story:  storyObj}, { status: 200 });
