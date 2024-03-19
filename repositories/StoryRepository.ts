@@ -29,6 +29,7 @@ export class StoryRepository {
         prompt: storyData['prompt'],
         email: storyData['email'],
         style: storyData['style'],
+        audioStyle: storyData['audioStyle'],
         createdAt: new Date(moment().toISOString()),
         updatedAt: new Date(moment().toISOString())        
     });

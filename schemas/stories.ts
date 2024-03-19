@@ -9,6 +9,7 @@ export const Stories = mysqlTable("stories", {
     prompt: text('prompt'),
     email: varchar('email', {length: 255}),
     style: varchar('style', {length: 255}),
+    audioStyle: varchar('audioStyle', {length: 255}),
     createdAt: timestamp('createdAt'),
     updatedAt: timestamp('updatedAt')
 });
