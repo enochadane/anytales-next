@@ -1,6 +1,6 @@
 import { Stories } from "@/schemas/stories";
 import { Pages } from "@/schemas/pages";
-import { eq, desc, isNull, inArray, and} from "drizzle-orm";
+import { eq, asc, and, gte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/planetscale-serverless";
 import { connect } from "@planetscale/database";
 import moment from 'moment';
@@ -52,12 +52,18 @@ export class StoryRepository {
     return storyUuid;
   }
 
-  getStoryList = async (email: any, page: any) => {
+  getStoryList = async (email: any, timestamp: any) => {
     const limit = 20;
-    const sort = desc(Stories['createdAt']);
-    const storyResults = await this.db.select().from(Stories).where(eq(Stories['email'], email)).orderBy(sort).limit(limit).offset((page * limit));
+    const sort = asc(Stories['createdAt']);
+    const storyResults = await this.db.select().from(Stories).where(and(eq(Stories['email'], email), gte(Stories['createdAt'], new Date(timestamp)))).orderBy(sort).limit(limit);
 
-    return {"stories": storyResults};
+    let processedStoryResults = <any>[];
+    for (const storyInd in storyResults) {
+      const pageResults = await this.db.select().from(Pages).where((eq(Pages['storyUuid'], storyResults[storyInd].uuid))).orderBy(Pages['pageNum']);
+      processedStoryResults.push({story: storyResults[storyInd], pages: pageResults});
+    }
+
+    return {"stories": processedStoryResults};
   }
 
   getStoryInfo = async (storyUuid: any) => {

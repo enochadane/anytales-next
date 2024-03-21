@@ -11,13 +11,13 @@ export const GET = async (req: NextRequest) => {
     let searchUuid = req.nextUrl.searchParams.get('uuid');
     console.log(searchUuid);
     let searchEmail = req.nextUrl.searchParams.get('email');
-    let page = parseInt(req.nextUrl.searchParams.get('page') as string, 10);
-    if (!page) page = 0;
+    let timestamp = req.nextUrl.searchParams.get('timestamp');
+    if (!timestamp) timestamp = '2024-01-01 00:00:00';
     if (searchUuid) {
         const storyObj = await storyDB.getStoryInfo(searchUuid);
         return NextResponse.json({ story:  storyObj}, { status: 200 });
     } else if (searchEmail) {
-        const storyObj = await storyDB.getStoryList(searchEmail, page);
+        const storyObj = await storyDB.getStoryList(searchEmail, timestamp);
         const stories = storyObj.stories;
         return NextResponse.json({ stories }, { status: 200 });
 
