@@ -1,6 +1,6 @@
 import { Stories } from "@/schemas/stories";
 import { Pages } from "@/schemas/pages";
-import { eq, asc, and, gte } from "drizzle-orm";
+import { eq, asc, and, gt } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/planetscale-serverless";
 import { connect } from "@planetscale/database";
 import moment from 'moment';
@@ -55,7 +55,7 @@ export class StoryRepository {
   getStoryList = async (email: any, timestamp: any) => {
     const limit = 20;
     const sort = asc(Stories['createdAt']);
-    const storyResults = await this.db.select().from(Stories).where(and(eq(Stories['email'], email), gte(Stories['createdAt'], new Date(timestamp)))).orderBy(sort).limit(limit);
+    const storyResults = await this.db.select().from(Stories).where(and(eq(Stories['email'], email), gt(Stories['createdAt'], new Date(timestamp)))).orderBy(sort).limit(limit);
 
     let processedStoryResults = <any>[];
     for (const storyInd in storyResults) {
