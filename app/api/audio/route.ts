@@ -1,0 +1,59 @@
+import { NextResponse } from "next/server";
+import { type NextRequest } from "next/server";
+import OpenAI from "openai";
+const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+
+import { StoryRepository } from "@/repositories/StoryRepository";
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_TOKEN });
+
+const s3Bucket = new S3Client({
+  region: "us-west-2",
+  credentials: {
+    accessKeyId: process.env.S3_ACCESS_KEY_ID,
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+  },
+});
+
+// To handle a GET request to /api
+export const GET = async (req: NextRequest) => {
+  console.log(req.nextUrl.searchParams);
+  const storyDB = new StoryRepository();
+  let searchUuid = req.nextUrl.searchParams.get("uuid");
+  console.log(searchUuid);
+  if (searchUuid) {
+    const storyObj = await storyDB.getStoryInfo(searchUuid);
+    const audioStyle = storyObj.story[0]["audioStyle"];
+    let openAiStyle;
+    if (audioStyle == "Cori") openAiStyle = "shimmer";
+    else if (audioStyle == "Clay") openAiStyle = "fable";
+    else if (audioStyle == "Cali") openAiStyle = "nova";
+
+    for (const pageInd in storyObj.pages) {
+      const mp3 = await openai.audio.speech.create({
+        model: "tts-1",
+        voice: <any>openAiStyle,
+        input: storyObj.pages[pageInd]["pageText"],
+      });
+      const buffer = Buffer.from(await mp3.arrayBuffer());
+
+      const s3data = new PutObjectCommand({
+        Bucket: "anytalesdev-stories",
+        Key: `${searchUuid}/page${storyObj.pages[pageInd].pageNum}.mp3`,
+        Body: buffer,
+        ContentEncoding: "base64",
+      });
+      // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
+      // console.log(s3data)
+      try {
+        await s3Bucket.send(s3data);
+        // console.log('Response obtained', data)
+      } catch (err) {
+        console.error("Error in uploading to S3 bucket", err);
+        throw err;
+      }
+    }
+
+    return NextResponse.json({ story: storyObj }, { status: 200 });
+  }
+};
