@@ -6,6 +6,8 @@ import { drizzle } from "drizzle-orm/neon-http";
 import moment from "moment";
 import { v4 as uuidv4 } from "uuid";
 
+console.log("Repository");
+console.log(process.env);
 const connection = neon(process.env.POSTGRES_DB_URL as string);
 
 export class StoryRepository {
