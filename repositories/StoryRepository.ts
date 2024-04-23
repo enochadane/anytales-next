@@ -1,16 +1,12 @@
 import { Stories } from "@/schemas/stories";
 import { Pages } from "@/schemas/pages";
 import { eq, asc, and, gt } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/planetscale-serverless";
-import { connect } from "@planetscale/database";
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
 import moment from "moment";
 import { v4 as uuidv4 } from "uuid";
 
-const connection = connect({
-  host: process.env["DATABASE_HOST"],
-  username: process.env["DATABASE_USERNAME"],
-  password: process.env["DATABASE_PASSWORD"],
-});
+const connection = neon(process.env.POSTGRES_DB_URL as string);
 
 export class StoryRepository {
   db: any;

@@ -1,13 +1,20 @@
-import { timestamp, mysqlTable, varchar, text, int } from "drizzle-orm/mysql-core";
+import {
+  uuid,
+  varchar,
+  text,
+  pgTable,
+  integer,
+  timestamp,
+} from "drizzle-orm/pg-core";
 
-export const Pages = mysqlTable("pages", {
-    uuid: varchar('uuid', { length: 48 }).primaryKey(),    
-    storyUuid: varchar('storyUuid', {length: 48}),
-    pageNum: int('pageNum'),
-    imgUrl: varchar('imgUrl', {length: 255}),
-    imagePrompt: text('imagePrompt'),
-    pageText: text('pageText'),
-    title: text('title'),
-    createdAt: timestamp('createdAt'),
-    updatedAt: timestamp('updatedAt')
+export const Pages = pgTable("pages", {
+  uuid: uuid("uuid").defaultRandom().primaryKey(),
+  storyUuid: uuid("storyUuid"),
+  pageNum: integer("pageNum"),
+  imgUrl: varchar("imgUrl"),
+  imagePrompt: text("imagePrompt"),
+  pageText: text("pageText"),
+  title: text("title"),
+  createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
+  updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
 });

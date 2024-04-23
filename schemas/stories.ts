@@ -1,16 +1,24 @@
-import { timestamp, mysqlTable, varchar, text, int, boolean, double } from "drizzle-orm/mysql-core";
+//import { timestamp, mysqlTable, varchar, text, int, boolean, double } from "drizzle-orm/mysql-core";
+import {
+  uuid,
+  varchar,
+  text,
+  pgTable,
+  timestamp,
+  doublePrecision,
+} from "drizzle-orm/pg-core";
 
-export const Stories = mysqlTable("stories", {
-    uuid: varchar('uuid', { length: 48 }).primaryKey(),    
-    childName: varchar('childName', {length: 255}),
-    gender: varchar('gender', {length: 255}),
-    age: double('age'),
-    parentGoal: text('parentGoal'),
-    prompt: text('prompt'),
-    email: varchar('email', {length: 255}),
-    style: varchar('style', {length: 255}),
-    audioStyle: varchar('audioStyle', {length: 255}),
-    title: varchar('title', {length: 255}),
-    createdAt: timestamp('createdAt'),
-    updatedAt: timestamp('updatedAt')
+export const Stories = pgTable("stories", {
+  uuid: uuid("uuid").defaultRandom().primaryKey(),
+  childName: varchar("childName", { length: 255 }),
+  gender: varchar("gender", { length: 255 }),
+  age: doublePrecision("age"),
+  parentGoal: text("parentGoal"),
+  prompt: text("prompt"),
+  email: varchar("email", { length: 255 }),
+  style: varchar("style", { length: 255 }),
+  audioStyle: varchar("audioStyle", { length: 255 }),
+  title: varchar("title", { length: 255 }),
+  createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
+  updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
 });
