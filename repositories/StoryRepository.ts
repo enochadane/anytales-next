@@ -16,9 +16,11 @@ export class StoryRepository {
     this.db = drizzle(connection);
   }
 
-  addStory = async (storyData: any, pages: any) => {
+  addStory = async (storyData: any, pages: any, errors: any) => {
     let storyUuid = storyData["uuid"];
     if (!storyUuid) storyUuid = uuidv4();
+    console.log(errors);
+    console.log(pages);
     const result = await this.db.insert(Stories).values({
       uuid: storyUuid,
       childName: storyData["childName"],
@@ -33,7 +35,6 @@ export class StoryRepository {
       createdAt: new Date(moment().toISOString()),
       updatedAt: new Date(moment().toISOString()),
     });
-    console.log(pages);
     for (const pageInd in pages) {
       let page = pages[pageInd];
       await this.db.insert(Pages).values({
