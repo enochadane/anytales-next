@@ -28,6 +28,7 @@ export const PUT = async (req: Request) => {
   const data = await req.json();
   console.log("PUT");
   console.log(process.env);
+  console.log(data);
   const storyUuid = await storyDB.addStory(data.story, data.pages);
   return NextResponse.json(
     { message: "success", storyUuid: storyUuid },
