@@ -69,6 +69,7 @@ export const GET = async (req: NextRequest) => {
     else if (audioStyle == "Clay") openAiStyle = "fable";
     else openAiStyle = "nova";
 
+    await storyDB.setAudioInProgress(searchUuid);
     //console.log(storyObj);
     ///*
     try {
