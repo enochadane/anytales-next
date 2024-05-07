@@ -22,6 +22,33 @@ export const POST = async (req: NextRequest) => {
   const data = await req.formData();
   console.log(data);
 
+  const storyUuid = data.get("storyUuid");
+  const pageNum = data.get("pageNum");
+  const file = data.get("file");
+
+  console.log(`UUID: ${storyUuid}`);
+  console.log(`pageNum: ${pageNum}`);
+  console.log(file);
+  //const buffer = Buffer.from(await mp3.arrayBuffer());
+
+  /*
+  const s3data = new PutObjectCommand({
+    Bucket: "anytalesdev-stories",
+    Key: `${storyUuid}/page${pageNum}.mp3`,
+    Body: buffer,
+    ContentEncoding: "base64",
+  });
+  // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
+  // console.log(s3data)
+  try {
+    await s3Bucket.send(s3data);
+    // console.log('Response obtained', data)
+  } catch (err) {
+    console.error("Error in uploading to S3 bucket", err);
+    throw err;
+  }
+  */
+
   return NextResponse.json({ status: "Done" }, { status: 200 });
 };
 
