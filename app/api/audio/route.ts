@@ -31,11 +31,11 @@ export const POST = async (req: NextRequest) => {
   console.log(file);
   //const buffer = Buffer.from(!file);
 
-  /*
+  ///*
   const s3data = new PutObjectCommand({
     Bucket: "anytalesdev-stories",
     Key: `${storyUuid}/page${pageNum}.mp3`,
-    Body: buffer,
+    Body: file,
     ContentEncoding: "base64",
   });
   // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
@@ -47,7 +47,7 @@ export const POST = async (req: NextRequest) => {
     console.error("Error in uploading to S3 bucket", err);
     throw err;
   }
-  */
+  //*/
 
   return NextResponse.json({ status: "Done" }, { status: 200 });
 };
