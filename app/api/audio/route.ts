@@ -4,7 +4,8 @@ import OpenAI from "openai";
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 
 import { StoryRepository } from "@/repositories/StoryRepository";
-
+console.log(process.env);
+console.log(process.env.OPENAI_TOKEN);
 const openai = new OpenAI({ apiKey: process.env.OPENAI_TOKEN });
 
 const s3Bucket = new S3Client({
@@ -23,16 +24,20 @@ export const GET = async (req: NextRequest) => {
   console.log(searchUuid);
   if (searchUuid) {
     const storyObj = await storyDB.getStoryInfo(searchUuid);
+
+    console.log(storyObj);
+
     const audioStyle = storyObj.story[0]["audioStyle"];
-    let openAiStyle;
+    let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
+
     if (audioStyle == "Cori") openAiStyle = "shimmer";
     else if (audioStyle == "Clay") openAiStyle = "fable";
-    else if (audioStyle == "Cali") openAiStyle = "nova";
+    else openAiStyle = "nova";
 
     for (const pageInd in storyObj.pages) {
       const mp3 = await openai.audio.speech.create({
         model: "tts-1",
-        voice: <any>openAiStyle,
+        voice: openAiStyle,
         input: storyObj.pages[pageInd]["pageText"],
       });
       const buffer = Buffer.from(await mp3.arrayBuffer());
