@@ -62,25 +62,30 @@ export const GET = async (req: NextRequest) => {
   if (searchUuid) {
     const storyObj = await storyDB.getStoryInfo(searchUuid);
 
+    let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
+
+    const audioStyle = storyObj.story[0]["audioStyle"];
+    if (audioStyle == "Cori") openAiStyle = "shimmer";
+    else if (audioStyle == "Clay") openAiStyle = "fable";
+    else openAiStyle = "nova";
+
     //console.log(storyObj);
-    /*
+    ///*
     fetch("https://n8n.tools.wocketship.com/webhook-test/audio", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ story: storyObj.story[0], pages: storyObj.pages }),
+      body: JSON.stringify({
+        story: storyObj.story[0],
+        pages: storyObj.pages,
+        audioStyle: openAiStyle,
+      }),
     });
-    */
+    //*/
 
-    ///*
+    /*
 
-    const audioStyle = storyObj.story[0]["audioStyle"];
-    let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
-
-    if (audioStyle == "Cori") openAiStyle = "shimmer";
-    else if (audioStyle == "Clay") openAiStyle = "fable";
-    else openAiStyle = "nova";
 
     let audioPromises = new Array();
 
