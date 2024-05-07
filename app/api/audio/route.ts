@@ -27,6 +27,16 @@ export const GET = async (req: NextRequest) => {
 
     console.log(storyObj);
 
+    fetch("https://n8n.tools.wocketship.com/webhook-test/audio", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ story: storyObj.story[0], pages: storyObj.pages }),
+    });
+
+    /*
+
     const audioStyle = storyObj.story[0]["audioStyle"];
     let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
 
@@ -58,6 +68,7 @@ export const GET = async (req: NextRequest) => {
         throw err;
       }
     }
+    */
 
     return NextResponse.json({ story: storyObj }, { status: 200 });
   }
