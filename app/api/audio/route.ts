@@ -24,12 +24,12 @@ export const POST = async (req: NextRequest) => {
 
   const storyUuid = data.get("storyUuid");
   const pageNum = data.get("pageNum");
-  const file = data.get("file");
+  const file = data.get("audioFile");
 
   console.log(`UUID: ${storyUuid}`);
   console.log(`pageNum: ${pageNum}`);
   console.log(file);
-  //const buffer = Buffer.from(await mp3.arrayBuffer());
+  //const buffer = Buffer.from(!file);
 
   /*
   const s3data = new PutObjectCommand({
