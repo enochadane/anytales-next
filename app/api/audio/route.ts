@@ -72,7 +72,7 @@ export const GET = async (req: NextRequest) => {
     //console.log(storyObj);
     ///*
     try {
-      fetch("https://n8n.tools.wocketship.com/webhook-test/audio", {
+      await fetch("https://n8n.tools.wocketship.com/webhook-test/audio", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
