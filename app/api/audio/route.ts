@@ -19,6 +19,7 @@ export const PATCH = async (req: NextRequest) => {
 
   const storyDB = new StoryRepository();
   await storyDB.setAudioCompleted(data.storyUuid);
+  return NextResponse.json({ status: "Done" }, { status: 200 });
 };
 
 export const POST = async (req: NextRequest) => {
