@@ -87,7 +87,7 @@ export class StoryRepository {
   setAudioInProgress = async (storyUuid: any) => {
     await this.db
       .update(Stories)
-      .set({ audioStatus: "inprogress" })
+      .set({ audiostatus: "inprogress" })
       .where(eq(Stories.uuid, storyUuid));
   };
 
