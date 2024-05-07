@@ -71,17 +71,22 @@ export const GET = async (req: NextRequest) => {
 
     //console.log(storyObj);
     ///*
-    fetch("https://n8n.tools.wocketship.com/webhook-test/audio", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        story: storyObj.story[0],
-        pages: storyObj.pages,
-        audioStyle: openAiStyle,
-      }),
-    });
+    try {
+      fetch("https://n8n.tools.wocketship.com/webhook-test/audio", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          story: storyObj.story[0],
+          pages: storyObj.pages,
+          audioStyle: openAiStyle,
+        }),
+      });
+    } catch (err) {
+      console.error("Error fetching", err);
+      //throw err;
+    }
     //*/
 
     /*
