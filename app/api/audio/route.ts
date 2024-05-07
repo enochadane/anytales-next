@@ -17,10 +17,12 @@ const s3Bucket = new S3Client({
 });
 
 export const POST = async (req: NextRequest) => {
-  console.log("POST response");
+  console.log("POST response w/ FormData");
   console.log(req);
-  const data = await req.json();
+  const data = await req.formData();
   console.log(data);
+
+  return NextResponse.json({ status: "Done" }, { status: 200 });
 };
 
 // To handle a GET request to /api
