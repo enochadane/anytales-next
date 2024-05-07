@@ -84,6 +84,13 @@ export class StoryRepository {
     return { stories: processedStoryResults };
   };
 
+  setAudioInProgress = async (storyUuid: any) => {
+    await this.db
+      .update(Stories)
+      .set({ audioStatus: "inprogress" })
+      .where(eq(Stories.uuid, storyUuid));
+  };
+
   getStoryInfo = async (storyUuid: any) => {
     const storyResults = await this.db
       .select()

@@ -18,6 +18,7 @@ export const Stories = pgTable("stories", {
   email: varchar("email", { length: 255 }),
   style: varchar("style", { length: 255 }),
   audioStyle: varchar("audioStyle", { length: 255 }),
+  audioStatus: varchar("audioStatus", { length: 100 }),
   title: varchar("title", { length: 255 }),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
