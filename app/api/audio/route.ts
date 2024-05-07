@@ -24,18 +24,19 @@ export const POST = async (req: NextRequest) => {
 
   const storyUuid = data.get("storyUuid");
   const pageNum = data.get("pageNum");
-  const file = data.get("audioFile");
+  const file = data.get("audioFile") as File;
 
   console.log(`UUID: ${storyUuid}`);
   console.log(`pageNum: ${pageNum}`);
   console.log(file);
-  //const buffer = Buffer.from(!file);
+  const fileBuffer = await file.arrayBuffer();
+  const buffer = Buffer.from(fileBuffer);
 
   ///*
   const s3data = new PutObjectCommand({
     Bucket: "anytalesdev-stories",
     Key: `${storyUuid}/page${pageNum}.mp3`,
-    Body: file,
+    Body: buffer,
     ContentEncoding: "base64",
   });
   // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
