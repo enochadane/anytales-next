@@ -64,7 +64,13 @@ export const GET = async (req: NextRequest) => {
     }
 
     let audioData = await Promise.all(audioPromises);
+    console.log("Finished promises");
     console.log(audioData);
+    audioData.forEach((data, ind) => {
+      const buffer = Buffer.from(data.arrayBuffer());
+      console.log(`Buffer Data ${ind}`);
+      console.log(buffer);
+    });
     /*
       const buffer = Buffer.from(await mp3.arrayBuffer());
 
