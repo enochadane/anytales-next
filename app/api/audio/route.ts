@@ -17,9 +17,10 @@ const s3Bucket = new S3Client({
 });
 
 export const POST = async (req: NextRequest) => {
-  const data = await req.json();
   console.log("POST response");
-  console.log(data);
+  console.log(req);
+  //const data = await req.json();
+  //console.log(data);
 };
 
 // To handle a GET request to /api
@@ -63,7 +64,11 @@ export const GET = async (req: NextRequest) => {
       );
     }
 
-    let audioData = await Promise.all(audioPromises);
+    await Promise.all(audioPromises).then((audioData) => {
+      console.log("Finished Promises");
+      console.log(audioData);
+    });
+    /*
     console.log("Finished promises");
     console.log(audioData);
     audioData.forEach((data, ind) => {
@@ -72,6 +77,7 @@ export const GET = async (req: NextRequest) => {
       //const buffer = Buffer.from(data.arrayBuffer());
       //console.log(buffer);
     });
+    */
     /*
       const buffer = Buffer.from(await mp3.arrayBuffer());
 
