@@ -31,8 +31,8 @@ export const GET = async (req: NextRequest) => {
   if (searchUuid) {
     const storyObj = await storyDB.getStoryInfo(searchUuid);
 
-    console.log(storyObj);
-
+    //console.log(storyObj);
+    /*
     fetch("https://n8n.tools.wocketship.com/webhook-test/audio", {
       method: "POST",
       headers: {
@@ -40,8 +40,9 @@ export const GET = async (req: NextRequest) => {
       },
       body: JSON.stringify({ story: storyObj.story[0], pages: storyObj.pages }),
     });
+    */
 
-    /*
+    ///*
 
     const audioStyle = storyObj.story[0]["audioStyle"];
     let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
@@ -50,12 +51,21 @@ export const GET = async (req: NextRequest) => {
     else if (audioStyle == "Clay") openAiStyle = "fable";
     else openAiStyle = "nova";
 
+    let audioPromises = new Array();
+
     for (const pageInd in storyObj.pages) {
-      const mp3 = await openai.audio.speech.create({
-        model: "tts-1",
-        voice: openAiStyle,
-        input: storyObj.pages[pageInd]["pageText"],
-      });
+      audioPromises.push(
+        openai.audio.speech.create({
+          model: "tts-1",
+          voice: openAiStyle,
+          input: storyObj.pages[pageInd]["pageText"],
+        })
+      );
+    }
+
+    let audioData = await Promise.all(audioPromises);
+    console.log(audioData);
+    /*
       const buffer = Buffer.from(await mp3.arrayBuffer());
 
       const s3data = new PutObjectCommand({
