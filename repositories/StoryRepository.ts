@@ -6,8 +6,6 @@ import { drizzle } from "drizzle-orm/neon-http";
 import moment from "moment";
 import { v4 as uuidv4 } from "uuid";
 
-console.log("Repository");
-console.log(process.env);
 const connection = neon(process.env.POSTGRES_DB_URL as string);
 
 export class StoryRepository {
@@ -88,6 +86,13 @@ export class StoryRepository {
     await this.db
       .update(Stories)
       .set({ audiostatus: "inprogress" })
+      .where(eq(Stories.uuid, storyUuid));
+  };
+
+  setAudioCompleted = async (storyUuid: any) => {
+    await this.db
+      .update(Stories)
+      .set({ audiostatus: "complete" })
       .where(eq(Stories.uuid, storyUuid));
   };
 

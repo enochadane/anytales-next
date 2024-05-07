@@ -4,8 +4,6 @@ import OpenAI from "openai";
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 
 import { StoryRepository } from "@/repositories/StoryRepository";
-console.log(process.env);
-console.log(process.env.OPENAI_TOKEN);
 const openai = new OpenAI({ apiKey: process.env.OPENAI_TOKEN });
 
 const s3Bucket = new S3Client({
@@ -16,19 +14,19 @@ const s3Bucket = new S3Client({
   },
 });
 
-export const POST = async (req: NextRequest) => {
-  console.log("POST response w/ FormData");
-  console.log(req);
-  const data = await req.formData();
-  console.log(data);
+export const PATCH = async (req: NextRequest) => {
+  const data = await req.json();
 
+  const storyDB = new StoryRepository();
+  await storyDB.setAudioCompleted(data.storyUuid);
+};
+
+export const POST = async (req: NextRequest) => {
+  const data = await req.formData();
   const storyUuid = data.get("storyUuid");
   const pageNum = data.get("pageNum");
   const file = data.get("audioFile") as File;
 
-  console.log(`UUID: ${storyUuid}`);
-  console.log(`pageNum: ${pageNum}`);
-  console.log(file);
   const fileBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(fileBuffer);
 
