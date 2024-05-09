@@ -1,12 +1,10 @@
 import { NextResponse } from "next/server";
-import { type NextRequest } from "next/server";
 import { StoryRepository } from "@/repositories/StoryRepository";
 
-export const POST = async (req: NextRequest) => {
-  console.log(req.nextUrl.searchParams);
-  console.log(req.nextUrl);
+export const POST = async ({ params }: { params: { storyUuid: string } }) => {
   const storyDB = new StoryRepository();
-  let searchUuid = req.nextUrl.searchParams.get("uuid");
+  let searchUuid = params.storyUuid;
+  console.log(params);
   console.log(searchUuid);
   if (searchUuid) {
     const storyObj = await storyDB.getStoryInfo(searchUuid);
