@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { type NextRequest } from "next/server";
 import OpenAI from "openai";
-const { getAudioDurationInSeconds } = require("get-audio-duration");
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+const mp3Duration = require("mp3-duration");
 
 import { StoryRepository } from "@/repositories/StoryRepository";
 const openai = new OpenAI({ apiKey: process.env.OPENAI_TOKEN });
@@ -32,8 +32,10 @@ export const POST = async (req: NextRequest) => {
   const fileBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(fileBuffer);
 
-  const audioLength = await getAudioDurationInSeconds(buffer);
-  console.log(audioLength);
+  mp3Duration(buffer, function (err: any, duration: any) {
+    if (err) return console.log(err.message);
+    console.log("Your file is " + duration + " seconds long");
+  });
 
   ///*
   const s3data = new PutObjectCommand({

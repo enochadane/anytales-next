@@ -1,0 +1,1 @@
+ALTER TABLE `stories` ADD `audioStyle` varchar(255);
