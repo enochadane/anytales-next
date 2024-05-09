@@ -28,13 +28,14 @@ export const POST = async (req: NextRequest) => {
   const storyUuid = data.get("storyUuid");
   const pageNum = data.get("pageNum");
   const file = data.get("audioFile") as File;
-
+  const storyDB = new StoryRepository();
   const fileBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(fileBuffer);
 
-  mp3Duration(buffer, function (err: any, duration: any) {
-    if (err) return console.log(err.message);
-    console.log("Your file is " + duration + " seconds long");
+  mp3Duration(buffer, function (err: any, duration: number) {
+    //if (err) return console.log(err.message);
+    //console.log("Your file is " + duration + " seconds long");
+    storyDB.addAudioLength(storyUuid as string, duration);
   });
 
   ///*

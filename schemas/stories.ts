@@ -19,6 +19,7 @@ export const Stories = pgTable("stories", {
   style: varchar("style", { length: 255 }),
   audioStyle: varchar("audioStyle", { length: 255 }),
   audiostatus: varchar("audiostatus", { length: 100 }),
+  audiolength: doublePrecision("audiolength"),
   title: varchar("title", { length: 255 }),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),

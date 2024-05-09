@@ -1,6 +1,6 @@
 import { Stories } from "@/schemas/stories";
 import { Pages } from "@/schemas/pages";
-import { eq, asc, and, gt } from "drizzle-orm";
+import { eq, asc, and, gt, sql } from "drizzle-orm";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import moment from "moment";
@@ -13,6 +13,13 @@ export class StoryRepository {
   constructor() {
     this.db = drizzle(connection);
   }
+
+  addAudioLength = async (storyUuid: string, seconds: number) => {
+    await this.db
+      .update(Stories)
+      .set({ audiolength: sql`${Stories.audiolength} + ${seconds}` })
+      .where(eq(Stories.uuid, storyUuid));
+  };
 
   addStory = async (storyData: any, pages: any, errors: any) => {
     let storyUuid = storyData["uuid"];
