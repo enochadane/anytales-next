@@ -10,6 +10,7 @@ export const POST = async (
   console.log(params);
   console.log(searchUuid);
   if (searchUuid) {
+    await storyDB.setAudioInProgress(searchUuid);
     const storyObj = await storyDB.getStoryInfo(searchUuid);
 
     let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
@@ -18,7 +19,6 @@ export const POST = async (
     if (audioStyle == "Cori") openAiStyle = "shimmer";
     else if (audioStyle == "Clay") openAiStyle = "fable";
     else openAiStyle = "nova";
-    await storyDB.setAudioInProgress(searchUuid);
 
     try {
       await fetch("https://n8n.tools.wocketship.com/webhook/audio", {
