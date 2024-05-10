@@ -21,12 +21,12 @@ export class StoryRepository {
   ) => {
     await this.db
       .update(Stories)
-      .set({ audiolength: sql`${Stories.audioLength} + ${seconds}` })
+      .set({ audioLength: sql`${Stories.audioLength} + ${seconds}` })
       .where(eq(Stories.uuid, storyUuid));
 
     await this.db
       .update(Pages)
-      .set({ audiolength: seconds })
+      .set({ audioLength: seconds })
       .where(
         and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum + 1))
       );
@@ -103,14 +103,14 @@ export class StoryRepository {
   setAudioInProgress = async (storyUuid: any) => {
     await this.db
       .update(Stories)
-      .set({ audiostatus: "inprogress" })
+      .set({ audioStatus: "inprogress" })
       .where(eq(Stories.uuid, storyUuid));
   };
 
   setAudioCompleted = async (storyUuid: any) => {
     await this.db
       .update(Stories)
-      .set({ audiostatus: "complete" })
+      .set({ audioStatus: "complete" })
       .where(eq(Stories.uuid, storyUuid));
   };
 
