@@ -105,6 +105,10 @@ export class StoryRepository {
       .update(Stories)
       .set({ audioStatus: "inprogress" })
       .where(eq(Stories.uuid, storyUuid));
+    await this.db
+      .update(Stories)
+      .set({ audioLength: 0 })
+      .where(eq(Stories.uuid, storyUuid));
   };
 
   setAudioCompleted = async (storyUuid: any) => {
