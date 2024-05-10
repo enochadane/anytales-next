@@ -7,35 +7,38 @@ export const POST = async (
 ) => {
   const storyDB = new StoryRepository();
   let searchUuid = params.storyUuid;
-  const storyObj = await storyDB.getStoryInfo(searchUuid);
-  //if (storyObj) {
-  let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
+  console.log(params);
+  console.log(searchUuid);
+  if (searchUuid) {
+    const storyObj = await storyDB.getStoryInfo(searchUuid);
 
-  const audioStyle = storyObj.story[0]["audioStyle"];
-  if (audioStyle == "Cori") openAiStyle = "shimmer";
-  else if (audioStyle == "Clay") openAiStyle = "fable";
-  else openAiStyle = "nova";
-  await storyDB.setAudioInProgress(searchUuid);
+    let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
 
-  try {
-    await fetch("https://n8n.tools.wocketship.com/webhook/audio", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        story: storyObj.story[0],
-        pages: storyObj.pages,
-        audioStyle: openAiStyle,
-      }),
-    });
-  } catch (err) {
-    console.error("Error fetching", err);
+    const audioStyle = storyObj.story[0]["audioStyle"];
+    if (audioStyle == "Cori") openAiStyle = "shimmer";
+    else if (audioStyle == "Clay") openAiStyle = "fable";
+    else openAiStyle = "nova";
+    await storyDB.setAudioInProgress(searchUuid);
+
+    try {
+      await fetch("https://n8n.tools.wocketship.com/webhook/audio", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          story: storyObj.story[0],
+          pages: storyObj.pages,
+          audioStyle: openAiStyle,
+        }),
+      });
+    } catch (err) {
+      console.error("Error fetching", err);
+    }
+
+    return NextResponse.json(
+      { story: storyObj.story[0], pages: storyObj.pages },
+      { status: 200 }
+    );
   }
-
-  return NextResponse.json(
-    { story: storyObj.story[0], pages: storyObj.pages },
-    { status: 200 }
-  );
-  //}
 };
