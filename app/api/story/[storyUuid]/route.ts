@@ -11,6 +11,9 @@ export const GET = async (
   console.log(searchUuid);
   if (searchUuid) {
     const storyObj = await storyDB.getStoryInfo(searchUuid);
-    return NextResponse.json({ story: storyObj }, { status: 200 });
+    return NextResponse.json(
+      { story: storyObj.story[0], pages: storyObj.pages },
+      { status: 200 }
+    );
   }
 };

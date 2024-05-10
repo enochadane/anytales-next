@@ -17,7 +17,7 @@ export class StoryRepository {
   addAudioLength = async (storyUuid: string, seconds: number) => {
     await this.db
       .update(Stories)
-      .set({ audiolength: sql`${Stories.audiolength} + ${seconds}` })
+      .set({ audiolength: sql`${Stories.audioLength} + ${seconds}` })
       .where(eq(Stories.uuid, storyUuid));
   };
 

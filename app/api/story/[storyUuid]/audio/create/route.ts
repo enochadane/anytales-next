@@ -7,11 +7,8 @@ export const POST = async (
 ) => {
   const storyDB = new StoryRepository();
   let searchUuid = params.storyUuid;
-  console.log(params);
-  console.log(searchUuid);
-  if (searchUuid) {
-    const storyObj = await storyDB.getStoryInfo(searchUuid);
-
+  const storyObj = await storyDB.getStoryInfo(searchUuid);
+  if (storyObj) {
     let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
 
     const audioStyle = storyObj.story[0]["audioStyle"];
@@ -36,6 +33,9 @@ export const POST = async (
       console.error("Error fetching", err);
     }
 
-    return NextResponse.json({ story: storyObj }, { status: 200 });
+    return NextResponse.json(
+      { story: storyObj.story[0], pages: storyObj.pages },
+      { status: 200 }
+    );
   }
 };
