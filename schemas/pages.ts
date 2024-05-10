@@ -5,6 +5,7 @@ import {
   pgTable,
   integer,
   timestamp,
+  doublePrecision,
 } from "drizzle-orm/pg-core";
 
 export const Pages = pgTable("pages", {
@@ -14,6 +15,7 @@ export const Pages = pgTable("pages", {
   imgUrl: varchar("imgUrl"),
   imagePrompt: text("imagePrompt"),
   pageText: text("pageText"),
+  audiolength: doublePrecision("audiolength"),
   title: text("title"),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
