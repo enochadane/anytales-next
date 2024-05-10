@@ -16,7 +16,7 @@ const s3Bucket = new S3Client({
 export const POST = async (req: NextRequest) => {
   const data = await req.formData();
   const storyUuid = data.get("storyUuid");
-  const pageNum = data.get("pageNum");
+  const pageNum = +data.get("pageNum")!;
   const file = data.get("audioFile") as File;
   const storyDB = new StoryRepository();
   const fileBuffer = await file.arrayBuffer();
@@ -25,7 +25,7 @@ export const POST = async (req: NextRequest) => {
   mp3Duration(buffer, function (err: any, duration: number) {
     //if (err) return console.log(err.message);
     //console.log("Your file is " + duration + " seconds long");
-    storyDB.addAudioLength(storyUuid as string, duration);
+    storyDB.addAudioLength(storyUuid as string, duration, pageNum);
   });
 
   ///*

@@ -14,11 +14,22 @@ export class StoryRepository {
     this.db = drizzle(connection);
   }
 
-  addAudioLength = async (storyUuid: string, seconds: number) => {
+  addAudioLength = async (
+    storyUuid: string,
+    seconds: number,
+    pageNum: number
+  ) => {
     await this.db
       .update(Stories)
       .set({ audiolength: sql`${Stories.audioLength} + ${seconds}` })
       .where(eq(Stories.uuid, storyUuid));
+
+    await this.db
+      .update(Pages)
+      .set({ audiolength: seconds })
+      .where(
+        and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum + 1))
+      );
   };
 
   addStory = async (storyData: any, pages: any, errors: any) => {
