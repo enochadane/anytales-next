@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { type NextRequest } from "next/server";
+import moment from "moment";
 
 import { StoryRepository } from "@/repositories/StoryRepository";
 
@@ -12,7 +13,7 @@ export const GET = async (req: NextRequest) => {
   let searchEmail = req.nextUrl.searchParams.get("email");
   let timestamp = req.nextUrl.searchParams.get("timestamp");
   let direction = req.nextUrl.searchParams.get("direction");
-  if (!timestamp) timestamp = "2024-01-01 00:00:00";
+  if (!timestamp) timestamp = moment().toISOString();
   if (!direction) direction = "DESC";
   if (searchUuid) {
     const storyObj = await storyDB.getStoryInfo(searchUuid);
