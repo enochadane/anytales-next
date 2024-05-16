@@ -1,6 +1,6 @@
 import { Stories } from "@/schemas/stories";
 import { Pages } from "@/schemas/pages";
-import { eq, asc, and, gt, sql, desc } from "drizzle-orm";
+import { eq, asc, and, gt, lt, sql, desc } from "drizzle-orm";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import moment from "moment";
@@ -71,18 +71,16 @@ export class StoryRepository {
   getStoryList = async (email: any, timestamp: any, direction: string) => {
     const limit = 20;
     let sort = desc(Stories["createdAt"]);
+    let tsWhere = lt(Stories["createdAt"], new Date(timestamp));
     if (direction.toLowerCase() == "asc") {
       sort = asc(Stories["createdAt"]);
+      tsWhere = gt(Stories["createdAt"], new Date(timestamp));
     }
+
     const storyResults = await this.db
       .select()
       .from(Stories)
-      .where(
-        and(
-          eq(Stories["email"], email),
-          gt(Stories["createdAt"], new Date(timestamp))
-        )
-      )
+      .where(and(eq(Stories["email"], email), tsWhere))
       .orderBy(sort)
       .limit(limit);
     console.log(email);
