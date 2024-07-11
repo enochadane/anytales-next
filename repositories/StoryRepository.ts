@@ -53,13 +53,14 @@ export class StoryRepository {
     });
     for (const pageInd in pages) {
       let page = pages[pageInd];
+      console.log(page);
       await this.db.insert(Pages).values({
         uuid: uuidv4(),
         storyUuid: storyUuid,
         pageNum: page[<any>"Page Number"],
-        imgUrl: page[<any>"URL"],
-        imagePrompt: page[<any>"Image Prompt"],
-        pageText: page[<any>"Story"],
+        imgUrl: page[<any>"url"],
+        imagePrompt: page[<any>"text"],
+        pageText: page[<any>"Story Text"],
         title: page[<any>"Title"],
         createdAt: new Date(moment().toISOString()),
         updatedAt: new Date(moment().toISOString()),
