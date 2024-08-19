@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
+import { StoryRepository } from "@/repositories/StoryRepository";
 
 const client = new OpenAI({
   apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
@@ -117,8 +118,26 @@ export const POST = async (req: Request) => {
     storyBodyCompletion.choices[0].message.content as string
   );
 
+  let pagesObjArr: {
+    [key: number]: {
+      "Page Number": number;
+      url: string;
+      text: string;
+      "Story Text": string;
+      Title: string;
+    };
+  } = {};
+
   const imagePromptPromises = Object.keys(pages).map((pageNum) => {
     const intPageNum = parseInt(pageNum, 10);
+
+    pagesObjArr[intPageNum] = {
+      "Page Number": intPageNum,
+      url: "",
+      text: "",
+      "Story Text": pages[intPageNum],
+      Title: "",
+    };
 
     const pagePrompt = `Generate an image prompt using the Story Information, Image Prompt Information, and prompt creation instructions provided below. The prompt should vividly describe the Story Information, consider the Image Prompt Information and abide by the Prompt Creation Instructions in short statements
 
@@ -186,6 +205,9 @@ export const POST = async (req: Request) => {
   const generationIds: {}[] = [];
   const imageGenerationPromises = Object.keys(imagePrompts).map((index) => {
     const prompt = imagePrompts[index as any];
+    const pageNum = parseInt(index, 10) + 1;
+    pagesObjArr[pageNum].text = prompt.choices[0].message.content as string;
+
     const leonardoPromptObj = {
       height: 568,
       modelId: "e71a1c2f-4f80-4800-934f-2c68979d8cc8",
@@ -218,6 +240,7 @@ export const POST = async (req: Request) => {
       .then((response) => response.json())
       .then((response) => {
         console.log(response);
+        pagesObjArr[pageNum].url = response.generationId;
         generationIds.push({ index: index, response: response });
       })
       .catch((err) => console.error(err));
@@ -225,6 +248,10 @@ export const POST = async (req: Request) => {
 
   const imagePromptResponses = await Promise.all(imageGenerationPromises);
   console.log(generationIds);
+
+  const storyDB = new StoryRepository();
+
+  await storyDB.addStory(data, pagesObjArr, null);
 
   return NextResponse.json(
     { message: "success", storyUuid: data.uuid },
