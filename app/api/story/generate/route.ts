@@ -183,10 +183,38 @@ export const POST = async (req: Request) => {
 
   const imagePrompts = await Promise.all(imagePromptPromises);
   imagePrompts.forEach((prompt, index) => {
-    console.log(pages[index + 1]);
-    console.log(index + ": " + prompt.choices[0].message.content);
+    const leonardoPromptObj = {
+      height: 568,
+      modelId: "e71a1c2f-4f80-4800-934f-2c68979d8cc8",
+      num_images: 1,
+      presetStyle: "LEONARDO",
+      prompt: `${prompt.choices[0].message.content} candid, immensely detailed, ultra high resolution with sharp focus`,
+      negative_prompt:
+        "nude, violence, Ugly, Bad anatomy, Bad proportions, Bad quality, Blurry, Cropped, Deformed, Disconnected limbs, Out of frame, Out of focus, Dehydrated, Error, Disfigured, Disgusting, Extra arms, Extra limbs, Extra hands, Fused fingers, Gross proportions, Long neck, Low res, Low quality, Jpeg, Jpeg artifacts, Malformed limbs, Mutated, Mutated hands, Mutated limbs, Missing arms, Missing fingers, Picture frame, Poorly drawn hands, Poorly drawn face, Text, Signature, Username, Watermark, Worst quality, Pixel, Pixelated, Grainy, inconsistent style",
+      width: 1024,
+      elements: [
+        {
+          akUUID: "d5d5ce55-5f3b-4bea-bb37-df6a4b5f3519",
+          weight: 1,
+        },
+      ],
+    };
+    const leoAPIKey = "d88aa50d-fcaa-493f-abf0-47fdb60d732b";
+    const options = {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+        authorization: `Bearer ${leoAPIKey}`,
+      },
+      body: JSON.stringify(leonardoPromptObj),
+    };
+
+    fetch("https://cloud.leonardo.ai/api/rest/v1/generations", options)
+      .then((response) => response.json())
+      .then((response) => console.log(response))
+      .catch((err) => console.error(err));
   });
-  //console.log(imagePrompts);
 
   return NextResponse.json(
     { message: "success", storyUuid: data.uuid },
