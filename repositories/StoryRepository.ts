@@ -32,6 +32,13 @@ export class StoryRepository {
       );
   };
 
+  updateImageUrl = async (generationId: any, url: string) => {
+    await this.db
+      .update(Pages)
+      .set({ imgUrl: url })
+      .where(eq(Pages.imgUrl, generationId));
+  };
+
   addStory = async (storyData: any, pages: any, errors: any) => {
     let storyUuid = storyData["uuid"];
     if (!storyUuid) storyUuid = uuidv4();

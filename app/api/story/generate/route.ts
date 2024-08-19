@@ -240,7 +240,7 @@ export const POST = async (req: Request) => {
       .then((response) => response.json())
       .then((response) => {
         console.log(response);
-        pagesObjArr[pageNum].url = response.generationId;
+        pagesObjArr[pageNum].url = response.sdGenerationJob.generationId;
         generationIds.push({ index: index, response: response });
       })
       .catch((err) => console.error(err));
