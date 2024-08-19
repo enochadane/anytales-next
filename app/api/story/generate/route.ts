@@ -182,7 +182,9 @@ export const POST = async (req: Request) => {
   });
 
   const imagePrompts = await Promise.all(imagePromptPromises);
-  imagePrompts.forEach((prompt, index) => {
+
+  const imageGenerationPromises = Object.keys(imagePrompts).map((index) => {
+    const prompt = imagePrompts[index as any];
     const leonardoPromptObj = {
       height: 568,
       modelId: "e71a1c2f-4f80-4800-934f-2c68979d8cc8",
@@ -209,12 +211,15 @@ export const POST = async (req: Request) => {
       },
       body: JSON.stringify(leonardoPromptObj),
     };
-
-    fetch("https://cloud.leonardo.ai/api/rest/v1/generations", options)
+    console.log(index);
+    console.log(options);
+    return fetch("https://cloud.leonardo.ai/api/rest/v1/generations", options)
       .then((response) => response.json())
       .then((response) => console.log(response))
       .catch((err) => console.error(err));
   });
+
+  const imagePromptResponses = await Promise.all(imageGenerationPromises);
 
   return NextResponse.json(
     { message: "success", storyUuid: data.uuid },
