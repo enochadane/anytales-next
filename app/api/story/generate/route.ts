@@ -217,6 +217,7 @@ export const POST = async (req: Request) => {
     return fetch("https://cloud.leonardo.ai/api/rest/v1/generations", options)
       .then((response) => response.json())
       .then((response) => {
+        console.log(response);
         generationIds.push({ index: index, response: response });
       })
       .catch((err) => console.error(err));
