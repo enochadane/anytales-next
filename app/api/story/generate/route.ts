@@ -183,7 +183,7 @@ export const POST = async (req: Request) => {
 
   const imagePrompts = await Promise.all(imagePromptPromises);
 
-  const generationIds = [];
+  const generationIds: {}[] = [];
   const imageGenerationPromises = Object.keys(imagePrompts).map((index) => {
     const prompt = imagePrompts[index as any];
     const leonardoPromptObj = {
