@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { type NextRequest } from "next/server";
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 const mp3Duration = require("mp3-duration");
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
+});
 
 import { StoryRepository } from "@/repositories/StoryRepository";
 
@@ -82,6 +87,56 @@ export const GET = async (req: NextRequest) => {
     } catch (err) {
       console.error("Error fetching", err);
     }
+
+    return NextResponse.json({ story: storyObj }, { status: 200 });
+  }
+};
+
+export const PUT = async (req: NextRequest) => {
+  console.log(req.nextUrl.searchParams);
+  const storyDB = new StoryRepository();
+  let searchUuid = req.nextUrl.searchParams.get("uuid");
+  console.log(searchUuid);
+  if (searchUuid) {
+    const storyObj = await storyDB.getStoryInfo(searchUuid);
+
+    let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
+
+    const audioStyle = storyObj.story[0]["audioStyle"];
+    if (audioStyle == "Cori") openAiStyle = "shimmer";
+    else if (audioStyle == "Clay") openAiStyle = "fable";
+    else openAiStyle = "nova";
+
+    await storyDB.setAudioInProgress(searchUuid);
+
+    const audioPromises = storyObj.pages.map((page: any) => {
+      return client.audio.speech.create({
+        model: "tts-1",
+        voice: "alloy",
+        input: "Today is a wonderful day to build something people love!",
+      });
+    });
+
+    await Promise.all(audioPromises);
+    console.log(audioPromises);
+    /*
+
+    try {
+      await fetch("https://n8n.tools.wocketship.com/webhook/audio", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          story: storyObj.story[0],
+          pages: storyObj.pages,
+          audioStyle: openAiStyle,
+        }),
+      });
+    } catch (err) {
+      console.error("Error fetching", err);
+    }
+    */
 
     return NextResponse.json({ story: storyObj }, { status: 200 });
   }
