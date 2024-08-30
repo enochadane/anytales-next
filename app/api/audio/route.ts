@@ -117,8 +117,8 @@ export const PUT = async (req: NextRequest) => {
       });
     });
 
-    await Promise.all(audioPromises);
-    console.log(audioPromises);
+    const audioResponses = await Promise.all(audioPromises);
+    console.log(audioResponses);
     /*
 
     try {
