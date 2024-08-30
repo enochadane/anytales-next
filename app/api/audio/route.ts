@@ -118,7 +118,10 @@ export const PUT = async (req: NextRequest) => {
     });
 
     const audioResponses = await Promise.all(audioPromises);
-    console.log(audioResponses);
+    audioResponses.forEach((resp) => {
+      console.log(resp);
+      console.log(resp.body);
+    });
     /*
 
     try {
