@@ -118,9 +118,17 @@ export const PUT = async (req: NextRequest) => {
     });
 
     const audioResponses = await Promise.all(audioPromises);
-    audioResponses.forEach((resp) => {
-      console.log(resp);
+    audioResponses.forEach((resp, ind) => {
+      let pageNum = ind + 1;
       console.log(resp.body);
+      let buffer = resp.body.buffer;
+      mp3Duration(buffer, function (err: any, duration: number) {
+        if (err) return console.log(err.message);
+        console.log(
+          "Your file for " + pageNum + " is " + duration + " seconds long"
+        );
+        storyDB.addAudioLength(searchUuid as string, duration, pageNum);
+      });
     });
     /*
 
