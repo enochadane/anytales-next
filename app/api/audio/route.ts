@@ -120,8 +120,8 @@ export const PUT = async (req: NextRequest) => {
     const audioResponses = await Promise.all(audioPromises);
     const durationPromises = audioResponses.map((resp, ind) => {
       let pageNum = ind + 1;
-      console.log(resp.body);
-      let buffer = resp.body.buffer;
+      console.log(resp.body.buffer);
+      let buffer = Buffer.from(resp.body.buffer);
       return mp3Duration(buffer, function (err: any, duration: number) {
         if (err) return console.log(err.message);
         console.log(
