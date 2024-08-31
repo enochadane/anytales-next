@@ -121,13 +121,15 @@ export const PUT = async (req: NextRequest) => {
     const durationPromises = audioResponses.map((resp, ind) => {
       let pageNum = ind + 1;
       console.log(resp.body);
-      let buffer = Buffer.from(resp.body);
-      return mp3Duration(buffer, function (err: any, duration: number) {
-        if (err) return console.log(err.message);
-        console.log(
-          "Your file for " + pageNum + " is " + duration + " seconds long"
-        );
-        storyDB.addAudioLength(searchUuid as string, duration, pageNum);
+      return streamToBuffer(resp.body).then((buffer) => {
+        console.log(buffer);
+        return mp3Duration(buffer, function (err: any, duration: number) {
+          if (err) return console.log(err.message);
+          console.log(
+            "Your file for " + pageNum + " is " + duration + " seconds long"
+          );
+          storyDB.addAudioLength(searchUuid as string, duration, pageNum);
+        });
       });
     });
 
@@ -157,3 +159,25 @@ export const PUT = async (req: NextRequest) => {
     return NextResponse.json({ story: storyObj }, { status: 200 });
   }
 };
+
+async function streamToBuffer(readableStream: any) {
+  return new Promise((resolve, reject) => {
+    const chunks: any = [];
+    readableStream.on("data", (data: any) => {
+      if (typeof data === "string") {
+        // Convert string to Buffer assuming UTF-8 encoding
+        chunks.push(Buffer.from(data, "utf-8"));
+      } else if (data instanceof Buffer) {
+        chunks.push(data);
+      } else {
+        // Convert other data types to JSON and then to a Buffer
+        const jsonData = JSON.stringify(data);
+        chunks.push(Buffer.from(jsonData, "utf-8"));
+      }
+    });
+    readableStream.on("end", () => {
+      resolve(Buffer.concat(chunks));
+    });
+    readableStream.on("error", reject);
+  });
+}
