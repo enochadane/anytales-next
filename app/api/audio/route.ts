@@ -118,20 +118,25 @@ export const PUT = async (req: NextRequest) => {
     });
 
     const audioResponses = await Promise.all(audioPromises);
-    const durationPromises = audioResponses.map((resp, ind) => {
+
+    const bufferPromises = audioResponses.map((resp, ind) => {
+      return streamToBuffer(resp.body);
+    });
+
+    const bufferResponses = await Promise.all(bufferPromises);
+
+    const durationPromises = bufferResponses.map((buffer, ind) => {
       let pageNum = ind + 1;
-      return streamToBuffer(resp.body).then((buffer) => {
-        return mp3Duration(buffer, function (err: any, duration: number) {
-          if (err) return console.log(err.message);
-          storyDB.addAudioLength(searchUuid as string, duration, pageNum);
-        });
+      return mp3Duration(buffer, function (err: any, duration: number) {
+        if (err) return console.log(err.message);
+        storyDB.addAudioLength(searchUuid as string, duration, pageNum);
       });
     });
 
     const durationResponses = await Promise.all(durationPromises);
     console.log(durationResponses);
 
-    const s3promises = durationResponses.map(async (buffer, ind) => {
+    const s3promises = bufferResponses.map(async (buffer, ind) => {
       let pageNum = ind + 1;
       const s3data = new PutObjectCommand({
         Bucket: "anytalesdev-stories",
