@@ -120,14 +120,9 @@ export const PUT = async (req: NextRequest) => {
     const audioResponses = await Promise.all(audioPromises);
     const durationPromises = audioResponses.map((resp, ind) => {
       let pageNum = ind + 1;
-      console.log(resp.body);
       return streamToBuffer(resp.body).then((buffer) => {
-        console.log(buffer);
         return mp3Duration(buffer, function (err: any, duration: number) {
           if (err) return console.log(err.message);
-          console.log(
-            "Your file for " + pageNum + " is " + duration + " seconds long"
-          );
           storyDB.addAudioLength(searchUuid as string, duration, pageNum);
         });
       });
@@ -135,6 +130,27 @@ export const PUT = async (req: NextRequest) => {
 
     const durationResponses = await Promise.all(durationPromises);
     console.log(durationResponses);
+
+    const s3promises = durationResponses.map(async (buffer, ind) => {
+      let pageNum = ind + 1;
+      const s3data = new PutObjectCommand({
+        Bucket: "anytalesdev-stories",
+        Key: `${searchUuid}/page${pageNum}.mp3`,
+        Body: buffer,
+        ContentEncoding: "base64",
+      });
+      // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
+      // console.log(s3data)
+      try {
+        await s3Bucket.send(s3data);
+        console.log("Response obtained", s3data);
+      } catch (err) {
+        console.error("Error in uploading to S3 bucket", err);
+        throw err;
+      }
+    });
+
+    const s3responses = await Promise.all(s3promises);
 
     /*
     
