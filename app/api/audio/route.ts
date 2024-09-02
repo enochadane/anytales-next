@@ -156,7 +156,7 @@ export const PUT = async (req: NextRequest) => {
     });
 
     const s3responses = await Promise.all(s3promises);
-
+    await storyDB.setAudioCompleted(searchUuid);
     /*
     
 
