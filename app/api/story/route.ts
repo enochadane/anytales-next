@@ -16,8 +16,15 @@ export const GET = async (req: NextRequest) => {
   if (!timestamp) timestamp = moment().toISOString();
   if (!direction) direction = "DESC";
   if (searchUuid) {
-    const storyObj = await storyDB.getStoryInfo(searchUuid);
-    return NextResponse.json({ story: storyObj }, { status: 200 });
+    if (searchUuid.indexOf(",") >= 0) {
+      const storyObjArr = await storyDB.getMultipleStoryInfo(
+        searchUuid.split(",")
+      );
+      return NextResponse.json({ stories: storyObjArr }, { status: 200 });
+    } else {
+      const storyObj = await storyDB.getStoryInfo(searchUuid);
+      return NextResponse.json({ story: storyObj }, { status: 200 });
+    }
   } else if (searchEmail) {
     console.log(searchEmail);
     const storyObj = await storyDB.getStoryList(

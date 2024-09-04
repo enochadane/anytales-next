@@ -1,6 +1,6 @@
 import { Stories } from "@/schemas/stories";
 import { Pages } from "@/schemas/pages";
-import { eq, asc, and, gt, lt, sql, desc } from "drizzle-orm";
+import { eq, asc, and, gt, lt, sql, desc, inArray } from "drizzle-orm";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import moment from "moment";
@@ -125,6 +125,23 @@ export class StoryRepository {
       .update(Stories)
       .set({ audioStatus: "complete" })
       .where(eq(Stories.uuid, storyUuid));
+  };
+
+  getMultipleStoryInfo = async (storyUuid: any[]) => {
+    const storyResults = await this.db
+      .select()
+      .from(Stories)
+      .where(inArray(Stories["uuid"], storyUuid));
+
+    const storyInfo = storyResults.map(async (story: any) => {
+      const pageResults = await this.db
+        .select()
+        .from(Pages)
+        .where(eq(Pages["storyUuid"], story.uuid));
+      return { story: story, pages: pageResults };
+    });
+
+    return storyInfo;
   };
 
   getStoryInfo = async (storyUuid: any) => {
