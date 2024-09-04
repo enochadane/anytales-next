@@ -159,6 +159,7 @@ export class StoryRepository {
       pageResults = await this.db
         .select()
         .from(Pages)
+        .orderBy(Pages["pageNum"])
         .where(eq(Pages["storyUuid"], storyUuid));
     }
 
