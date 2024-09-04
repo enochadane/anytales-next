@@ -133,14 +133,18 @@ export class StoryRepository {
       .from(Stories)
       .where(inArray(Stories["uuid"], storyUuid));
 
-    const storyInfo = storyResults.map(async (story: any) => {
-      const pageResults = await this.db
+    const storyInfoPromises = storyResults.map(async (story: any) => {
+      return this.db
         .select()
         .from(Pages)
-        .where(eq(Pages["storyUuid"], story.uuid));
-      return { story: story, pages: pageResults };
+        .where(eq(Pages["storyUuid"], story.uuid))
+        .then((pageResults: any) => {
+          return { story: story, pages: pageResults };
+        });
     });
 
+    const storyInfo = await Promise.all(storyInfoPromises);
+    console.log(storyInfo);
     return storyInfo;
   };
 
