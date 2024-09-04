@@ -138,6 +138,7 @@ export class StoryRepository {
         .select()
         .from(Pages)
         .where(eq(Pages["storyUuid"], story.uuid))
+        .orderBy(Pages["pageNum"])
         .then((pageResults: any) => {
           return { story: story, pages: pageResults };
         });
