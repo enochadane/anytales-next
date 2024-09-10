@@ -54,10 +54,15 @@ export const POST = async (req: Request) => {
   storyGenPrompt = storyGenPrompt.replace("[[PARENTGOAL]]", data.parentGoal);
   storyGenPrompt = storyGenPrompt.replace("[[TITLE]]", data.title);
 
+  console.log("Initial Prompt");
+  console.log(storyGenPrompt);
+
   const storyDataItems = storyGenPrompt.match(/{{(.*?)}}/g);
   storyDataItems?.forEach((item: string) => {
+    console.log(item);
     const itemKey = item.slice(2, -2);
     console.log(itemKey);
+    console.log(storyData[itemKey]);
     storyGenPrompt = storyGenPrompt.replace(item, storyData[itemKey]);
   });
 
