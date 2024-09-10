@@ -18,53 +18,24 @@ export const POST = async (req: Request) => {
 
   console.log(settingsObj);
 
-  const initialOpenAIPrompt = `Below is information about a bedtime story:  
+  let initialOpenAIPrompt = settingsObj[0].initialOpenAIPrompt;
 
-  Reader Gender: ${data.gender}
-  Reader Age: ${data.age}
-  Story Idea: ${data.prompt}
-  Parent’s Story Goal: ${data.parentGoal}
-  Title: ${data.title}
-  
-  
-  Extract the following as a list. If there is nothing to extract, create the missing list item. Then create a story outline from the list that is inclusive and free of cultural bias. 
-  
-  Do not create a new line after the key
-  Supporting Characters should be separated by a comma
-  
-  let's think step by step
-  
-  Sentence Structure: 
-  Tone: 
-  Vocabulary: 
-  Narrative: 
-  Main Character First and Last Name:
-  Main Character Celebrity Lookalike:
-  Main Character Species:
-  Main Character Gender:
-  Main Character Eye Color:
-  Main Character Hair Color:
-  Main Character Hair Style:
-  Main Character Physical Features:
-  Main Character Facial Features:
-  Main Character Ethnicity:
-  Main Character Skin Color:
-  Main Character Skin Tone:
-  Main Character Clothing Style: 
-  Supporting Characters:
-  Additional Character Physical Appearance: 
-  Plot: 
-  Location: 
-  Genre: 
-  Title:`;
+  initialOpenAIPrompt = initialOpenAIPrompt.replace("[[GENDER]]", data.gender);
+  initialOpenAIPrompt = initialOpenAIPrompt.replace("[[AGE]]", data.age);
+  initialOpenAIPrompt = initialOpenAIPrompt.replace("[[PROMPT]]", data.prompt);
+  initialOpenAIPrompt = initialOpenAIPrompt.replace(
+    "[[PARENTGOAL]]",
+    data.parentGoal
+  );
+  initialOpenAIPrompt = initialOpenAIPrompt.replace("[[TITLE]]", data.title);
 
-  //console.log(initialOpenAIPrompt);
+  console.log(initialOpenAIPrompt);
 
   const storyDataCompletion = await client.chat.completions.create({
     messages: [
       {
         role: "system",
-        content: "You are a creative world class story outline generator. ",
+        content: settingsObj[0].initialSystemPrompt,
       },
       { role: "user", content: initialOpenAIPrompt },
     ],
@@ -76,7 +47,18 @@ export const POST = async (req: Request) => {
   );
   //console.log(storyData);
 
-  const storyGenPrompt = `Generate a bedtime story for a 3 year old child that is 10 pages in length.
+  let storyGenPrompt = settingsObj[0].storyGenPrompt;
+
+  storyGenPrompt = storyGenPrompt.replace("[[AGE]]", data.age);
+  storyGenPrompt = storyGenPrompt.replace("[[GENDER]]", data.gender);
+  storyGenPrompt = storyGenPrompt.replace("[[PARENTGOAL]]", data.parentGoal);
+  storyGenPrompt = storyGenPrompt.replace("[[TITLE]]", data.title);
+
+  const storyDataItems = storyGenPrompt.match(/{{(.*?)}}/g);
+  console.log("Story Data Items");
+  console.log(storyDataItems);
+
+  const OldstoryGenPrompt = `Generate a bedtime story for a 3 year old child that is 10 pages in length.
 
   Story Information:
   Readers's Age: ${data.age}
@@ -113,10 +95,9 @@ export const POST = async (req: Request) => {
     messages: [
       {
         role: "system",
-        content:
-          "You are an world class expert creative story writer. Create a story and return a response in the following format only:|Page Number:Story Text:",
+        content: settingsObj[0].storyGenSystemPrompt,
       },
-      { role: "user", content: storyGenPrompt },
+      { role: "user", content: OldstoryGenPrompt },
     ],
     model: "gpt-3.5-turbo",
   });
