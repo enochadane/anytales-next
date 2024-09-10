@@ -107,7 +107,9 @@ export const POST = async (req: Request) => {
 
     const storyDataItems = pagePrompt.match(/{{(.*?)}}/g);
     storyDataItems.forEach((item: any) => {
-      pagePrompt = pagePrompt.replace(item, storyData[item]);
+      const itemKey = item.slice(2, -2);
+      console.log(itemKey);
+      pagePrompt = pagePrompt.replace(item, storyData[itemKey]);
     });
 
     return client.chat.completions.create({
