@@ -16,7 +16,10 @@ export class StoryRepository {
   }
 
   getStoryPrompts = async (engine: any) => {
-    await this.db.select().from(Settings).where(eq(Settings.engine, engine));
+    return await this.db
+      .select()
+      .from(Settings)
+      .where(eq(Settings.engine, engine));
   };
 
   addAudioLength = async (
