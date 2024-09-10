@@ -13,7 +13,7 @@ export const POST = async (req: Request) => {
 
   const storyDB = new StoryRepository();
 
-  const settingsObj = storyDB.getStoryPrompts("gpt-3.5-turbo");
+  const settingsObj = await storyDB.getStoryPrompts("gpt-3.5-turbo");
 
   console.log(settingsObj);
 
