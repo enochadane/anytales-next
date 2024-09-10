@@ -47,7 +47,7 @@ export const POST = async (req: Request) => {
   );
   //console.log(storyData);
 
-  let storyGenPrompt = settingsObj[0].storyGenPrompt;
+  let storyGenPrompt = settingsObj[0].storyGenPrompt as string;
 
   storyGenPrompt = storyGenPrompt.replace("[[AGE]]", data.age);
   storyGenPrompt = storyGenPrompt.replace("[[GENDER]]", data.gender);
@@ -55,8 +55,10 @@ export const POST = async (req: Request) => {
   storyGenPrompt = storyGenPrompt.replace("[[TITLE]]", data.title);
 
   const storyDataItems = storyGenPrompt.match(/{{(.*?)}}/g);
-  storyDataItems.forEach((item: any) => {
-    storyGenPrompt = storyGenPrompt.replace(item, storyData[item]);
+  storyDataItems?.forEach((item: string) => {
+    const itemKey = item.slice(2, -2);
+    console.log(itemKey);
+    storyGenPrompt = storyGenPrompt.replace(item, storyData[itemKey]);
   });
 
   console.log(storyGenPrompt);
