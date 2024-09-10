@@ -59,13 +59,11 @@ export const POST = async (req: Request) => {
 
   const storyDataItems = storyGenPrompt.match(/{{(.*?)}}/g);
   storyDataItems?.forEach((item: string) => {
-    console.log(item);
     const itemKey = item.slice(2, -2);
-    console.log(itemKey);
-    console.log(storyData[itemKey]);
     storyGenPrompt = storyGenPrompt.replace(item, storyData[itemKey]);
   });
 
+  console.log("Processed Prompt");
   console.log(storyGenPrompt);
 
   const storyBodyCompletion = await client.chat.completions.create({
@@ -105,6 +103,8 @@ export const POST = async (req: Request) => {
     };
 
     let pagePrompt = settingsObj[0].pagePrompt;
+    console.log("Initial Page Prompt");
+    console.log(pagePrompt);
 
     pagePrompt = pagePrompt.replace("[[PAGENUM]]", pageNum);
     pagePrompt = pagePrompt.replace("[[STORYPAGE]]", pages[intPageNum]);
@@ -113,9 +113,10 @@ export const POST = async (req: Request) => {
     const storyDataItems = pagePrompt.match(/{{(.*?)}}/g);
     storyDataItems.forEach((item: any) => {
       const itemKey = item.slice(2, -2);
-      console.log(itemKey);
       pagePrompt = pagePrompt.replace(item, storyData[itemKey]);
     });
+    console.log("Processed Page Prompt");
+    console.log(pagePrompt);
 
     return client.chat.completions.create({
       messages: [
