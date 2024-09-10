@@ -11,6 +11,12 @@ export const POST = async (req: Request) => {
   console.log("POST");
   console.log(data);
 
+  const storyDB = new StoryRepository();
+
+  const settingsObj = storyDB.getStoryPrompts("gpt-3.5-turbo");
+
+  console.log(settingsObj);
+
   const initialOpenAIPrompt = `Below is information about a bedtime story:  
 
   Reader Gender: ${data.gender}
@@ -248,8 +254,6 @@ export const POST = async (req: Request) => {
 
   const imagePromptResponses = await Promise.all(imageGenerationPromises);
   console.log(generationIds);
-
-  const storyDB = new StoryRepository();
 
   await storyDB.addStory(data, pagesObjArr, null);
 

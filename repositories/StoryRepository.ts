@@ -1,5 +1,6 @@
 import { Stories } from "@/schemas/stories";
 import { Pages } from "@/schemas/pages";
+import { Settings } from "@/schemas/settings";
 import { eq, asc, and, gt, lt, sql, desc, inArray } from "drizzle-orm";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
@@ -13,6 +14,10 @@ export class StoryRepository {
   constructor() {
     this.db = drizzle(connection);
   }
+
+  getStoryPrompts = async (engine: any) => {
+    await this.db.select().from(Settings).where(eq(Settings.engine, engine));
+  };
 
   addAudioLength = async (
     storyUuid: string,
