@@ -49,19 +49,13 @@ export default function Admin() {
       .then((data) => {
         console.log(data);
         setData(data);
-        setFormData(data);
-        console.log(formData);
+        setFormData(data.settings);
         setLoading(false);
       });
   }, []);
 
   if (isLoading) return <p>Loading...</p>;
-  if (!data) {
-    return <p>No profile data</p>;
-  } else {
-    console.log("Loaded formdata");
-    console.log(formData);
-  }
+  if (!data) return <p>No profile data</p>;
 
   return (
     <div>
@@ -74,6 +68,8 @@ export default function Admin() {
             id='initialOpenAIPrompt'
             value={formData.initialOpenAIPrompt}
             onChange={handleInputChange}
+            cols={100}
+            rows={15}
           />
         </div>
         <div>
@@ -83,6 +79,8 @@ export default function Admin() {
             id='initialSystemPrompt'
             value={formData.initialSystemPrompt}
             onChange={handleInputChange}
+            cols={100}
+            rows={3}
           />
         </div>
         <button type='submit'>Submit</button>
