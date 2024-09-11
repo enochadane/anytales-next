@@ -23,6 +23,9 @@ export class StoryRepository {
   };
 
   updateSettings = async (data: any) => {
+    data["createdAt"] = new Date(moment(data.createdAt).toISOString());
+    data["updatedAt"] = new Date(moment(data.updatedAt).toISOString());
+
     return await this.db
       .update(Settings)
       .set(data)

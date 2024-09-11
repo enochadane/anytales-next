@@ -16,7 +16,8 @@ export const GET = async (req: NextRequest) => {
 
 export const POST = async (req: Request) => {
   const data = await req.json();
-
+  console.log("POST Settings");
+  console.log(data);
   await storyDB.updateSettings(data);
 
   return NextResponse.json(
