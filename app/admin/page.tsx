@@ -50,12 +50,18 @@ export default function Admin() {
         console.log(data);
         setData(data);
         setFormData(data);
+        console.log(formData);
         setLoading(false);
       });
   }, []);
 
   if (isLoading) return <p>Loading...</p>;
-  if (!data) return <p>No profile data</p>;
+  if (!data) {
+    return <p>No profile data</p>;
+  } else {
+    console.log("Loaded formdata");
+    console.log(formData);
+  }
 
   return (
     <div>
