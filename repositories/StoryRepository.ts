@@ -22,6 +22,13 @@ export class StoryRepository {
       .where(eq(Settings.engine, engine));
   };
 
+  updateSettings = async (data: any) => {
+    return await this.db
+      .update(Settings)
+      .set(data)
+      .where(eq(Settings.uuid, data.uuid));
+  };
+
   addAudioLength = async (
     storyUuid: string,
     seconds: number,

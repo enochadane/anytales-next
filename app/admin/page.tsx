@@ -63,6 +63,7 @@ export default function Admin() {
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor='initialOpenAIPrompt'>Prompt Generating Prompt</label>
+          <br />
           <textarea
             name='initialOpenAIPrompt'
             id='initialOpenAIPrompt'
@@ -74,6 +75,7 @@ export default function Admin() {
         </div>
         <div>
           <label htmlFor='initialSystemPrompt'>Describe Prompt Generator</label>
+          <br />
           <textarea
             name='initialSystemPrompt'
             id='initialSystemPrompt'
@@ -83,6 +85,80 @@ export default function Admin() {
             rows={3}
           />
         </div>
+        <div>
+          <label htmlFor='storyGenPrompt'>Story Generating Prompt</label>
+          <br />
+          <textarea
+            name='storyGenPrompt'
+            id='storyGenPrompt'
+            value={formData.storyGenPrompt}
+            onChange={handleInputChange}
+            cols={100}
+            rows={15}
+          />
+        </div>
+        <div>
+          <label htmlFor='storyGenSystemPrompt'>Describe Story Generator</label>
+          <br />
+          <textarea
+            name='storyGenSystemPrompt'
+            id='storyGenSystemPrompt'
+            value={formData.storyGenSystemPrompt}
+            onChange={handleInputChange}
+            cols={100}
+            rows={3}
+          />
+        </div>
+
+        <div>
+          <label htmlFor='pagePrompt'>Image Generating Prompt</label>
+          <br />
+          <textarea
+            name='pagePrompt'
+            id='pagePrompt'
+            value={formData.pagePrompt}
+            onChange={handleInputChange}
+            cols={100}
+            rows={15}
+          />
+        </div>
+        <div>
+          <label htmlFor='pageSystemPrompt'>Describe Image Generator</label>
+          <br />
+          <textarea
+            name='pageSystemPrompt'
+            id='pageSystemPrompt'
+            value={formData.pageSystemPrompt}
+            onChange={handleInputChange}
+            cols={100}
+            rows={3}
+          />
+        </div>
+        <div>
+          <label htmlFor='imagePrompt'>Final Image Prompt</label>
+          <br />
+          <textarea
+            name='imagePrompt'
+            id='imagePrompt'
+            value={formData.imagePrompt}
+            onChange={handleInputChange}
+            cols={100}
+            rows={15}
+          />
+        </div>
+        <div>
+          <label htmlFor='imageNegPrompt'>Negative Image Prompt</label>
+          <br />
+          <textarea
+            name='imageNegPrompt'
+            id='imageNegPrompt'
+            value={formData.imageNegPrompt}
+            onChange={handleInputChange}
+            cols={100}
+            rows={3}
+          />
+        </div>
+
         <button type='submit'>Submit</button>
       </form>
     </div>
