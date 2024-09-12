@@ -58,7 +58,7 @@ export default function Admin() {
   if (!data) return <p>No profile data</p>;
 
   return (
-    <div>
+    <div style={{ padding: "5px" }}>
       <h2>Anytales Admin</h2>
       <form onSubmit={handleSubmit}>
         <div>
