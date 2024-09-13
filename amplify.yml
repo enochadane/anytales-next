@@ -9,6 +9,7 @@ frontend:
         - env | grep -e OPENAI_TOKEN -e S3_ACCESS_KEY_ID -e S3_SECRET_ACCESS_KEY >> .env.production
         - env | grep -e DATABASE_ >> .env.production
         - env | grep -e POSTGRES_ >> .env.production
+        - env | grep -e HTTP_BASIC_AUTH >> .env.production
         - npm run build
   artifacts:
     baseDirectory: .next
