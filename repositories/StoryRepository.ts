@@ -32,7 +32,7 @@ export class StoryRepository {
       if (data["leonardoelement_" + e]) {
         elementJson.push({
           akUUID: data["leonardoelement_" + e],
-          weight: data["leonardoweight_" + e],
+          weight: parseFloat(data["leonardoweight_" + e]),
         });
       }
       delete data["leonardoelement_" + e];
