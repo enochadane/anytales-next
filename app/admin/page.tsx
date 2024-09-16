@@ -17,6 +17,10 @@ export default function Admin() {
     storyGenSystemPrompt: "",
     leonardomodel: "",
     leonardoelements: [],
+    leonardoelement_1: "",
+    leonardoelement_2: "",
+    leonardoelement_3: "",
+    leonardoelement_4: "",
     createdAt: "",
     updatedAt: "",
   });
@@ -123,6 +127,84 @@ export default function Admin() {
             {data["models"]["custom_models"].map((item: any, index: any) => {
               return (
                 <option key={index} value={item.id}>
+                  {item.name}
+                </option>
+              );
+            })}
+          </select>
+        </div>
+        <div>
+          <label htmlFor='leonardomodel'>Leonardo Element - Weight 1</label>
+          <br />
+          <select
+            name='leonardoelement_1'
+            id='leonardoelement_1'
+            onChange={handleInputChange}
+            value={formData.leonardoelements[0]["akUUID"]}
+          >
+            <option value=''>None</option>
+            {data["elements"]["loras"].map((item: any, index: any) => {
+              return (
+                <option key={index} value={item.akUUID}>
+                  {item.name}
+                </option>
+              );
+            })}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor='leonardomodel'>Leonardo Element - Weight 2</label>
+          <br />
+          <select
+            name='leonardoelement_2'
+            id='leonardoelement_2'
+            onChange={handleInputChange}
+            value={formData.leonardoelements[0]["akUUID"]}
+          >
+            <option value=''>None</option>
+            {data["elements"]["loras"].map((item: any, index: any) => {
+              return (
+                <option key={index} value={item.akUUID}>
+                  {item.name}
+                </option>
+              );
+            })}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor='leonardomodel'>Leonardo Element - Weight 3</label>
+          <br />
+          <select
+            name='leonardoelement_3'
+            id='leonardoelement_3'
+            onChange={handleInputChange}
+            value={formData.leonardoelements[0]["akUUID"]}
+          >
+            <option value=''>None</option>
+            {data["elements"]["loras"].map((item: any, index: any) => {
+              return (
+                <option key={index} value={item.akUUID}>
+                  {item.name}
+                </option>
+              );
+            })}
+          </select>
+        </div>
+        <div>
+          <label htmlFor='leonardomodel'>Leonardo Element - Weight 4</label>
+          <br />
+          <select
+            name='leonardoelement_4'
+            id='leonardoelement_4'
+            onChange={handleInputChange}
+            value={formData.leonardoelements[0]["akUUID"]}
+          >
+            <option value=''>None</option>
+            {data["elements"]["loras"].map((item: any, index: any) => {
+              return (
+                <option key={index} value={item.akUUID}>
                   {item.name}
                 </option>
               );
