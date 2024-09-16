@@ -145,19 +145,15 @@ export const POST = async (req: Request) => {
 
     const leonardoPromptObj = {
       height: 568,
-      modelId: "e71a1c2f-4f80-4800-934f-2c68979d8cc8",
+      modelId: settingsObj[0].leonardomodel,
       num_images: 1,
       presetStyle: "LEONARDO",
       prompt: leoPrompt,
       negative_prompt: settingsObj[0].imageNegPrompt,
       width: 1024,
-      elements: [
-        {
-          akUUID: "d5d5ce55-5f3b-4bea-bb37-df6a4b5f3519",
-          weight: 1,
-        },
-      ],
+      elements: settingsObj[0].leonardoelements,
     };
+    console.log(leonardoPromptObj);
     const leoAPIKey = "d88aa50d-fcaa-493f-abf0-47fdb60d732b";
     const options = {
       method: "POST",
