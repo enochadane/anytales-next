@@ -1,4 +1,11 @@
-import { uuid, varchar, text, pgTable, timestamp } from "drizzle-orm/pg-core";
+import {
+  uuid,
+  varchar,
+  text,
+  pgTable,
+  timestamp,
+  json,
+} from "drizzle-orm/pg-core";
 
 export const Settings = pgTable("settings", {
   uuid: uuid("uuid").defaultRandom().primaryKey(),
@@ -11,6 +18,8 @@ export const Settings = pgTable("settings", {
   pageSystemPrompt: text("pageSystemPrompt"),
   imagePrompt: text("imagePrompt"),
   imageNegPrompt: text("imageNegPrompt"),
+  leonardomodel: uuid("leonardomodel"),
+  leonardoelements: json("leonardoelements"),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
 });
