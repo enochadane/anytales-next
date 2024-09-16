@@ -26,6 +26,18 @@ export class StoryRepository {
     data["createdAt"] = new Date(moment(data.createdAt).toISOString());
     data["updatedAt"] = new Date(moment(data.updatedAt).toISOString());
 
+    let elementJson = [];
+    for (let e = 1; e <= 4; e++) {
+      if (data["leonardoelement_" + e]) {
+        elementJson.push({
+          akUUID: data["leonardoelement_" + e],
+          weight: data["leonardoweight_" + e],
+        });
+      }
+    }
+
+    data["leonardoelements"] = elementJson;
+
     return await this.db
       .update(Settings)
       .set(data)

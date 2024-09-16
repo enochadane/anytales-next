@@ -164,6 +164,7 @@ export default function Admin() {
             name='leonardoweight_1'
             id='leonardoweight_1'
             onChange={handleInputChange}
+            style={{ width: "50px" }}
             value={
               formData.leonardoelements[0]
                 ? formData.leonardoelements[0]["weight"]
@@ -194,6 +195,18 @@ export default function Admin() {
               );
             })}
           </select>
+          <input
+            type='text'
+            name='leonardoweight_2'
+            id='leonardoweight_2'
+            onChange={handleInputChange}
+            style={{ width: "50px" }}
+            value={
+              formData.leonardoelements[1]
+                ? formData.leonardoelements[1]["weight"]
+                : 0
+            }
+          />
         </div>
 
         <div>
@@ -206,7 +219,7 @@ export default function Admin() {
             value={
               formData.leonardoelements[2]
                 ? formData.leonardoelements[2]["akUUID"]
-                : ""
+                : 0
             }
           >
             <option value=''>None</option>
@@ -218,6 +231,18 @@ export default function Admin() {
               );
             })}
           </select>
+          <input
+            type='text'
+            name='leonardoweight_3'
+            id='leonardoweight_3'
+            onChange={handleInputChange}
+            style={{ width: "50px" }}
+            value={
+              formData.leonardoelements[2]
+                ? formData.leonardoelements[2]["weight"]
+                : 0
+            }
+          />
         </div>
         <div>
           <label htmlFor='leonardoelement_4'>Leonardo Element 4</label>
@@ -241,6 +266,18 @@ export default function Admin() {
               );
             })}
           </select>
+          <input
+            type='text'
+            name='leonardoweight_4'
+            id='leonardoweight_4'
+            onChange={handleInputChange}
+            style={{ width: "50px" }}
+            value={
+              formData.leonardoelements[3]
+                ? formData.leonardoelements[3]["weight"]
+                : 0
+            }
+          />
         </div>
         <div>
           <label htmlFor='pagePrompt'>Image Generating Prompt</label>
