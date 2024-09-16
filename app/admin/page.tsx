@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 
 export default function Admin() {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<any>(null);
   const [isLoading, setLoading] = useState(true);
   const [formData, setFormData] = useState({
     uuid: "",
@@ -15,6 +15,8 @@ export default function Admin() {
     pageSystemPrompt: "",
     storyGenPrompt: "",
     storyGenSystemPrompt: "",
+    leonardomodel: "",
+    leonardoelements: [],
     createdAt: "",
     updatedAt: "",
   });
@@ -109,7 +111,24 @@ export default function Admin() {
             rows={3}
           />
         </div>
-
+        <div>
+          <label htmlFor='leonardomodel'>Leonardo Model</label>
+          <br />
+          <select
+            name='leonardomodel'
+            id='leonardomodel'
+            onChange={handleInputChange}
+            value={formData.leonardomodel}
+          >
+            {data["models"]["custom_models"].map((item: any, index: any) => {
+              return (
+                <option key={index} value={item.id}>
+                  {item.name}
+                </option>
+              );
+            })}
+          </select>
+        </div>
         <div>
           <label htmlFor='pagePrompt'>Image Generating Prompt</label>
           <br />
