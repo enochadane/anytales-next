@@ -35,10 +35,13 @@ export class StoryRepository {
           weight: data["leonardoweight_" + e],
         });
       }
+      delete data["leonardoelement_" + e];
+      delete data["leonardoweight_" + e];
     }
     console.log(elementJson);
 
     data["leonardoelements"] = elementJson;
+    console.log(data);
 
     return await this.db
       .update(Settings)
