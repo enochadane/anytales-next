@@ -144,11 +144,7 @@ export default function Admin() {
             name='leonardoelement_1'
             id='leonardoelement_1'
             onChange={handleInputChange}
-            value={
-              formData.leonardoelements[0]
-                ? formData.leonardoelements[0]["akUUID"]
-                : ""
-            }
+            value={formData.leonardoelement_1}
           >
             <option value=''>None</option>
             {data["elements"]["loras"].map((item: any, index: any) => {
@@ -165,11 +161,7 @@ export default function Admin() {
             id='leonardoweight_1'
             onChange={handleInputChange}
             style={{ width: "50px" }}
-            value={
-              formData.leonardoelements[0]
-                ? formData.leonardoelements[0]["weight"]
-                : ""
-            }
+            value={formData.leonardoweight_1}
           />
         </div>
 
@@ -180,11 +172,7 @@ export default function Admin() {
             name='leonardoelement_2'
             id='leonardoelement_2'
             onChange={handleInputChange}
-            value={
-              formData.leonardoelements[1]
-                ? formData.leonardoelements[1]["akUUID"]
-                : ""
-            }
+            value={formData.leonardoelement_2}
           >
             <option value=''>None</option>
             {data["elements"]["loras"].map((item: any, index: any) => {
@@ -201,11 +189,7 @@ export default function Admin() {
             id='leonardoweight_2'
             onChange={handleInputChange}
             style={{ width: "50px" }}
-            value={
-              formData.leonardoelements[1]
-                ? formData.leonardoelements[1]["weight"]
-                : 0
-            }
+            value={formData.leonardoweight_2}
           />
         </div>
 
@@ -216,11 +200,7 @@ export default function Admin() {
             name='leonardoelement_3'
             id='leonardoelement_3'
             onChange={handleInputChange}
-            value={
-              formData.leonardoelements[2]
-                ? formData.leonardoelements[2]["akUUID"]
-                : 0
-            }
+            value={formData.leonardoelement_3}
           >
             <option value=''>None</option>
             {data["elements"]["loras"].map((item: any, index: any) => {
@@ -237,11 +217,7 @@ export default function Admin() {
             id='leonardoweight_3'
             onChange={handleInputChange}
             style={{ width: "50px" }}
-            value={
-              formData.leonardoelements[2]
-                ? formData.leonardoelements[2]["weight"]
-                : 0
-            }
+            value={formData.leonardoweight_3}
           />
         </div>
         <div>
@@ -251,11 +227,7 @@ export default function Admin() {
             name='leonardoelement_4'
             id='leonardoelement_4'
             onChange={handleInputChange}
-            value={
-              formData.leonardoelements[3]
-                ? formData.leonardoelements[3]["akUUID"]
-                : ""
-            }
+            value={formData.leonardoelement_3}
           >
             <option value=''>None</option>
             {data["elements"]["loras"].map((item: any, index: any) => {
@@ -272,11 +244,7 @@ export default function Admin() {
             id='leonardoweight_4'
             onChange={handleInputChange}
             style={{ width: "50px" }}
-            value={
-              formData.leonardoelements[3]
-                ? formData.leonardoelements[3]["weight"]
-                : 0
-            }
+            value={formData.leonardoweight_4}
           />
         </div>
         <div>

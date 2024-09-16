@@ -32,8 +32,34 @@ export const GET = async (req: NextRequest) => {
   );
   const elementList = await elementReq.json();
 
+  let processedSettings = settingsObj[0];
+  processedSettings["leonardoelement_1"] = settingsObj[0].leonardoelements[0]
+    ? settingsObj[0].leonardoelements[0].akUUID
+    : "";
+  processedSettings["leonardoweight_1"] = settingsObj[0].leonardoelements[0]
+    ? settingsObj[0].leonardoelements[0].weight
+    : 0;
+  processedSettings["leonardoelement_2"] = settingsObj[0].leonardoelements[1]
+    ? settingsObj[0].leonardoelements[1].akUUID
+    : "";
+  processedSettings["leonardoweight_2"] = settingsObj[0].leonardoelements[1]
+    ? settingsObj[0].leonardoelements[1].weight
+    : 0;
+  processedSettings["leonardoelement_3"] = settingsObj[0].leonardoelements[2]
+    ? settingsObj[0].leonardoelements[2].akUUID
+    : "";
+  processedSettings["leonardoweight_3"] = settingsObj[0].leonardoelements[2]
+    ? settingsObj[0].leonardoelements[2].weight
+    : 0;
+  processedSettings["leonardoelement_4"] = settingsObj[0].leonardoelements[3]
+    ? settingsObj[0].leonardoelements[3].akUUID
+    : "";
+  processedSettings["leonardoweight_4"] = settingsObj[0].leonardoelements[3]
+    ? settingsObj[0].leonardoelements[3].weight
+    : 0;
+
   return NextResponse.json(
-    { settings: settingsObj[0], models: modelList, elements: elementList },
+    { settings: processedSettings, models: modelList, elements: elementList },
     { status: 200 }
   );
 };
