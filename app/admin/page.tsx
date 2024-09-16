@@ -227,7 +227,7 @@ export default function Admin() {
             name='leonardoelement_4'
             id='leonardoelement_4'
             onChange={handleInputChange}
-            value={formData.leonardoelement_3}
+            value={formData.leonardoelement_4}
           >
             <option value=''>None</option>
             {data["elements"]["loras"].map((item: any, index: any) => {

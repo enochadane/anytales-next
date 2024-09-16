@@ -25,7 +25,8 @@ export class StoryRepository {
   updateSettings = async (data: any) => {
     data["createdAt"] = new Date(moment(data.createdAt).toISOString());
     data["updatedAt"] = new Date(moment(data.updatedAt).toISOString());
-
+    console.log("Update Settings");
+    console.log(data);
     let elementJson = [];
     for (let e = 1; e <= 4; e++) {
       if (data["leonardoelement_" + e]) {
@@ -35,6 +36,7 @@ export class StoryRepository {
         });
       }
     }
+    console.log(elementJson);
 
     data["leonardoelements"] = elementJson;
 
