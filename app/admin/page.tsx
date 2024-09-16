@@ -21,6 +21,10 @@ export default function Admin() {
     leonardoelement_2: "",
     leonardoelement_3: "",
     leonardoelement_4: "",
+    leonardoweight_1: "",
+    leonardoweight_2: "",
+    leonardoweight_3: "",
+    leonardoweight_4: "",
     createdAt: "",
     updatedAt: "",
   });
@@ -134,13 +138,13 @@ export default function Admin() {
           </select>
         </div>
         <div>
-          <label htmlFor='leonardomodel'>Leonardo Element - Weight 1</label>
+          <label htmlFor='leonardoelement_1'>Leonardo Element 1</label>
           <br />
           <select
             name='leonardoelement_1'
             id='leonardoelement_1'
             onChange={handleInputChange}
-            value={formData.leonardoelements[0]["akUUID"]}
+            value={data.leonardoelements[0]["akUUID"]}
           >
             <option value=''>None</option>
             {data["elements"]["loras"].map((item: any, index: any) => {
@@ -151,16 +155,23 @@ export default function Admin() {
               );
             })}
           </select>
+          <input
+            type='text'
+            name='leonardoweight_1'
+            id='leonardoweight_1'
+            onChange={handleInputChange}
+            value={data.leonardoelements[0]["weight"]}
+          />
         </div>
 
         <div>
-          <label htmlFor='leonardomodel'>Leonardo Element - Weight 2</label>
+          <label htmlFor='leonardoelement_2'>Leonardo Element 2</label>
           <br />
           <select
             name='leonardoelement_2'
             id='leonardoelement_2'
             onChange={handleInputChange}
-            value={formData.leonardoelements[0]["akUUID"]}
+            value={formData.leonardoelements[1]["akUUID"]}
           >
             <option value=''>None</option>
             {data["elements"]["loras"].map((item: any, index: any) => {
@@ -174,13 +185,13 @@ export default function Admin() {
         </div>
 
         <div>
-          <label htmlFor='leonardomodel'>Leonardo Element - Weight 3</label>
+          <label htmlFor='leonardoelement_3'>Leonardo Element 3</label>
           <br />
           <select
             name='leonardoelement_3'
             id='leonardoelement_3'
             onChange={handleInputChange}
-            value={formData.leonardoelements[0]["akUUID"]}
+            value={formData.leonardoelements[2]["akUUID"]}
           >
             <option value=''>None</option>
             {data["elements"]["loras"].map((item: any, index: any) => {
@@ -193,13 +204,13 @@ export default function Admin() {
           </select>
         </div>
         <div>
-          <label htmlFor='leonardomodel'>Leonardo Element - Weight 4</label>
+          <label htmlFor='leonardoelement_4'>Leonardo Element 4</label>
           <br />
           <select
             name='leonardoelement_4'
             id='leonardoelement_4'
             onChange={handleInputChange}
-            value={formData.leonardoelements[0]["akUUID"]}
+            value={formData.leonardoelements[3]["akUUID"]}
           >
             <option value=''>None</option>
             {data["elements"]["loras"].map((item: any, index: any) => {
