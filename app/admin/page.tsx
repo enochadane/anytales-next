@@ -25,6 +25,8 @@ export default function Admin() {
     leonardoweight_2: "",
     leonardoweight_3: "",
     leonardoweight_4: "",
+    leonardowidth: 0,
+    leonardoheight: 0,
     createdAt: "",
     updatedAt: "",
   });
@@ -257,6 +259,26 @@ export default function Admin() {
             onChange={handleInputChange}
             cols={100}
             rows={15}
+          />
+        </div>
+        <div>
+          <label htmlFor='pageSystemPrompt'>Image Width</label>
+          <br />
+          <input
+            name='leonardowidth'
+            id='leonardowidth'
+            value={formData.leonardowidth}
+            onChange={handleInputChange}
+          />
+        </div>
+        <div>
+          <label htmlFor='pageSystemPrompt'>Image Height</label>
+          <br />
+          <input
+            name='leonardoheight'
+            id='leonardoheight'
+            value={formData.leonardoheight}
+            onChange={handleInputChange}
           />
         </div>
         <div>

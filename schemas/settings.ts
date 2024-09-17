@@ -4,6 +4,7 @@ import {
   text,
   pgTable,
   timestamp,
+  integer,
   json,
 } from "drizzle-orm/pg-core";
 
@@ -20,6 +21,8 @@ export const Settings = pgTable("settings", {
   imageNegPrompt: text("imageNegPrompt"),
   leonardomodel: uuid("leonardomodel"),
   leonardoelements: json("leonardoelements"),
+  leonardowidth: integer("leonardowidth"),
+  leonardoheight: integer("leonardoheight"),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
 });

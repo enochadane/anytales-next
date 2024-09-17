@@ -144,16 +144,15 @@ export const POST = async (req: Request) => {
     );
 
     const leonardoPromptObj = {
-      height: 568,
+      height: settingsObj[0].leonardheight,
       modelId: settingsObj[0].leonardomodel,
       num_images: 1,
       presetStyle: "LEONARDO",
       prompt: leoPrompt,
       negative_prompt: settingsObj[0].imageNegPrompt,
-      width: 1024,
+      width: settingsObj[0].leonardwidth,
       elements: settingsObj[0].leonardoelements,
     };
-    console.log(leonardoPromptObj);
     const leoAPIKey = "d88aa50d-fcaa-493f-abf0-47fdb60d732b";
     const options = {
       method: "POST",
@@ -164,8 +163,6 @@ export const POST = async (req: Request) => {
       },
       body: JSON.stringify(leonardoPromptObj),
     };
-    console.log(index);
-    console.log(options);
     return fetch("https://cloud.leonardo.ai/api/rest/v1/generations", options)
       .then((response) => response.json())
       .then((response) => {
