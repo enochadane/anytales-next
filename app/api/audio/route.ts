@@ -113,7 +113,7 @@ export const PUT = async (req: NextRequest) => {
       return client.audio.speech.create({
         model: "tts-1",
         voice: "alloy",
-        input: "Today is a wonderful day to build something people love!",
+        input: page.pageText,
       });
     });
 

@@ -84,20 +84,33 @@ export const PUT = async (
       return client.audio.speech.create({
         model: "tts-1",
         voice: "alloy",
-        input: "Today is a wonderful day to build something people love!",
+        input: page.pageText,
       });
     });
 
     const audioResponses = await Promise.all(audioPromises);
+    const dictationPromises: any = [];
 
     const bufferPromises = audioResponses.map((resp, ind) => {
+      dictationPromises.push(
+        client.audio.transcriptions.create({
+          file: resp.body,
+          model: "whisper-1",
+          response_format: "verbose_json",
+          timestamp_granularities: ["word"],
+        })
+      );
+
       return streamToBuffer(resp.body);
     });
 
     const bufferResponses = await Promise.all(bufferPromises);
+    const dictationResponses = await Promise.all(dictationPromises);
+    console.log(dictationResponses);
 
     const durationPromises = bufferResponses.map((buffer, ind) => {
       let pageNum = ind + 1;
+
       return mp3Duration(buffer, function (err: any, duration: number) {
         if (err) return console.log(err.message);
         storyDB.addAudioLength(searchUuid as string, duration, pageNum);
