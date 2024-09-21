@@ -106,17 +106,16 @@ export const PUT = async (
       });
     });
 
-    const dictationPromises = bufferResponses.map((buffer) => {
+    const dictationPromises = bufferResponses.map(async (buffer) => {
       const audioReadStream = Readable.from(buffer);
 
-      return toFile(audioReadStream, "tmpfile.mp3").then((tmpFile) => {
-        console.log(tmpFile);
-        client.audio.transcriptions.create({
-          file: tmpFile,
-          model: "whisper-1",
-          response_format: "verbose_json",
-          timestamp_granularities: ["word"],
-        });
+      const tmpFile = await toFile(audioReadStream, "tmpfile.mp3");
+      console.log(tmpFile);
+      return await client.audio.transcriptions.create({
+        file: tmpFile,
+        model: "whisper-1",
+        response_format: "verbose_json",
+        timestamp_granularities: ["word"],
       });
     });
 
