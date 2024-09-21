@@ -110,7 +110,6 @@ export const PUT = async (
       const audioReadStream = Readable.from(buffer);
 
       const tmpFile = await toFile(audioReadStream, "tmpfile.mp3");
-      console.log(tmpFile);
       return await client.audio.transcriptions.create({
         file: tmpFile,
         model: "whisper-1",
@@ -121,11 +120,11 @@ export const PUT = async (
 
     const dictationResponses = await Promise.all(dictationPromises);
     console.log("Dictation");
-    console.log(dictationResponses);
+    dictationResponses.forEach((dictResp, ind) => {
+      console.log(dictResp);
+    });
 
     const durationResponses = await Promise.all(durationPromises);
-    console.log("Duration");
-    console.log(durationResponses);
 
     const s3promises = bufferResponses.map(async (buffer, ind) => {
       let pageNum = ind + 1;
