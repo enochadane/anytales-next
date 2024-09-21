@@ -121,13 +121,10 @@ export const PUT = async (
     const dictationResponses = await Promise.all(dictationPromises);
     console.log("Dictation");
     dictationResponses.forEach((dictResp, ind) => {
-      //console.log(dictResp);
+      let pageNum = ind + 1;
       const cleanObj = { ...(dictResp as { words: []; text: string }) };
-      //console.log("Base Obj");
-      //console.log(cleanObj);
-      console.log("Page " + ind);
-      console.log("Words");
       console.log(cleanObj.words);
+      storyDB.addAudioTimestamps(searchUuid as string, cleanObj.words, pageNum);
     });
 
     const durationResponses = await Promise.all(durationPromises);

@@ -6,6 +6,7 @@ import {
   pgTable,
   timestamp,
   doublePrecision,
+  json,
 } from "drizzle-orm/pg-core";
 
 export const Stories = pgTable("stories", {
@@ -21,6 +22,7 @@ export const Stories = pgTable("stories", {
   audioStatus: varchar("audiostatus", { length: 100 }),
   audioLength: doublePrecision("audiolength"),
   title: varchar("title", { length: 255 }),
+  timestamps: json("timestamps"),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
 });

@@ -49,6 +49,17 @@ export class StoryRepository {
       .where(eq(Settings.uuid, data.uuid));
   };
 
+  addAudioTimestamps = async (
+    storyUuid: string,
+    timestamps: object[],
+    pageNum: number
+  ) => {
+    await this.db
+      .update(Pages)
+      .set({ timestamps: timestamps })
+      .where(and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum)));
+  };
+
   addAudioLength = async (
     storyUuid: string,
     seconds: number,
@@ -62,9 +73,7 @@ export class StoryRepository {
     await this.db
       .update(Pages)
       .set({ audioLength: seconds })
-      .where(
-        and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum + 1))
-      );
+      .where(and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum)));
   };
 
   updateImageUrl = async (generationId: any, url: string) => {
