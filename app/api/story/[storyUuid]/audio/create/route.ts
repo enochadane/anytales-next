@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+const { Readable } = require("stream");
 
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 const mp3Duration = require("mp3-duration");
@@ -93,31 +94,31 @@ export const PUT = async (
 
     console.log("Buffers");
     const bufferPromises = audioResponses.map((resp, ind) => {
-      console.log(resp.body);
+      return streamToBuffer(resp.body);
+    });
+
+    const bufferResponses = await Promise.all(bufferPromises);
+
+    const durationPromises = bufferResponses.map((buffer, ind) => {
+      let pageNum = ind + 1;
+
       dictationPromises.push(
         client.audio.transcriptions.create({
-          file: resp.body,
+          file: Readable.from(buffer),
           model: "whisper-1",
           response_format: "verbose_json",
           timestamp_granularities: ["word"],
         })
       );
 
-      return streamToBuffer(resp.body);
-    });
-
-    const bufferResponses = await Promise.all(bufferPromises);
-    const dictationResponses = await Promise.all(dictationPromises);
-    console.log(dictationResponses);
-
-    const durationPromises = bufferResponses.map((buffer, ind) => {
-      let pageNum = ind + 1;
-
       return mp3Duration(buffer, function (err: any, duration: number) {
         if (err) return console.log(err.message);
         storyDB.addAudioLength(searchUuid as string, duration, pageNum);
       });
     });
+
+    const dictationResponses = await Promise.all(dictationPromises);
+    console.log(dictationResponses);
 
     const durationResponses = await Promise.all(durationPromises);
     console.log(durationResponses);
