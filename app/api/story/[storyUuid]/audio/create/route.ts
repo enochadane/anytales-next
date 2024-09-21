@@ -105,7 +105,7 @@ export const PUT = async (
       audioReadStream.path = `tmpfile.mp3`;
 
       const tmpFile = new Blob([audioReadStream], {
-        type: "application/octet-stream",
+        type: "audio/mpeg",
       }) as any;
       tmpFile.name = "audio.mp3";
       tmpFile.lastModified = Date.now();
