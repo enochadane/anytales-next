@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 const { Readable } = require("stream");
+import { toFile } from "openai/uploads";
 
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 const mp3Duration = require("mp3-duration");
@@ -102,20 +103,15 @@ export const PUT = async (
       let pageNum = ind + 1;
 
       const audioReadStream = Readable.from(buffer);
-      audioReadStream.path = `tmpfile.mp3`;
-
-      const tmpFile = new Blob([audioReadStream], {
-        type: "audio/mpeg",
-      }) as any;
-      tmpFile.name = "audio.mp3";
-      tmpFile.lastModified = Date.now();
 
       dictationPromises.push(
-        client.audio.transcriptions.create({
-          file: tmpFile,
-          model: "whisper-1",
-          response_format: "verbose_json",
-          timestamp_granularities: ["word"],
+        toFile(audioReadStream, "tmpfile.mp3").then((tmpFile) => {
+          client.audio.transcriptions.create({
+            file: tmpFile,
+            model: "whisper-1",
+            response_format: "verbose_json",
+            timestamp_granularities: ["word"],
+          });
         })
       );
 
