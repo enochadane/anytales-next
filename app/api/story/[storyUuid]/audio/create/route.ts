@@ -70,7 +70,7 @@ export const PUT = async (
   console.log(searchUuid);
   if (searchUuid) {
     const storyObj = await storyDB.getStoryInfo(searchUuid);
-
+    console.log(storyObj);
     let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
 
     const audioStyle = storyObj.story[0]["audioStyle"];
@@ -91,7 +91,9 @@ export const PUT = async (
     const audioResponses = await Promise.all(audioPromises);
     const dictationPromises: any = [];
 
+    console.log("Buffers");
     const bufferPromises = audioResponses.map((resp, ind) => {
+      console.log(resp.body);
       dictationPromises.push(
         client.audio.transcriptions.create({
           file: resp.body,
