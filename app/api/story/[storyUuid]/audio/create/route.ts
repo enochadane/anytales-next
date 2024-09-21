@@ -90,10 +90,8 @@ export const PUT = async (
     });
 
     const audioResponses = await Promise.all(audioPromises);
-    const dictationPromises: any = [];
 
-    console.log("Buffers");
-    const bufferPromises = audioResponses.map((resp, ind) => {
+    const bufferPromises = audioResponses.map(async (resp, ind) => {
       return streamToBuffer(resp.body);
     });
 
@@ -102,29 +100,32 @@ export const PUT = async (
     const durationPromises = bufferResponses.map((buffer, ind) => {
       let pageNum = ind + 1;
 
-      const audioReadStream = Readable.from(buffer);
-
-      dictationPromises.push(
-        toFile(audioReadStream, "tmpfile.mp3").then((tmpFile) => {
-          client.audio.transcriptions.create({
-            file: tmpFile,
-            model: "whisper-1",
-            response_format: "verbose_json",
-            timestamp_granularities: ["word"],
-          });
-        })
-      );
-
       return mp3Duration(buffer, function (err: any, duration: number) {
         if (err) return console.log(err.message);
         storyDB.addAudioLength(searchUuid as string, duration, pageNum);
       });
     });
 
+    const dictationPromises = bufferResponses.map((buffer) => {
+      const audioReadStream = Readable.from(buffer);
+
+      return toFile(audioReadStream, "tmpfile.mp3").then((tmpFile) => {
+        console.log(tmpFile);
+        client.audio.transcriptions.create({
+          file: tmpFile,
+          model: "whisper-1",
+          response_format: "verbose_json",
+          timestamp_granularities: ["word"],
+        });
+      });
+    });
+
     const dictationResponses = await Promise.all(dictationPromises);
+    console.log("Dictation");
     console.log(dictationResponses);
 
     const durationResponses = await Promise.all(durationPromises);
+    console.log("Duration");
     console.log(durationResponses);
 
     const s3promises = bufferResponses.map(async (buffer, ind) => {
@@ -139,7 +140,7 @@ export const PUT = async (
       // console.log(s3data)
       try {
         await s3Bucket.send(s3data);
-        console.log("Response obtained", s3data);
+        //console.log("Response obtained", s3data);
       } catch (err) {
         console.error("Error in uploading to S3 bucket", err);
         throw err;
