@@ -121,9 +121,12 @@ export const PUT = async (
     const dictationResponses = await Promise.all(dictationPromises);
     console.log("Dictation");
     dictationResponses.forEach((dictResp, ind) => {
-      console.log(dictResp);
+      //console.log(dictResp);
       const cleanObj = { ...(dictResp as { words: []; text: string }) };
-      console.log(cleanObj);
+      //console.log("Base Obj");
+      //console.log(cleanObj);
+      console.log("Page " + ind);
+      console.log("Words");
       console.log(cleanObj.words);
     });
 
