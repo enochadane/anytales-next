@@ -93,18 +93,6 @@ export const PUT = async (
 
     console.log("Buffers");
     const bufferPromises = audioResponses.map((resp, ind) => {
-      const tmpBlob = new Blob([resp.body], { type: "audio/mp3" });
-      const tmpFile = new File([tmpBlob], "pagesound.mp3");
-
-      dictationPromises.push(
-        client.audio.transcriptions.create({
-          file: tmpFile,
-          model: "whisper-1",
-          response_format: "verbose_json",
-          timestamp_granularities: ["word"],
-        })
-      );
-
       return streamToBuffer(resp.body);
     });
 
@@ -112,6 +100,18 @@ export const PUT = async (
 
     const durationPromises = bufferResponses.map((buffer, ind) => {
       let pageNum = ind + 1;
+
+      const audioReadStream = Readable.from(buffer);
+      audioReadStream.path = `tmpfile.mp3`;
+
+      dictationPromises.push(
+        client.audio.transcriptions.create({
+          file: audioReadStream,
+          model: "whisper-1",
+          response_format: "verbose_json",
+          timestamp_granularities: ["word"],
+        })
+      );
 
       return mp3Duration(buffer, function (err: any, duration: number) {
         if (err) return console.log(err.message);
