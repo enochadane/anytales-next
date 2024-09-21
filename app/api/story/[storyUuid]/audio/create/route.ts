@@ -71,7 +71,6 @@ export const PUT = async (
   console.log(searchUuid);
   if (searchUuid) {
     const storyObj = await storyDB.getStoryInfo(searchUuid);
-    console.log(storyObj);
     let openAiStyle: "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer";
 
     const audioStyle = storyObj.story[0]["audioStyle"];
@@ -94,6 +93,18 @@ export const PUT = async (
 
     console.log("Buffers");
     const bufferPromises = audioResponses.map((resp, ind) => {
+      const tmpBlob = new Blob([resp.body], { type: "audio/mp3" });
+      const tmpFile = new File([tmpBlob], "pagesound.mp3");
+
+      dictationPromises.push(
+        client.audio.transcriptions.create({
+          file: tmpFile,
+          model: "whisper-1",
+          response_format: "verbose_json",
+          timestamp_granularities: ["word"],
+        })
+      );
+
       return streamToBuffer(resp.body);
     });
 
@@ -101,15 +112,6 @@ export const PUT = async (
 
     const durationPromises = bufferResponses.map((buffer, ind) => {
       let pageNum = ind + 1;
-
-      dictationPromises.push(
-        client.audio.transcriptions.create({
-          file: Readable.from(buffer),
-          model: "whisper-1",
-          response_format: "verbose_json",
-          timestamp_granularities: ["word"],
-        })
-      );
 
       return mp3Duration(buffer, function (err: any, duration: number) {
         if (err) return console.log(err.message);
