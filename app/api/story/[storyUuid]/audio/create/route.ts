@@ -104,9 +104,15 @@ export const PUT = async (
       const audioReadStream = Readable.from(buffer);
       audioReadStream.path = `tmpfile.mp3`;
 
+      const tmpFile = new Blob([audioReadStream], {
+        type: "application/octet-stream",
+      }) as any;
+      tmpFile.name = "audio.mp3";
+      tmpFile.lastModified = Date.now();
+
       dictationPromises.push(
         client.audio.transcriptions.create({
-          file: audioReadStream,
+          file: tmpFile,
           model: "whisper-1",
           response_format: "verbose_json",
           timestamp_granularities: ["word"],
