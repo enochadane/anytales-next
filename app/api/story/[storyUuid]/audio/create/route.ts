@@ -169,8 +169,9 @@ export const PUT = async (
       console.error("Error fetching", err);
     }
     */
+    const updatedStoryObj = await storyDB.getStoryInfo(searchUuid);
 
-    return NextResponse.json({ story: storyObj }, { status: 200 });
+    return NextResponse.json({ story: updatedStoryObj }, { status: 200 });
   }
 };
 

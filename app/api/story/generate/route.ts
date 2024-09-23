@@ -90,8 +90,9 @@ export const POST = async (req: Request) => {
       Title: string;
     };
   } = {};
-
+  console.log(pages);
   const imagePromptPromises = Object.keys(pages).map((pageNum) => {
+    console.log(pageNum);
     const intPageNum = parseInt(pageNum, 10);
 
     pagesObjArr[intPageNum] = {
