@@ -54,8 +54,8 @@ export const POST = async (req: Request) => {
   storyGenPrompt = storyGenPrompt.replace("[[PARENTGOAL]]", data.parentGoal);
   storyGenPrompt = storyGenPrompt.replace("[[TITLE]]", data.title);
 
-  console.log("Initial Prompt");
-  console.log(storyGenPrompt);
+  // console.log("Initial Prompt");
+  // console.log(storyGenPrompt);
 
   const storyDataItems = storyGenPrompt.match(/{{(.*?)}}/g);
   storyDataItems?.forEach((item: string) => {
@@ -63,8 +63,8 @@ export const POST = async (req: Request) => {
     storyGenPrompt = storyGenPrompt.replace(item, storyData[itemKey]);
   });
 
-  console.log("Processed Prompt");
-  console.log(storyGenPrompt);
+  // console.log("Processed Prompt");
+  // console.log(storyGenPrompt);
 
   const storyBodyCompletion = await client.chat.completions.create({
     messages: [
@@ -76,6 +76,14 @@ export const POST = async (req: Request) => {
     ],
     model: "gpt-3.5-turbo",
   });
+
+  console.log("Story body completion");
+  console.log(storyBodyCompletion);
+  console.log("Choices");
+  console.log(storyBodyCompletion.choices[0]);
+
+  console.log("Message");
+  console.log(storyBodyCompletion.choices[0].message);
 
   const pages = processPages(
     storyBodyCompletion.choices[0].message.content as string
@@ -90,6 +98,7 @@ export const POST = async (req: Request) => {
       Title: string;
     };
   } = {};
+  console.log("Pages");
   console.log(pages);
   const imagePromptPromises = Object.keys(pages).map((pageNum) => {
     console.log(pageNum);
