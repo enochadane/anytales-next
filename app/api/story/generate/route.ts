@@ -78,13 +78,13 @@ export const POST = async (req: Request) => {
     model: openAImodel,
   });
 
-  console.log("Story body completion");
-  console.log(storyBodyCompletion);
-  console.log("Choices");
-  console.log(storyBodyCompletion.choices[0]);
+  // console.log("Story body completion");
+  // console.log(storyBodyCompletion);
+  // console.log("Choices");
+  // console.log(storyBodyCompletion.choices[0]);
 
-  console.log("Message");
-  console.log(storyBodyCompletion.choices[0].message);
+  // console.log("Message");
+  // console.log(storyBodyCompletion.choices[0].message);
 
   const pages = processPages(
     storyBodyCompletion.choices[0].message.content as string
@@ -131,12 +131,12 @@ export const POST = async (req: Request) => {
     const storyDataItems = pagePrompt.match(/{{(.*?)}}/g);
     storyDataItems.forEach((item: any) => {
       const itemKey = item.slice(2, -2);
-      console.log(itemKey);
-      console.log(storyData[itemKey]);
+      // console.log(itemKey);
+      // console.log(storyData[itemKey]);
       pagePrompt = pagePrompt.replace(item, storyData[itemKey]);
     });
-    console.log("Processed Page Prompt");
-    console.log(pagePrompt);
+    //console.log("Processed Page Prompt");
+    //console.log(pagePrompt);
 
     return client.chat.completions.create({
       messages: [
@@ -217,7 +217,9 @@ const processPages = (content: string) => {
       let bits = page.split(":");
       const pageNum = parseInt(bits[0].substring(5), 10);
       const pageText = bits[bits.length - 1].trim();
-      pageObj[pageNum] = pageText;
+      if (typeof pageNum === "number") {
+        pageObj[pageNum] = pageText;
+      }
     }
   });
   return pageObj;
