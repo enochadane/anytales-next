@@ -136,11 +136,13 @@ export const POST = async (req: Request) => {
 
   console.log("Image Prompts done");
   console.log(imagePrompts);
+  console.log(pagesObjArr);
 
   const generationIds: {}[] = [];
   const imageGenerationPromises = Object.keys(imagePrompts).map((index) => {
     const prompt = imagePrompts[index as any];
     const pageNum = parseInt(index, 10) + 1;
+    console.log(pageNum);
     pagesObjArr[pageNum].text = prompt.choices[0].message.content as string;
 
     const leoPrompt = settingsObj[0].imagePrompt.replace(
