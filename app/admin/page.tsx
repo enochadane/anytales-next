@@ -56,7 +56,7 @@ export default function Admin() {
   };
 
   useEffect(() => {
-    fetch("/api/settings?engine=gpt-3.5-turbo")
+    fetch("/api/settings?engine=gpt-4o-mini")
       .then((res) => res.json())
       .then((data) => {
         console.log(data);
