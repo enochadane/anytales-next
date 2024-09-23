@@ -14,8 +14,9 @@ export const POST = async (req: Request) => {
   const storyDB = new StoryRepository();
 
   //console.log("Get settings obj");
-  const settingsObj = await storyDB.getStoryPrompts("gpt-3.5-turbo");
-
+  let openAImodel = "gpt-3.5-turbo";
+  const settingsObj = await storyDB.getStoryPrompts(openAImodel);
+  openAImodel = "gpt-4o-mini";
   //console.log(settingsObj);
 
   let initialOpenAIPrompt = settingsObj[0].initialOpenAIPrompt;
@@ -39,7 +40,7 @@ export const POST = async (req: Request) => {
       },
       { role: "user", content: initialOpenAIPrompt },
     ],
-    model: "gpt-3.5-turbo",
+    model: openAImodel,
   });
 
   const storyData = processResponse(
@@ -74,7 +75,7 @@ export const POST = async (req: Request) => {
       },
       { role: "user", content: storyGenPrompt },
     ],
-    model: "gpt-3.5-turbo",
+    model: openAImodel,
   });
 
   console.log("Story body completion");
@@ -145,7 +146,7 @@ export const POST = async (req: Request) => {
         },
         { role: "user", content: pagePrompt },
       ],
-      model: "gpt-3.5-turbo",
+      model: openAImodel,
     });
   });
 
