@@ -82,8 +82,8 @@ export const POST = async (req: Request) => {
   // console.log("Choices");
   // console.log(storyBodyCompletion.choices[0]);
 
-  // console.log("Message");
-  // console.log(storyBodyCompletion.choices[0].message);
+  console.log("Message");
+  console.log(storyBodyCompletion.choices[0].message);
 
   const pages = processPages(
     storyBodyCompletion.choices[0].message.content as string
