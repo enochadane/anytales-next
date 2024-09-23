@@ -113,6 +113,8 @@ export const POST = async (req: Request) => {
     const storyDataItems = pagePrompt.match(/{{(.*?)}}/g);
     storyDataItems.forEach((item: any) => {
       const itemKey = item.slice(2, -2);
+      console.log(itemKey);
+      console.log(storyData[itemKey]);
       pagePrompt = pagePrompt.replace(item, storyData[itemKey]);
     });
     console.log("Processed Page Prompt");
@@ -131,6 +133,9 @@ export const POST = async (req: Request) => {
   });
 
   const imagePrompts = await Promise.all(imagePromptPromises);
+
+  console.log("Image Prompts done");
+  console.log(imagePrompts);
 
   const generationIds: {}[] = [];
   const imageGenerationPromises = Object.keys(imagePrompts).map((index) => {
