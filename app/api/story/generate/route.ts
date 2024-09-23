@@ -108,7 +108,7 @@ export const POST = async (req: Request) => {
     );
   }
   const imagePromptPromises = Object.keys(pages).map((pageNum) => {
-    console.log(pageNum);
+    //console.log(pageNum);
     const intPageNum = parseInt(pageNum, 10);
 
     pagesObjArr[intPageNum] = {
@@ -120,8 +120,8 @@ export const POST = async (req: Request) => {
     };
 
     let pagePrompt = settingsObj[0].pagePrompt;
-    console.log("Initial Page Prompt");
-    console.log(pagePrompt);
+    // console.log("Initial Page Prompt");
+    // console.log(pagePrompt);
 
     pagePrompt = pagePrompt.replace("[[PAGENUM]]", pageNum);
     pagePrompt = pagePrompt.replace("[[STORYPAGE]]", pages[intPageNum]);
@@ -151,9 +151,9 @@ export const POST = async (req: Request) => {
 
   const imagePrompts = await Promise.all(imagePromptPromises);
 
-  console.log("Image Prompts done");
-  console.log(imagePrompts);
-  console.log(pagesObjArr);
+  // console.log("Image Prompts done");
+  // console.log(imagePrompts);
+  // console.log(pagesObjArr);
 
   const generationIds: {}[] = [];
   const imageGenerationPromises = Object.keys(imagePrompts).map((index) => {
@@ -198,7 +198,7 @@ export const POST = async (req: Request) => {
   });
 
   const imagePromptResponses = await Promise.all(imageGenerationPromises);
-  console.log(generationIds);
+  //console.log(generationIds);
 
   await storyDB.addStory(data, pagesObjArr, null);
 
@@ -214,6 +214,7 @@ const processPages = (content: string) => {
   pages.forEach((page) => {
     if (page) {
       let bits = page.split(":");
+      console.log(bits);
       const pageNum = parseInt(bits[0].substring(5), 10);
       const pageText = bits[bits.length - 1].trim();
       if (typeof pageNum === "number") {
