@@ -100,6 +100,13 @@ export const POST = async (req: Request) => {
   } = {};
   console.log("Pages");
   console.log(pages);
+
+  if (pages["NaN"]) {
+    return NextResponse.json(
+      { message: "error", error: pages["NaN"] },
+      { status: 400 }
+    );
+  }
   const imagePromptPromises = Object.keys(pages).map((pageNum) => {
     console.log(pageNum);
     const intPageNum = parseInt(pageNum, 10);
