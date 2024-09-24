@@ -40,13 +40,14 @@ export const POST = async (req: Request) => {
 };
 
 const upload = async (url: string, searchUuid: string, pageNum: number) => {
+  console.log(url);
   const response = await fetch(url);
   const contentType = response.headers.get("content-type") ?? undefined;
   const contentLength =
     response.headers.get("content-length") != null
       ? Number(response.headers.get("content-length"))
       : undefined;
-
+  console.log(response.body);
   const s3data = new PutObjectCommand({
     Bucket: "anytalesdev-stories",
     Key: `${searchUuid}/page${pageNum}.jpg`,
