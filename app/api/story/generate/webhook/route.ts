@@ -47,7 +47,8 @@ const upload = async (url: string, searchUuid: string, pageNum: number) => {
     response.headers.get("content-length") != null
       ? Number(response.headers.get("content-length"))
       : undefined;
-
+  console.log(response.body);
+  console.log(typeof response.body);
   const buffer = await streamToBuffer(response.body);
   const s3data = new PutObjectCommand({
     Bucket: "anytalesdev-stories",
