@@ -216,9 +216,11 @@ const processPages = (content: string) => {
       let bits = page.split(":");
       console.log(bits);
       let pageNum = parseInt(bits[0].substring(5), 10);
+      console.log(pageNum);
       if (isNaN(pageNum)) {
-        if (typeof bits[1] === "number") {
-          pageNum = bits[1];
+        console.log(typeof pageNum);
+        if (!isNaN(parseInt(bits[1], 10))) {
+          pageNum = parseInt(bits[1], 10);
         }
       }
       const pageText = bits[bits.length - 1].trim();
