@@ -47,11 +47,12 @@ const upload = async (url: string, searchUuid: string, pageNum: number) => {
     response.headers.get("content-length") != null
       ? Number(response.headers.get("content-length"))
       : undefined;
-  console.log(response.body);
+
+  const buffer = await streamToBuffer(response.body);
   const s3data = new PutObjectCommand({
     Bucket: "anytalesdev-stories",
     Key: `${searchUuid}/page${pageNum}.jpg`,
-    Body: response.body,
+    Body: buffer,
     ContentType: contentType,
     ContentLength: contentLength,
     ContentEncoding: "base64",
@@ -66,3 +67,25 @@ const upload = async (url: string, searchUuid: string, pageNum: number) => {
     throw err;
   }
 };
+
+async function streamToBuffer(readableStream: any) {
+  return new Promise((resolve, reject) => {
+    const chunks: any = [];
+    readableStream.on("data", (data: any) => {
+      if (typeof data === "string") {
+        // Convert string to Buffer assuming UTF-8 encoding
+        chunks.push(Buffer.from(data, "utf-8"));
+      } else if (data instanceof Buffer) {
+        chunks.push(data);
+      } else {
+        // Convert other data types to JSON and then to a Buffer
+        const jsonData = JSON.stringify(data);
+        chunks.push(Buffer.from(jsonData, "utf-8"));
+      }
+    });
+    readableStream.on("end", () => {
+      resolve(Buffer.concat(chunks));
+    });
+    readableStream.on("error", reject);
+  });
+}
