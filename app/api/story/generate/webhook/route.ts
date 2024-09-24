@@ -26,7 +26,7 @@ export const POST = async (req: Request) => {
   );
 
   await upload(
-    data.data.objects.images[0].url,
+    data.data.object.images[0].url,
     pageObj.storyUuid,
     pageObj.pageNum
   );
