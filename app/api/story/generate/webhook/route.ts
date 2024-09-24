@@ -21,19 +21,19 @@ export const POST = async (req: Request) => {
 
   const storyDB = new StoryRepository();
 
-  const pageObj = await storyDB.getPageByGenerationId(
-    data.data.object.images[0].generationId
-  );
+  // const pageObj = await storyDB.getPageByGenerationId(
+  //   data.data.object.images[0].generationId
+  // );
 
-  await upload(
-    data.data.object.images[0].url,
-    pageObj.storyUuid,
-    pageObj.pageNum
-  );
+  // await upload(
+  //   data.data.object.images[0].url,
+  //   pageObj.storyUuid,
+  //   pageObj.pageNum
+  // );
 
   await storyDB.updateImageUrl(
     data.data.object.images[0].generationId,
-    `https://anytalesdev-stories.s3.us-west-2.amazonaws.com/${pageObj.storyUuid}/page${pageObj.pageNum}.mp3`
+    data.data.object.images[0].url
   );
 
   return NextResponse.json({ message: "success" }, { status: 200 });
