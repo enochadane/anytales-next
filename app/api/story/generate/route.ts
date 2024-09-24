@@ -190,7 +190,7 @@ export const POST = async (req: Request) => {
     return fetch("https://cloud.leonardo.ai/api/rest/v1/generations", options)
       .then((response) => response.json())
       .then((response) => {
-        console.log(response);
+        //console.log(response);
         pagesObjArr[pageNum].url = response.sdGenerationJob.generationId;
         generationIds.push({ index: index, response: response });
       })
@@ -215,7 +215,12 @@ const processPages = (content: string) => {
     if (page) {
       let bits = page.split(":");
       console.log(bits);
-      const pageNum = parseInt(bits[0].substring(5), 10);
+      let pageNum = parseInt(bits[0].substring(5), 10);
+      if (isNaN(pageNum)) {
+        if (typeof bits[1] === "number") {
+          pageNum = bits[1];
+        }
+      }
       const pageText = bits[bits.length - 1].trim();
       if (typeof pageNum === "number") {
         pageObj[pageNum] = pageText;
