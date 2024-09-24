@@ -19,6 +19,7 @@ export const Pages = pgTable("pages", {
   audioLength: doublePrecision("audiolength"),
   title: text("title"),
   timestamps: json("timestamps"),
+  audiourl: varchar("audiourl"),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
 });

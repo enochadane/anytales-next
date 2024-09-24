@@ -22,6 +22,13 @@ export class StoryRepository {
       .where(eq(Settings.engine, engine));
   };
 
+  getPageByGenerationId = async (generationId: string) => {
+    return await this.db
+      .select()
+      .from(Pages)
+      .where(eq(Pages.imgUrl, generationId));
+  };
+
   updateSettings = async (data: any) => {
     data["createdAt"] = new Date(moment(data.createdAt).toISOString());
     data["updatedAt"] = new Date(moment(data.updatedAt).toISOString());
@@ -57,6 +64,15 @@ export class StoryRepository {
     await this.db
       .update(Pages)
       .set({ timestamps: timestamps })
+      .where(and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum)));
+  };
+
+  setAudioPage = async (storyUuid: string, pageNum: number) => {
+    await this.db
+      .update(Pages)
+      .set({
+        audiourl: `https://anytalesdev-stories.s3.us-west-2.amazonaws.com/${storyUuid}/page${pageNum}.mp3`,
+      })
       .where(and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum)));
   };
 

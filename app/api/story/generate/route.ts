@@ -223,7 +223,7 @@ const processPages = (content: string) => {
       }
       const pageText = bits[bits.length - 1].trim();
       if (typeof pageNum === "number") {
-        pageObj[pageNum] = pageText;
+        if (pageText) pageObj[pageNum] = pageText;
       }
     }
   });

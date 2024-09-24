@@ -1,5 +1,13 @@
 import { NextResponse } from "next/server";
 import { StoryRepository } from "@/repositories/StoryRepository";
+const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+const s3Bucket = new S3Client({
+  region: "us-west-2",
+  credentials: {
+    accessKeyId: process.env.S3_ACCESS_KEY_ID,
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+  },
+});
 
 export const POST = async (req: Request) => {
   const data = await req.json();
@@ -13,10 +21,47 @@ export const POST = async (req: Request) => {
 
   const storyDB = new StoryRepository();
 
+  const pageObj = await storyDB.getPageByGenerationId(
+    data.data.object.images[0].generationId
+  );
+
+  await upload(
+    data.data.objects.images[0].url,
+    pageObj.storyUuid,
+    pageObj.pageNum
+  );
+
   await storyDB.updateImageUrl(
     data.data.object.images[0].generationId,
-    data.data.object.images[0].url
+    `https://anytalesdev-stories.s3.us-west-2.amazonaws.com/${pageObj.storyUuid}/page${pageObj.pageNum}.mp3`
   );
 
   return NextResponse.json({ message: "success" }, { status: 200 });
+};
+
+const upload = async (url: string, searchUuid: string, pageNum: number) => {
+  const response = await fetch(url);
+  const contentType = response.headers.get("content-type") ?? undefined;
+  const contentLength =
+    response.headers.get("content-length") != null
+      ? Number(response.headers.get("content-length"))
+      : undefined;
+
+  const s3data = new PutObjectCommand({
+    Bucket: "anytalesdev-stories",
+    Key: `${searchUuid}/page${pageNum}.jpg`,
+    Body: response.body,
+    ContentType: contentType,
+    ContentLength: contentLength,
+    ContentEncoding: "base64",
+  });
+  // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
+  // console.log(s3data)
+  try {
+    await s3Bucket.send(s3data);
+    //console.log("Response obtained", s3data);
+  } catch (err) {
+    console.error("Error in uploading to S3 bucket", err);
+    throw err;
+  }
 };

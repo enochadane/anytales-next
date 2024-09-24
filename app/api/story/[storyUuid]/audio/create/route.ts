@@ -141,6 +141,7 @@ export const PUT = async (
       // console.log(s3data)
       try {
         await s3Bucket.send(s3data);
+        await storyDB.setAudioPage(searchUuid, pageNum);
         //console.log("Response obtained", s3data);
       } catch (err) {
         console.error("Error in uploading to S3 bucket", err);
