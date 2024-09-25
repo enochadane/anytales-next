@@ -50,8 +50,21 @@ export const GET = async (req: NextRequest) => {
 
   const photoResults = await Promise.all(photoPromises);
 
+  const firstPages = [] as any;
+
+  photoResults.forEach((photoList) => {
+    const firstPageString = photoList[0].slice(41, -4);
+    firstPages.push(firstPageString);
+    const firstPageNum = parseInt(firstPageString, 10);
+  });
+
   return NextResponse.json(
-    { with: storiesWithUrl, without: storiesWithNoUrl, photoResults },
+    {
+      with: storiesWithUrl,
+      without: storiesWithNoUrl,
+      firstPages,
+      photoResults,
+    },
     { status: 200 }
   );
 };
