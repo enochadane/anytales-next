@@ -31,14 +31,21 @@ export const GET = async (req: NextRequest) => {
     .where(eq(Stories.audioStatus, "complete"));
   console.log(audioStories);
 
-  let storiesWithNoUrl = [];
+  let storiesWithNoUrl = [] as any;
+  let storiesWithUrl = [] as any;
 
   const storyPromises = audioStories.map((story) => {
     return db.select().from(Pages).where(eq(Pages.storyUuid, story.uuid));
   });
 
   const storyPromiseResults = await Promise.all(storyPromises);
-  console.log(storyPromiseResults);
+  storyPromiseResults.forEach((pages) => {
+    if (!pages[0].audiourl) storiesWithNoUrl.push(pages[0].storyUuid);
+    else storiesWithUrl.push(pages[0].storyUuid);
+  });
 
-  return NextResponse.json({ storyPromiseResults }, { status: 200 });
+  return NextResponse.json(
+    { with: storiesWithUrl, without: storiesWithNoUrl },
+    { status: 200 }
+  );
 };
