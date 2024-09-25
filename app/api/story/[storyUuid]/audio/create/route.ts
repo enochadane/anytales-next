@@ -172,7 +172,10 @@ export const PUT = async (
     */
     const updatedStoryObj = await storyDB.getStoryInfo(searchUuid);
 
-    return NextResponse.json({ story: updatedStoryObj }, { status: 200 });
+    return NextResponse.json(
+      { story: storyObj.story[0], pages: storyObj.pages },
+      { status: 200 }
+    );
   }
 };
 
