@@ -3,6 +3,7 @@ const { eq, asc, and, gt, lt, sql, desc, inArray } = require("drizzle-orm");
 import { NextResponse } from "next/server";
 import { type NextRequest } from "next/server";
 const { S3Client, ListObjectsV2Command } = require("@aws-sdk/client-s3");
+import console from "console";
 
 const storyDB = new StoryRepository();
 
@@ -45,6 +46,9 @@ export const GET = async (req: NextRequest) => {
     if (!pages[0].audiourl) storiesWithNoUrl.push(pages[0].storyUuid);
     else storiesWithUrl.push(pages[0].storyUuid);
   });
+  storiesWithNoUrl.push("TEST");
+  storiesWithUrl.push("TESTING");
+  console.log(storiesWithNoUrl);
 
   const photoPromises = storiesWithNoUrl.map((storyUuid: any) => {
     return getPhotos(storyUuid);
@@ -54,7 +58,7 @@ export const GET = async (req: NextRequest) => {
 
   const updatePromises = [] as any;
   console.log("Photo Results");
-
+  /*
   photoResults.forEach((photoList) => {
     const firstPageString = photoList[0].slice(41, -4);
     const firstPageNum = parseInt(firstPageString, 10);
@@ -88,8 +92,9 @@ export const GET = async (req: NextRequest) => {
       })
     );
   });
+  */
 
-  await Promise.all(updatePromises);
+  //await Promise.all(updatePromises);
 
   return NextResponse.json(
     {
