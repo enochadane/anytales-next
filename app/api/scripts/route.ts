@@ -1,0 +1,44 @@
+import { StoryRepository } from "@/repositories/StoryRepository";
+const { eq, asc, and, gt, lt, sql, desc, inArray } = require("drizzle-orm");
+import { NextResponse } from "next/server";
+import { type NextRequest } from "next/server";
+const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+
+const storyDB = new StoryRepository();
+
+import { Stories } from "@/schemas/stories";
+
+import { Pages } from "@/schemas/pages";
+import { drizzle } from "drizzle-orm/neon-http";
+import { neon } from "@neondatabase/serverless";
+
+const connection = neon(process.env.POSTGRES_DB_URL as string);
+
+const s3Bucket = new S3Client({
+  region: "us-west-2",
+  credentials: {
+    accessKeyId: process.env.S3_ACCESS_KEY_ID,
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+  },
+});
+
+export const GET = async (req: NextRequest) => {
+  const db = drizzle(connection);
+
+  const audioStories = await db
+    .select()
+    .from(Stories)
+    .where(eq(Stories.audioStatus, "complete"));
+  console.log(audioStories);
+
+  let storiesWithNoUrl = [];
+
+  const storyPromises = audioStories.map((story) => {
+    return db.select().from(Pages).where(eq(Pages.storyUuid, story.uuid));
+  });
+
+  const storyPromiseResults = await Promise.all(storyPromises);
+  console.log(storyPromiseResults);
+
+  return NextResponse.json({ storyPromiseResults }, { status: 200 });
+};
