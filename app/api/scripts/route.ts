@@ -50,15 +50,12 @@ export const GET = async (req: NextRequest) => {
 
   const photoResults = await Promise.all(photoPromises);
 
-  const firstPages = [] as any;
-
   const updatePromises = [] as any;
-
+  console.log("Photo Results");
   photoResults.forEach((photoList) => {
     const firstPageString = photoList[0].slice(41, -4);
     const firstPageNum = parseInt(firstPageString, 10);
     const storyUuid = photoList[0].substr(0, 36);
-    firstPages.push(firstPageNum + " " + storyUuid);
     let pageNumShift = 0;
     if (firstPageNum == 0) {
       pageNumShift = 1;
@@ -67,7 +64,13 @@ export const GET = async (req: NextRequest) => {
       photoList.map((photo: any) => {
         const pageString = photo.slice(41, -4);
         const pageNum = parseInt(pageString, 10);
-
+        console.log(
+          storyUuid +
+            " " +
+            pageNum +
+            " " +
+            `https://anytalesdev-stories.s3.us-west-2.amazonaws.com/${photo}`
+        );
         return db
           .update(Pages)
           .set({
@@ -89,7 +92,6 @@ export const GET = async (req: NextRequest) => {
     {
       with: storiesWithUrl,
       without: storiesWithNoUrl,
-      firstPages,
       photoResults,
     },
     { status: 200 }
