@@ -52,11 +52,38 @@ export const GET = async (req: NextRequest) => {
 
   const firstPages = [] as any;
 
+  const updatePromises = [] as any;
+
   photoResults.forEach((photoList) => {
     const firstPageString = photoList[0].slice(41, -4);
-    firstPages.push(firstPageString);
     const firstPageNum = parseInt(firstPageString, 10);
+    const storyUuid = photoList[0].substr(0, 36);
+    firstPages.push(firstPageNum + " " + storyUuid);
+    let pageNumShift = 0;
+    if (firstPageNum == 0) {
+      pageNumShift = 1;
+    }
+    updatePromises.push(
+      photoList.map((photo: any) => {
+        const pageString = photo.slice(41, -4);
+        const pageNum = parseInt(pageString, 10);
+
+        return db
+          .update(Pages)
+          .set({
+            audiourl: `https://anytalesdev-stories.s3.us-west-2.amazonaws.com/${photo}`,
+          })
+          .where(
+            and(
+              eq(Pages.storyUuid, storyUuid),
+              eq(Pages.pageNum, pageNum + pageNumShift)
+            )
+          );
+      })
+    );
   });
+
+  await Promise.all(updatePromises);
 
   return NextResponse.json(
     {
