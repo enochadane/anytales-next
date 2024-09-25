@@ -2,7 +2,7 @@ import { StoryRepository } from "@/repositories/StoryRepository";
 const { eq, asc, and, gt, lt, sql, desc, inArray } = require("drizzle-orm");
 import { NextResponse } from "next/server";
 import { type NextRequest } from "next/server";
-const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+const { S3Client, ListObjectsV2Command } = require("@aws-sdk/client-s3");
 
 const storyDB = new StoryRepository();
 
@@ -44,8 +44,27 @@ export const GET = async (req: NextRequest) => {
     else storiesWithUrl.push(pages[0].storyUuid);
   });
 
+  const photoPromises = storiesWithNoUrl.map((storyUuid: any) => {
+    return getPhotos(storyUuid);
+  });
+
+  const photoResults = await Promise.all(photoPromises);
+
   return NextResponse.json(
-    { with: storiesWithUrl, without: storiesWithNoUrl },
+    { with: storiesWithUrl, without: storiesWithNoUrl, photoResults },
     { status: 200 }
   );
+};
+
+const getPhotos = async (storyUuid: any) => {
+  const command = new ListObjectsV2Command({
+    Bucket: "anytalesdev-stories",
+    Delimiter: "/",
+    Prefix: storyUuid + "/",
+  });
+  const response = await s3Bucket.send(command);
+  const photoUrls = response.Contents?.map((file: any) => {
+    return file.Key;
+  });
+  return photoUrls;
 };
