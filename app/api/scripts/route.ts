@@ -24,11 +24,13 @@ const s3Bucket = new S3Client({
 
 export const GET = async (req: NextRequest) => {
   const db = drizzle(connection);
+  console.log("GET DATA");
 
   const audioStories = await db
     .select()
     .from(Stories)
     .where(eq(Stories.audioStatus, "complete"));
+
   console.log(audioStories);
 
   let storiesWithNoUrl = [] as any;
@@ -52,6 +54,7 @@ export const GET = async (req: NextRequest) => {
 
   const updatePromises = [] as any;
   console.log("Photo Results");
+
   photoResults.forEach((photoList) => {
     const firstPageString = photoList[0].slice(41, -4);
     const firstPageNum = parseInt(firstPageString, 10);
