@@ -15,10 +15,7 @@ export const POST = async (req: Request) => {
 
   //console.log("Get settings obj");
   const openAImodel = "gpt-4o-mini";
-  console.log(openAImodel);
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
-  console.log("Settings");
-  console.log(settingsObj);
   const storyUuid = data.uuid;
   //console.log(settingsObj);
 
@@ -102,8 +99,8 @@ export const POST = async (req: Request) => {
       Title: string;
     };
   } = {};
-  console.log("Pages");
-  console.log(pages);
+  // console.log("Pages");
+  // console.log(pages);
 
   if (pages["NaN"]) {
     return NextResponse.json(
@@ -180,16 +177,15 @@ export const POST = async (req: Request) => {
     );
 
     const leonardoPromptObj = {
-      height: parseInt(settingsObj[0].leonardheight, 10),
+      height: settingsObj[0].leonardheight,
       modelId: settingsObj[0].leonardomodel,
       num_images: 1,
       presetStyle: "LEONARDO",
       prompt: leoPrompt,
       negative_prompt: settingsObj[0].imageNegPrompt,
-      width: parseInt(settingsObj[0].leonardwidth, 10),
+      width: settingsObj[0].leonardwidth,
       elements: settingsObj[0].leonardoelements,
     };
-    console.log(leonardoPromptObj);
     const leoAPIKey = "d88aa50d-fcaa-493f-abf0-47fdb60d732b";
     const options = {
       method: "POST",
@@ -200,6 +196,7 @@ export const POST = async (req: Request) => {
       },
       body: JSON.stringify(leonardoPromptObj),
     };
+    console.log(options);
     return fetch("https://cloud.leonardo.ai/api/rest/v1/generations", options)
       .then((response) => response.json())
       .then((response) => {
