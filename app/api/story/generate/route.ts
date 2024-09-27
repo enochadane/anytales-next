@@ -17,6 +17,7 @@ export const POST = async (req: Request) => {
   const openAImodel = "gpt-4o-mini";
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
   console.log(settingsObj);
+  const storyUuid = data.uuid;
   //console.log(settingsObj);
 
   let initialOpenAIPrompt = settingsObj[0].initialOpenAIPrompt;
@@ -156,12 +157,20 @@ export const POST = async (req: Request) => {
   // console.log(imagePrompts);
   // console.log(pagesObjArr);
 
+  Object.keys(imagePrompts).forEach((index) => {
+    const prompt = imagePrompts[index as any];
+    const pageNum = parseInt(index, 10) + 1;
+    pagesObjArr[pageNum].text = prompt.choices[0].message.content as string;
+  });
+
+  await storyDB.addStory(data, pagesObjArr, null);
+
   const generationIds: {}[] = [];
   const imageGenerationPromises = Object.keys(imagePrompts).map((index) => {
     const prompt = imagePrompts[index as any];
     const pageNum = parseInt(index, 10) + 1;
     console.log(pageNum);
-    pagesObjArr[pageNum].text = prompt.choices[0].message.content as string;
+    //pagesObjArr[pageNum].text = prompt.choices[0].message.content as string;
 
     const leoPrompt = settingsObj[0].imagePrompt.replace(
       "[[IMGPROMPT]]",
@@ -193,6 +202,11 @@ export const POST = async (req: Request) => {
       .then((response) => response.json())
       .then((response) => {
         //console.log(response);
+        storyDB.updateGenerationId(
+          response.sdGenerationJob.generationId,
+          storyUuid,
+          pageNum
+        );
         pagesObjArr[pageNum].url = response.sdGenerationJob.generationId;
         generationIds.push({ index: index, response: response });
       })
@@ -202,7 +216,7 @@ export const POST = async (req: Request) => {
   const imagePromptResponses = await Promise.all(imageGenerationPromises);
   //console.log(generationIds);
 
-  await storyDB.addStory(data, pagesObjArr, null);
+  //await storyDB.addStory(data, pagesObjArr, null);
 
   return NextResponse.json(
     { message: "success", storyUuid: data.uuid },

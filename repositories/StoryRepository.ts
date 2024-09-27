@@ -76,6 +76,17 @@ export class StoryRepository {
       .where(and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum)));
   };
 
+  updateGenerationId = async (
+    generationId: string,
+    storyUuid: string,
+    pageNum: number
+  ) => {
+    await this.db
+      .update(Pages)
+      .set({ url: generationId })
+      .where(and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum)));
+  };
+
   addAudioLength = async (
     storyUuid: string,
     seconds: number,
