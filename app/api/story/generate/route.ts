@@ -15,7 +15,9 @@ export const POST = async (req: Request) => {
 
   //console.log("Get settings obj");
   const openAImodel = "gpt-4o-mini";
+  console.log(openAImodel);
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
+  console.log("Settings");
   console.log(settingsObj);
   const storyUuid = data.uuid;
   //console.log(settingsObj);
