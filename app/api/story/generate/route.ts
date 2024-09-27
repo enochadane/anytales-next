@@ -16,6 +16,7 @@ export const POST = async (req: Request) => {
   //console.log("Get settings obj");
   const openAImodel = "gpt-4o-mini";
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
+  console.log(settingsObj);
   //console.log(settingsObj);
 
   let initialOpenAIPrompt = settingsObj[0].initialOpenAIPrompt;
@@ -215,11 +216,8 @@ const processPages = (content: string) => {
   pages.forEach((page) => {
     if (page) {
       let bits = page.split(":");
-      console.log(bits);
       let pageNum = parseInt(bits[0].substring(5), 10);
-      console.log(pageNum);
       if (isNaN(pageNum)) {
-        console.log(typeof pageNum);
         if (!isNaN(parseInt(bits[1], 10))) {
           pageNum = parseInt(bits[1], 10);
         }
