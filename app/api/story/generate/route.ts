@@ -177,13 +177,13 @@ export const POST = async (req: Request) => {
     );
 
     const leonardoPromptObj = {
-      height: settingsObj[0].leonardheight,
+      height: parseInt(settingsObj[0].leonardoheight, 10),
       modelId: settingsObj[0].leonardomodel,
       num_images: 1,
       presetStyle: "LEONARDO",
       prompt: leoPrompt,
       negative_prompt: settingsObj[0].imageNegPrompt,
-      width: settingsObj[0].leonardwidth,
+      width: parseInt(settingsObj[0].leonardowidth, 10),
       elements: settingsObj[0].leonardoelements,
     };
     const leoAPIKey = "d88aa50d-fcaa-493f-abf0-47fdb60d732b";
