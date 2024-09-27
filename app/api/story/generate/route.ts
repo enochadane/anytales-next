@@ -177,6 +177,7 @@ export const POST = async (req: Request) => {
       width: parseInt(settingsObj[0].leonardwidth, 10),
       elements: settingsObj[0].leonardoelements,
     };
+    console.log(leonardoPromptObj);
     const leoAPIKey = "d88aa50d-fcaa-493f-abf0-47fdb60d732b";
     const options = {
       method: "POST",
