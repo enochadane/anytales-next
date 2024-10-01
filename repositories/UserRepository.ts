@@ -12,6 +12,13 @@ export class UserRepository {
     this.db = drizzle(connection);
   }
 
+  getUserByUuid = async (uuid: any) => {
+    const result = await this.db
+      .select()
+      .from(Users)
+      .where(and(eq(Users["uuid"], uuid)));
+    return result;
+  };
   getUserInfo = async (searchParams: any) => {
     const tableWhere = [] as any;
     const uuid = searchParams.get("uuid");
