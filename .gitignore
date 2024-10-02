@@ -39,6 +39,9 @@ next-env.d.ts
 .amplify
 amplifyconfiguration*
 
+
+amplify_outputs*
+
 #amplify-do-not-edit-begin
 amplify/\#current-cloud-backend
 amplify/.config/local-*
@@ -60,5 +63,3 @@ amplifytools.xcconfig
 .secret-*
 **.sample
 #amplify-do-not-edit-end
-
-amplify_outputs*
