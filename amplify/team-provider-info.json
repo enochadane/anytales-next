@@ -10,6 +10,14 @@
       "StackName": "amplify-anytalesnext-dev-96cfc",
       "StackId": "arn:aws:cloudformation:us-west-2:905418481935:stack/amplify-anytalesnext-dev-96cfc/f16ca1f0-8106-11ef-b57f-0aa5e2830695",
       "AmplifyAppId": "dck0ihqutlx8f"
+    },
+    "categories": {
+      "function": {
+        "anytalesnextcab0102a": {
+          "deploymentBucketName": "amplify-anytalesnext-dev-96cfc-deployment",
+          "s3Key": "amplify-builds/anytalesnextcab0102a-67346130735475533149-build.zip"
+        }
+      }
     }
   }
 }

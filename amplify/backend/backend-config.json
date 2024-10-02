@@ -1,1 +1,27 @@
-{}
+{
+  "function": {
+    "anytalesnextcab0102a": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    }
+  },
+  "parameters": {
+    "AMPLIFY_function_anytalesnextcab0102a_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "anytalesnextcab0102a"
+        }
+      ]
+    },
+    "AMPLIFY_function_anytalesnextcab0102a_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "anytalesnextcab0102a"
+        }
+      ]
+    }
+  }
+}
