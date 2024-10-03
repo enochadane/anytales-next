@@ -5,7 +5,6 @@ import { LambdaClient, InvokeCommand } from "@aws-sdk/client-lambda";
 // To handle a GET request to /api
 export const GET = async (req: NextRequest) => {
   console.log(req.nextUrl.searchParams);
-  console.log("Env");
   console.log(process.env);
   const client = new LambdaClient({ region: "us-west-2" });
   const input = {
