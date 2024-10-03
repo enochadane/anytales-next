@@ -1,3 +1,3 @@
 export const handler = async (event: any) => {
-  return "Hello from my first function!";
+  return "Hello there from my first function!";
 };
