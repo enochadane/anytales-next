@@ -6,7 +6,7 @@ const client = new LambdaClient({ region: "us-west-2" });
 // To handle a GET request to /api
 export const GET = async (req: NextRequest) => {
   console.log(req.nextUrl.searchParams);
-
+  console.log(process.env);
   const input = {
     FunctionName: "generateImages",
     Payload: "{'test': 'value'}",

@@ -12,6 +12,7 @@ frontend:
         - npm ci
     build:
       commands:
+        - env | grep -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY >> .env.production
         - env | grep -e OPENAI_TOKEN -e S3_ACCESS_KEY_ID -e S3_SECRET_ACCESS_KEY >> .env.production
         - env | grep -e DATABASE_ >> .env.production
         - env | grep -e POSTGRES_ >> .env.production
