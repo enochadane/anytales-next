@@ -35,12 +35,30 @@ export class UserRepository {
   addUser = async (userData: any) => {
     userData["createdAt"] = new Date(moment().toISOString());
     userData["updatedAt"] = new Date(moment().toISOString());
+    if (userData["fullName"]) {
+      const nameParts = userData["fullName"].split(" ");
+      if (nameParts) {
+        userData["firstName"] = nameParts[0];
+        nameParts.shift();
+        userData["lastName"] = nameParts.join(" ");
+      }
+      delete userData["fullName"];
+    }
     const result = await this.db.insert(Users).values(userData);
     return result;
   };
 
   updateUser = async (userData: any) => {
     userData["updatedAt"] = new Date(moment().toISOString());
+    if (userData["fullName"]) {
+      const nameParts = userData["fullName"].split(" ");
+      if (nameParts) {
+        userData["firstName"] = nameParts[0];
+        nameParts.shift();
+        userData["lastName"] = nameParts.join(" ");
+      }
+      delete userData["fullName"];
+    }
     const result = await this.db
       .update(Users)
       .set(userData)
