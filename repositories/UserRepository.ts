@@ -43,6 +43,8 @@ export class UserRepository {
         userData["lastName"] = nameParts.join(" ");
       }
       delete userData["fullName"];
+      console.log("Add");
+      console.log(userData);
     }
     const result = await this.db.insert(Users).values(userData);
     return result;
@@ -58,6 +60,8 @@ export class UserRepository {
         userData["lastName"] = nameParts.join(" ");
       }
       delete userData["fullName"];
+      console.log("Update");
+      console.log(userData);
     }
     const result = await this.db
       .update(Users)
