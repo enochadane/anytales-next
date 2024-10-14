@@ -8,8 +8,9 @@ const client = new OpenAI({
 
 export const POST = async (req: Request) => {
   const data = await req.json();
-  console.log("POST");
-  console.log(data);
+  console.log(`story/generate POST: ${JSON.stringify(data)}`);
+  // console.log("POST");
+  // console.log(data);
 
   const storyDB = new StoryRepository();
 
