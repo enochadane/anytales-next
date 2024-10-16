@@ -6,30 +6,132 @@ const client = new OpenAI({
   apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
 });
 
+const storyDB = new StoryRepository();
+const openAImodel = "gpt-4o-mini";
+
+let pagesObjArr: {
+  [key: number]: {
+    "Page Number": number;
+    url: string;
+    text: string;
+    "Story Text": string;
+    Title: string;
+  };
+} = {};
+
+const generateStoryAsync = async (data: any) => {
+  const settingsObj = await storyDB.getStoryPrompts(openAImodel);
+  const storyUuid = data.uuid;
+
+  let initialOpenAIPrompt = processPrompt(
+    settingsObj[0].initialOpenAIPrompt,
+    data,
+    null
+  );
+
+  const storyDataCompletion = await client.chat.completions.create({
+    messages: [
+      {
+        role: "system",
+        content: settingsObj[0].initialSystemPrompt,
+      },
+      { role: "user", content: initialOpenAIPrompt },
+    ],
+    model: openAImodel,
+  });
+
+  const storyData = processResponse(
+    storyDataCompletion.choices[0].message.content as string
+  );
+
+  let storyGenPrompt = processPrompt(
+    settingsObj[0].storyGenPrompt as string,
+    data,
+    storyData
+  );
+
+  const storyDataItems = storyGenPrompt.match(/{{(.*?)}}/g);
+  storyDataItems?.forEach((item: string) => {
+    const itemKey = item.slice(2, -2);
+    storyGenPrompt = storyGenPrompt.replace(item, storyData[itemKey]);
+  });
+
+  const storyBodyCompletion = await client.chat.completions.create({
+    messages: [
+      {
+        role: "system",
+        content: settingsObj[0].storyGenSystemPrompt,
+      },
+      { role: "user", content: storyGenPrompt },
+    ],
+    model: openAImodel,
+  });
+
+  const pages = processPages(
+    storyBodyCompletion.choices[0].message.content as string
+  );
+
+  const pageTextPromises = Object.keys(pages).map((pageNum) => {
+    const intPageNum = parseInt(pageNum, 10);
+
+    pagesObjArr[intPageNum] = {
+      "Page Number": intPageNum,
+      url: "",
+      text: "",
+      "Story Text": pages[intPageNum],
+      Title: "",
+    };
+
+    data["pageNum"] = pageNum;
+    data["storyPage"] = pages[intPageNum];
+
+    let pagePrompt = processPrompt(settingsObj[0].pagePrompt, data, storyData);
+
+    return client.chat.completions.create({
+      messages: [
+        {
+          role: "system",
+          content: settingsObj[0].pageSystemPrompt,
+        },
+        { role: "user", content: pagePrompt },
+      ],
+      model: openAImodel,
+    });
+  });
+
+  const pageTexts = await Promise.all(pageTextPromises);
+
+  Object.keys(pageTexts).forEach((index) => {
+    const prompt = pageTexts[index as any];
+    const pageNum = parseInt(index, 10) + 1;
+    pagesObjArr[pageNum].text = prompt.choices[0].message.content as string;
+  });
+
+  return pagesObjArr;
+};
+
 export const POST = async (req: Request) => {
   const data = await req.json();
   console.log(`story/generate POST: ${JSON.stringify(data)}`);
-  
-  const storyDB = new StoryRepository();
-
-  //console.log("Get settings obj");
-  const openAImodel = "gpt-4o-mini";
-  const settingsObj = await storyDB.getStoryPrompts(openAImodel);
   const storyUuid = data.uuid;
-  //console.log(settingsObj);
 
-  let initialOpenAIPrompt = settingsObj[0].initialOpenAIPrompt;
+  if (data.generateMode === "async") {
+    const pagesObjArr = await generateStoryAsync(data);
+    await storyDB.addStory(data, pagesObjArr, null);
 
-  initialOpenAIPrompt = initialOpenAIPrompt.replace("[[GENDER]]", data.gender);
-  initialOpenAIPrompt = initialOpenAIPrompt.replace("[[AGE]]", data.age);
-  initialOpenAIPrompt = initialOpenAIPrompt.replace("[[PROMPT]]", data.prompt);
-  initialOpenAIPrompt = initialOpenAIPrompt.replace(
-    "[[PARENTGOAL]]",
-    data.parentGoal
+    return NextResponse.json(
+      { message: "success", storyUuid: storyUuid },
+      { status: 200 }
+    );
+  }
+
+  const settingsObj = await storyDB.getStoryPrompts(openAImodel);
+
+  let initialOpenAIPrompt = processPrompt(
+    settingsObj[0].initialOpenAIPrompt,
+    data,
+    null
   );
-  initialOpenAIPrompt = initialOpenAIPrompt.replace("[[TITLE]]", data.title);
-
-  //console.log(initialOpenAIPrompt);
 
   const storyDataCompletion = await client.chat.completions.create({
     messages: [
@@ -47,21 +149,11 @@ export const POST = async (req: Request) => {
   );
   //console.log(storyData);
 
-  let storyGenPrompt = settingsObj[0].storyGenPrompt as string;
-
-  storyGenPrompt = storyGenPrompt.replace("[[AGE]]", data.age);
-  storyGenPrompt = storyGenPrompt.replace("[[GENDER]]", data.gender);
-  storyGenPrompt = storyGenPrompt.replace("[[PARENTGOAL]]", data.parentGoal);
-  storyGenPrompt = storyGenPrompt.replace("[[TITLE]]", data.title);
-
-  // console.log("Initial Prompt");
-  // console.log(storyGenPrompt);
-
-  const storyDataItems = storyGenPrompt.match(/{{(.*?)}}/g);
-  storyDataItems?.forEach((item: string) => {
-    const itemKey = item.slice(2, -2);
-    storyGenPrompt = storyGenPrompt.replace(item, storyData[itemKey]);
-  });
+  let storyGenPrompt = processPrompt(
+    settingsObj[0].storyGenPrompt as string,
+    data,
+    storyData
+  );
 
   // console.log("Processed Prompt");
   // console.log(storyGenPrompt);
@@ -89,15 +181,6 @@ export const POST = async (req: Request) => {
     storyBodyCompletion.choices[0].message.content as string
   );
 
-  let pagesObjArr: {
-    [key: number]: {
-      "Page Number": number;
-      url: string;
-      text: string;
-      "Story Text": string;
-      Title: string;
-    };
-  } = {};
   // console.log("Pages");
   // console.log(pages);
 
@@ -119,21 +202,10 @@ export const POST = async (req: Request) => {
       Title: "",
     };
 
-    let pagePrompt = settingsObj[0].pagePrompt;
-    // console.log("Initial Page Prompt");
-    // console.log(pagePrompt);
+    data["pageNum"] = pageNum;
+    data["storyPage"] = pages[intPageNum];
 
-    pagePrompt = pagePrompt.replace("[[PAGENUM]]", pageNum);
-    pagePrompt = pagePrompt.replace("[[STORYPAGE]]", pages[intPageNum]);
-    pagePrompt = pagePrompt.replace("[[AGE]]", data.age);
-
-    const storyDataItems = pagePrompt.match(/{{(.*?)}}/g);
-    storyDataItems.forEach((item: any) => {
-      const itemKey = item.slice(2, -2);
-      // console.log(itemKey);
-      // console.log(storyData[itemKey]);
-      pagePrompt = pagePrompt.replace(item, storyData[itemKey]);
-    });
+    let pagePrompt = processPrompt(settingsObj[0].pagePrompt, data, storyData);
     //console.log("Processed Page Prompt");
     //console.log(pagePrompt);
 
@@ -217,9 +289,29 @@ export const POST = async (req: Request) => {
   await storyDB.addStory(data, pagesObjArr, null);
 
   return NextResponse.json(
-    { message: "success", storyUuid: data.uuid },
+    { message: "success", storyUuid: storyUuid },
     { status: 200 }
   );
+};
+
+const processPrompt = (prompt: string, data: any, storyData: any) => {
+  let processedPrompt = prompt;
+  processedPrompt = processedPrompt.replace("[[GENDER]]", data.gender);
+  processedPrompt = processedPrompt.replace("[[AGE]]", data.age);
+  processedPrompt = processedPrompt.replace("[[PROMPT]]", data.prompt);
+  processedPrompt = processedPrompt.replace("[[PARENTGOAL]]", data.parentGoal);
+  processedPrompt = processedPrompt.replace("[[TITLE]]", data.title);
+  processedPrompt = processedPrompt.replace("[[PAGENUM]]", data.pageNum);
+  processedPrompt = processedPrompt.replace("[[STORYPAGE]]", data.storyPage);
+
+  if (storyData) {
+    const storyDataItems = processedPrompt.match(/{{(.*?)}}/g);
+    storyDataItems?.forEach((item: string) => {
+      const itemKey = item.slice(2, -2);
+      processedPrompt = processedPrompt.replace(item, storyData[itemKey]);
+    });
+  }
+  return processedPrompt;
 };
 
 const processPages = (content: string) => {
