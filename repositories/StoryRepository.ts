@@ -113,8 +113,6 @@ export class StoryRepository {
   addStory = async (storyData: any, pages: any, errors: any) => {
     let storyUuid = storyData["uuid"];
     if (!storyUuid) storyUuid = uuidv4();
-    console.log(errors);
-    console.log(pages);
     const result = await this.db.insert(Stories).values({
       uuid: storyUuid,
       childName: storyData["childName"],

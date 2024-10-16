@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import { StoryRepository } from "@/repositories/StoryRepository";
+const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+
+const s3Bucket = new S3Client({
+  region: "us-west-2",
+  credentials: {
+    accessKeyId: process.env.S3_ACCESS_KEY_ID,
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+  },
+});
 
 const client = new OpenAI({
   apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
@@ -22,6 +31,23 @@ let pagesObjArr: {
 const generateStoryAsync = async (data: any) => {
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
   const storyUuid = data.uuid;
+
+  const s3data = new PutObjectCommand({
+    Bucket: "anytales-movie-dev",
+    Key: `tasks/createStory/${storyUuid}.json`,
+    Body: JSON.stringify(data),
+    ContentEncoding: "base64",
+  });
+  // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
+  // console.log(s3data)
+  try {
+    await s3Bucket.send(s3data);
+    //console.log("Response obtained", s3data);
+  } catch (err) {
+    console.error("Error in uploading to S3 bucket", err);
+    throw err;
+  }
+
   console.log(`Settings: ${JSON.stringify(settingsObj)}`);
   console.log(`Initial Data: ${JSON.stringify(data)}`);
   let initialOpenAIPrompt = processPrompt(
@@ -121,8 +147,8 @@ export const POST = async (req: Request) => {
   const storyUuid = data.uuid;
 
   if (data.generateMode === "async") {
-    const pagesObjArr = await generateStoryAsync(data);
-    await storyDB.addStory(data, pagesObjArr, null);
+    await generateStoryAsync(data);
+    await storyDB.addStory(data, [], null);
 
     return NextResponse.json(
       { message: "success", storyUuid: storyUuid },
