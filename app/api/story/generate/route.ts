@@ -46,8 +46,7 @@ const generateStoryAsync = async (data: any) => {
     storyDataCompletion.choices[0].message.content as string
   );
 
-  console.log("Story Data");
-  console.log(storyData);
+  console.log(`Story Data: ${JSON.stringify(storyData)}`);
 
   let storyGenPrompt = processPrompt(
     settingsObj[0].storyGenPrompt as string,
@@ -55,8 +54,7 @@ const generateStoryAsync = async (data: any) => {
     storyData
   );
 
-  console.log("Story Prompt");
-  console.log(storyGenPrompt);
+  console.log(`Story Prompt: ${storyGenPrompt}`);
 
   const storyBodyCompletion = await client.chat.completions.create({
     messages: [
@@ -69,11 +67,12 @@ const generateStoryAsync = async (data: any) => {
     model: openAImodel,
   });
 
+  console.log(`Story body completion: ${JSON.stringify(storyBodyCompletion)}`);
+
   const pages = processPages(
     storyBodyCompletion.choices[0].message.content as string
   );
-  console.log("Pages");
-  console.log(pages);
+  console.log(`Pages: ${JSON.stringify(pages)}`);
   /*
   const pageTextPromises = Object.keys(pages).map((pageNum) => {
     const intPageNum = parseInt(pageNum, 10);
@@ -179,8 +178,8 @@ export const POST = async (req: Request) => {
   // console.log("Choices");
   // console.log(storyBodyCompletion.choices[0]);
 
-  console.log("Message");
-  console.log(storyBodyCompletion.choices[0].message);
+  //console.log("Message");
+  //console.log(storyBodyCompletion.choices[0].message);
 
   const pages = processPages(
     storyBodyCompletion.choices[0].message.content as string
@@ -272,7 +271,7 @@ export const POST = async (req: Request) => {
       },
       body: JSON.stringify(leonardoPromptObj),
     };
-    console.log(options);
+    //console.log(options);
     return fetch("https://cloud.leonardo.ai/api/rest/v1/generations", options)
       .then((response) => response.json())
       .then((response) => {

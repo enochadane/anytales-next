@@ -17,7 +17,7 @@ export const POST = async (req: Request) => {
   // console.log("Data object");
   // console.log(data.data.object);
   // console.log("Data object images");
-  console.log(data.data.object.images);
+  //console.log(data.data.object.images);
 
   const storyDB = new StoryRepository();
 
@@ -47,8 +47,8 @@ const upload = async (url: string, searchUuid: string, pageNum: number) => {
     response.headers.get("content-length") != null
       ? Number(response.headers.get("content-length"))
       : undefined;
-  console.log(response.body);
-  console.log(typeof response.body);
+  //console.log(response.body);
+  //console.log(typeof response.body);
   const buffer = await streamToBuffer(response.body);
   const s3data = new PutObjectCommand({
     Bucket: "anytalesdev-stories",
