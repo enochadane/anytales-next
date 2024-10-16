@@ -146,11 +146,11 @@ const generateStoryAsync = async (data: any) => {
 export const POST = async (req: Request) => {
   const data = await req.json();
   console.log(`story/generate POST: ${JSON.stringify(data)}`);
-  const storyUuid = data.uuid;
 
   if (data.generateMode === "async") {
+    const storyUuid = await storyDB.addStory(data, [], null);
+    data["uuid"] = storyUuid;
     await generateStoryAsync(data);
-    await storyDB.addStory(data, [], null);
 
     return NextResponse.json(
       { message: "success", storyUuid: storyUuid },
@@ -158,6 +158,7 @@ export const POST = async (req: Request) => {
     );
   }
 
+  const storyUuid = data.uuid;
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
 
   let initialOpenAIPrompt = processPrompt(
