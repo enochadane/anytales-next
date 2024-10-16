@@ -71,6 +71,8 @@ const generateStoryAsync = async (data: any) => {
     storyBodyCompletion.choices[0].message.content as string
   );
 
+  console.log(pages);
+  /*
   const pageTextPromises = Object.keys(pages).map((pageNum) => {
     const intPageNum = parseInt(pageNum, 10);
 
@@ -106,6 +108,7 @@ const generateStoryAsync = async (data: any) => {
     const pageNum = parseInt(index, 10) + 1;
     pagesObjArr[pageNum].text = prompt.choices[0].message.content as string;
   });
+  */
 
   return pagesObjArr;
 };
@@ -117,7 +120,7 @@ export const POST = async (req: Request) => {
 
   if (data.generateMode === "async") {
     const pagesObjArr = await generateStoryAsync(data);
-    await storyDB.addStory(data, pagesObjArr, null);
+    //await storyDB.addStory(data, pagesObjArr, null);
 
     return NextResponse.json(
       { message: "success", storyUuid: storyUuid },
