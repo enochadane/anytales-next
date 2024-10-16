@@ -22,12 +22,14 @@ let pagesObjArr: {
 const generateStoryAsync = async (data: any) => {
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
   const storyUuid = data.uuid;
-
+  console.log(settingsObj);
   let initialOpenAIPrompt = processPrompt(
     settingsObj[0].initialOpenAIPrompt,
     data,
     null
   );
+
+  console.log(initialOpenAIPrompt);
 
   const storyDataCompletion = await client.chat.completions.create({
     messages: [
@@ -44,17 +46,17 @@ const generateStoryAsync = async (data: any) => {
     storyDataCompletion.choices[0].message.content as string
   );
 
+  console.log("Story Data");
+  console.log(storyData);
+
   let storyGenPrompt = processPrompt(
     settingsObj[0].storyGenPrompt as string,
     data,
     storyData
   );
 
-  const storyDataItems = storyGenPrompt.match(/{{(.*?)}}/g);
-  storyDataItems?.forEach((item: string) => {
-    const itemKey = item.slice(2, -2);
-    storyGenPrompt = storyGenPrompt.replace(item, storyData[itemKey]);
-  });
+  console.log("Story Prompt");
+  console.log(storyGenPrompt);
 
   const storyBodyCompletion = await client.chat.completions.create({
     messages: [
@@ -70,7 +72,7 @@ const generateStoryAsync = async (data: any) => {
   const pages = processPages(
     storyBodyCompletion.choices[0].message.content as string
   );
-
+  console.log("Pages");
   console.log(pages);
   /*
   const pageTextPromises = Object.keys(pages).map((pageNum) => {
