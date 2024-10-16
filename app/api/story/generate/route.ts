@@ -29,7 +29,7 @@ let pagesObjArr: {
 } = {};
 
 const generateStoryAsync = async (data: any) => {
-  const settingsObj = await storyDB.getStoryPrompts(openAImodel);
+  //const settingsObj = await storyDB.getStoryPrompts(openAImodel);
   const storyUuid = data.uuid;
 
   const s3data = new PutObjectCommand({
@@ -48,6 +48,8 @@ const generateStoryAsync = async (data: any) => {
     throw err;
   }
 
+  return;
+  /*
   console.log(`Settings: ${JSON.stringify(settingsObj)}`);
   console.log(`Initial Data: ${JSON.stringify(data)}`);
   let initialOpenAIPrompt = processPrompt(
