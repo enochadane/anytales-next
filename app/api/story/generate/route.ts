@@ -6,7 +6,6 @@ const client = new OpenAI({
   apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
 });
 
-const storyDB = new StoryRepository();
 const openAImodel = "gpt-4o-mini";
 
 let pagesObjArr: {
@@ -20,6 +19,7 @@ let pagesObjArr: {
 } = {};
 
 const generateStoryAsync = async (data: any) => {
+  const storyDB = new StoryRepository();
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
   const storyUuid = data.uuid;
 
@@ -136,6 +136,7 @@ export const POST = async (req: Request) => {
     { message: "success", generateMode: "normal", storyUuid: storyUuid },
     { status: 200 }
   );
+  const storyDB = new StoryRepository();
 
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
 
