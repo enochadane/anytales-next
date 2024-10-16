@@ -22,7 +22,8 @@ let pagesObjArr: {
 const generateStoryAsync = async (data: any) => {
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
   const storyUuid = data.uuid;
-  console.log(settingsObj);
+  console.log(`Settings: ${JSON.stringify(settingsObj)}`);
+  console.log(`Initial Data: ${JSON.stringify(data)}`);
   let initialOpenAIPrompt = processPrompt(
     settingsObj[0].initialOpenAIPrompt,
     data,
@@ -300,6 +301,8 @@ export const POST = async (req: Request) => {
 
 const processPrompt = (prompt: string, data: any, storyData: any) => {
   let processedPrompt = prompt;
+  console.log(`Process Prompt: ${processedPrompt}`);
+  console.log(`Process Prompt Data: ${JSON.stringify(data)}`);
   processedPrompt = processedPrompt.replace("[[GENDER]]", data.gender);
   processedPrompt = processedPrompt.replace("[[AGE]]", data.age);
   processedPrompt = processedPrompt.replace("[[PROMPT]]", data.prompt);
