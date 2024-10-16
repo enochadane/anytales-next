@@ -2,10 +2,6 @@ import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import { StoryRepository } from "@/repositories/StoryRepository";
 
-const client = new OpenAI({
-  apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
-});
-
 const openAImodel = "gpt-4o-mini";
 
 let pagesObjArr: {
@@ -28,6 +24,9 @@ const generateStoryAsync = async (data: any) => {
     data,
     null
   );
+  const client = new OpenAI({
+    apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
+  });
 
   const storyDataCompletion = await client.chat.completions.create({
     messages: [
@@ -145,6 +144,9 @@ export const POST = async (req: Request) => {
     data,
     null
   );
+  const client = new OpenAI({
+    apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
+  });
 
   const storyDataCompletion = await client.chat.completions.create({
     messages: [
