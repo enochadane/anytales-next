@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import { StoryRepository } from "@/repositories/StoryRepository";
 
+const client = new OpenAI({
+  apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
+});
+
+const storyDB = new StoryRepository();
 const openAImodel = "gpt-4o-mini";
 
 let pagesObjArr: {
@@ -15,7 +20,6 @@ let pagesObjArr: {
 } = {};
 
 const generateStoryAsync = async (data: any) => {
-  const storyDB = new StoryRepository();
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
   const storyUuid = data.uuid;
 
@@ -24,9 +28,6 @@ const generateStoryAsync = async (data: any) => {
     data,
     null
   );
-  const client = new OpenAI({
-    apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
-  });
 
   const storyDataCompletion = await client.chat.completions.create({
     messages: [
@@ -118,24 +119,14 @@ export const POST = async (req: Request) => {
   const storyUuid = data.uuid;
 
   if (data.generateMode === "async") {
-    //const pagesObjArr = await generateStoryAsync(data);
-    //await storyDB.addStory(data, pagesObjArr, null);
+    const pagesObjArr = await generateStoryAsync(data);
+    await storyDB.addStory(data, pagesObjArr, null);
 
     return NextResponse.json(
-      {
-        message: "success",
-        generateMode: data.generateMode,
-        storyUuid: storyUuid,
-      },
+      { message: "success", storyUuid: storyUuid },
       { status: 200 }
     );
   }
-
-  return NextResponse.json(
-    { message: "success", generateMode: "normal", storyUuid: storyUuid },
-    { status: 200 }
-  );
-  const storyDB = new StoryRepository();
 
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
 
@@ -144,9 +135,6 @@ export const POST = async (req: Request) => {
     data,
     null
   );
-  const client = new OpenAI({
-    apiKey: process.env["OPENAI_TOKEN"], // This is the default and can be omitted
-  });
 
   const storyDataCompletion = await client.chat.completions.create({
     messages: [
