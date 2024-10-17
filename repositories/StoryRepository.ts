@@ -83,7 +83,7 @@ export class StoryRepository {
   ) => {
     await this.db
       .update(Pages)
-      .set({ url: generationId })
+      .set({ imgUrl: generationId })
       .where(and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum)));
   };
 
