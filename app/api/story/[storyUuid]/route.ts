@@ -26,13 +26,15 @@ export const POST = async (
 
   const storyDB = new StoryRepository();
   let searchUuid = params.storyUuid;
+  console.log("Update generation IDs");
   console.log(searchUuid);
+  console.log(`Data: ${JSON.stringify(data)}`);
   if (searchUuid) {
     await storyDB.updateGenerationId(
       data.generationId,
-      data.pageNum,
-      data.storyUuid
+      data.storyUuid,
+      data.pageNum
     );
+    return NextResponse.json({ message: "success" }, { status: 200 });
   }
-  return NextResponse.json({ message: "success" }, { status: 200 });
 };
