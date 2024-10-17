@@ -29,13 +29,13 @@ let pagesObjArr: {
 } = {};
 
 const generateStoryAsync = async (data: any) => {
-  //const settingsObj = await storyDB.getStoryPrompts(openAImodel);
+  const settingsObj = await storyDB.getStoryPrompts(openAImodel);
   const storyUuid = data.uuid;
 
   const s3data = new PutObjectCommand({
     Bucket: "anytales-movie-dev",
     Key: `tasks/createStory/${storyUuid}.json`,
-    Body: JSON.stringify(data),
+    Body: JSON.stringify({ data: data, settings: settingsObj[0] }),
     ContentEncoding: "base64",
   });
   // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)

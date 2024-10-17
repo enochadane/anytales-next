@@ -79,6 +79,8 @@ export const PUT = async (
     else if (audioStyle == "Clay") openAiStyle = "fable";
     else openAiStyle = "nova";
 
+    openAiStyle = "nova";
+
     await storyDB.setAudioInProgress(searchUuid);
 
     const audioPromises = storyObj.pages.map((page: any) => {
