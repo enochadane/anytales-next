@@ -146,9 +146,10 @@ const generateStoryAsync = async (data: any) => {
 export const POST = async (req: Request) => {
   const data = await req.json();
   console.log(`story/generate POST: ${JSON.stringify(data)}`);
+  const storyUuid = data.uuid;
 
   if (data.generateMode === "async") {
-    const storyUuid = await storyDB.addStory(data, [], null);
+    //const storyUuid = await storyDB.addStory(data, [], null);
     data["uuid"] = storyUuid;
     await generateStoryAsync(data);
 
@@ -158,7 +159,6 @@ export const POST = async (req: Request) => {
     );
   }
 
-  const storyUuid = data.uuid;
   const settingsObj = await storyDB.getStoryPrompts(openAImodel);
 
   let initialOpenAIPrompt = processPrompt(
@@ -260,12 +260,6 @@ export const POST = async (req: Request) => {
   // console.log("Image Prompts done");
   // console.log(imagePrompts);
   // console.log(pagesObjArr);
-
-  Object.keys(imagePrompts).forEach((index) => {
-    const prompt = imagePrompts[index as any];
-    const pageNum = parseInt(index, 10) + 1;
-    pagesObjArr[pageNum].text = prompt.choices[0].message.content as string;
-  });
 
   //await storyDB.addStory(data, pagesObjArr, null);
 
