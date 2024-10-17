@@ -17,3 +17,22 @@ export const GET = async (
     );
   }
 };
+
+export const POST = async (
+  req: NextRequest,
+  { params }: { params: { storyUuid: string } }
+) => {
+  const data = await req.json();
+
+  const storyDB = new StoryRepository();
+  let searchUuid = params.storyUuid;
+  console.log(searchUuid);
+  if (searchUuid) {
+    await storyDB.updateGenerationId(
+      data.generationId,
+      data.pageNum,
+      data.storyUuid
+    );
+  }
+  return NextResponse.json({ message: "success" }, { status: 200 });
+};
