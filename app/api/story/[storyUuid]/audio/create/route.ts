@@ -25,8 +25,8 @@ export const POST = async (
   { params }: { params: { storyUuid: string } }
 ) => {
   const storyDB = new StoryRepository();
-  const storyObj = await storyDB.getStoryInfo(params.storyUuid);
   await storyDB.setAudioInProgress(params.storyUuid);
+  const storyObj = await storyDB.getStoryInfo(params.storyUuid);
 
   const s3data = new PutObjectCommand({
     Bucket: "anytales-movie-dev",
