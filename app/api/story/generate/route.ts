@@ -35,7 +35,11 @@ const generateStoryAsync = async (data: any) => {
   const s3data = new PutObjectCommand({
     Bucket: "anytales-movie-dev",
     Key: `tasks/createStory/${storyUuid}.json`,
-    Body: JSON.stringify({ data: data, settings: settingsObj[0] }),
+    Body: JSON.stringify({
+      generator: "story",
+      data: data,
+      settings: settingsObj[0],
+    }),
     ContentEncoding: "base64",
   });
   // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)

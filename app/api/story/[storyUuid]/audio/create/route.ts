@@ -25,6 +25,40 @@ export const POST = async (
   { params }: { params: { storyUuid: string } }
 ) => {
   const storyDB = new StoryRepository();
+  const storyObj = await storyDB.getStoryInfo(params.storyUuid);
+  await storyDB.setAudioInProgress(params.storyUuid);
+
+  const s3data = new PutObjectCommand({
+    Bucket: "anytales-movie-dev",
+    Key: `tasks/createStory/${params.storyUuid}.json`,
+    Body: JSON.stringify({
+      generator: "audio",
+      storyObj: storyObj,
+    }),
+    ContentEncoding: "base64",
+  });
+  // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
+  // console.log(s3data)
+  try {
+    await s3Bucket.send(s3data);
+    //console.log("Response obtained", s3data);
+  } catch (err) {
+    console.error("Error in uploading to S3 bucket", err);
+    throw err;
+  }
+
+  return NextResponse.json(
+    { story: storyObj.story[0], pages: storyObj.pages },
+    { status: 200 }
+  );
+};
+
+/*
+export const POST = async (
+  req: NextRequest,
+  { params }: { params: { storyUuid: string } }
+) => {
+  const storyDB = new StoryRepository();
   let searchUuid = params.storyUuid;
   console.log(params);
   console.log(searchUuid);
@@ -61,6 +95,7 @@ export const POST = async (
     );
   }
 };
+*/
 
 export const PUT = async (
   req: NextRequest,
@@ -79,14 +114,12 @@ export const PUT = async (
     else if (audioStyle == "Clay") openAiStyle = "fable";
     else openAiStyle = "nova";
 
-    openAiStyle = "nova";
-
     await storyDB.setAudioInProgress(searchUuid);
 
     const audioPromises = storyObj.pages.map((page: any) => {
       return client.audio.speech.create({
         model: "tts-1",
-        voice: "alloy",
+        voice: openAiStyle,
         input: page.pageText,
       });
     });
