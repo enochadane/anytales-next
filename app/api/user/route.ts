@@ -8,7 +8,7 @@ export const GET = async (req: NextRequest) => {
   console.log(req.nextUrl.searchParams);
   const userDB = new UserRepository();
   const userObj = await userDB.getUserInfo(req.nextUrl.searchParams);
-  return NextResponse.json({ user: userObj }, { status: 200 });
+  return NextResponse.json({ user: userObj[0] }, { status: 200 });
 };
 
 export const PUT = async (req: Request) => {
@@ -19,7 +19,7 @@ export const PUT = async (req: Request) => {
   const userObj = await userDB.getUserByUuid(data.uuid);
 
   return NextResponse.json(
-    { message: "success", user: userObj },
+    { message: "success", user: userObj[0] },
     { status: 200 }
   );
 };
@@ -31,7 +31,7 @@ export const POST = async (req: Request) => {
   console.log(updResult);
   const userObj = await userDB.getUserByUuid(data.uuid);
   return NextResponse.json(
-    { message: "success", user: userObj },
+    { message: "success", user: userObj[0] },
     { status: 200 }
   );
 };
