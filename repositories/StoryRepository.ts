@@ -146,6 +146,13 @@ export class StoryRepository {
     return storyUuid;
   };
 
+  updateStatus = async (storyUuid: string, status: string) => {
+    await this.db
+      .update(Stories)
+      .set({ status: status })
+      .where(eq(Stories.uuid, storyUuid));
+  };
+
   getStoryList = async (
     email: any,
     timestamp: any,
