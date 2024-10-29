@@ -21,7 +21,7 @@ export const Stories = pgTable("stories", {
   audioStatus: varchar("audiostatus", { length: 100 }),
   audioLength: doublePrecision("audiolength"),
   title: varchar("title", { length: 255 }),
-  profileUuid: uuid("profileUuid"),
+  profileUuid: uuid("profileuuid"),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
 });
