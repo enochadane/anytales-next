@@ -124,6 +124,7 @@ export class StoryRepository {
       style: storyData["style"],
       audioStyle: storyData["audioStyle"],
       title: storyData["title"],
+      profileUuid: storyData["profileUuid"] ? storyData["profileUuid"] : "",
       createdAt: new Date(moment().toISOString()),
       updatedAt: new Date(moment().toISOString()),
     });
