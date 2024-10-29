@@ -146,7 +146,12 @@ export class StoryRepository {
     return storyUuid;
   };
 
-  getStoryList = async (email: any, timestamp: any, direction: string) => {
+  getStoryList = async (
+    email: any,
+    timestamp: any,
+    direction: string,
+    profileUuid: any
+  ) => {
     const limit = 20;
     let sort = desc(Stories["createdAt"]);
     let tsWhere = lt(Stories["createdAt"], new Date(timestamp));
@@ -155,10 +160,15 @@ export class StoryRepository {
       tsWhere = gt(Stories["createdAt"], new Date(timestamp));
     }
 
+    let baseWhere = eq(Stories["email"], email);
+    if (profileUuid) {
+      baseWhere = eq(Stories["profileUuid"], profileUuid);
+    }
+
     const storyResults = await this.db
       .select()
       .from(Stories)
-      .where(and(eq(Stories["email"], email), tsWhere))
+      .where(and(baseWhere, tsWhere))
       .orderBy(sort)
       .limit(limit);
     console.log(email);

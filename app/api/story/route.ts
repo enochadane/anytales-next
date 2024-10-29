@@ -11,6 +11,7 @@ export const GET = async (req: NextRequest) => {
   let searchUuid = req.nextUrl.searchParams.get("uuid");
   console.log(searchUuid);
   let searchEmail = req.nextUrl.searchParams.get("email");
+  let searchProfileUuid = req.nextUrl.searchParams.get("profileUuid");
   let timestamp = req.nextUrl.searchParams.get("timestamp");
   let direction = req.nextUrl.searchParams.get("direction");
   if (!timestamp) timestamp = moment().toISOString();
@@ -30,7 +31,8 @@ export const GET = async (req: NextRequest) => {
     const storyObj = await storyDB.getStoryList(
       searchEmail,
       timestamp,
-      direction
+      direction,
+      searchProfileUuid
     );
     const stories = storyObj.stories;
     return NextResponse.json({ stories }, { status: 200 });
