@@ -1,7 +1,17 @@
 import { Stories } from "@/schemas/stories";
 import { Pages } from "@/schemas/pages";
 import { Settings } from "@/schemas/settings";
-import { eq, asc, and, gt, lt, sql, desc, inArray } from "drizzle-orm";
+import {
+  eq,
+  asc,
+  and,
+  gt,
+  lt,
+  sql,
+  desc,
+  inArray,
+  isNotNull,
+} from "drizzle-orm";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import moment from "moment";
@@ -169,7 +179,12 @@ export class StoryRepository {
 
     let baseWhere = eq(Stories["email"], email);
     if (profileUuid) {
-      baseWhere = eq(Stories["profileUuid"], profileUuid);
+      if (profileUuid === "0291a08d-ae07-48bd-9511-8940280a8dee") {
+        //BiblioStax profile
+        baseWhere = isNotNull(Stories["uuid"]);
+      } else {
+        baseWhere = eq(Stories["profileUuid"], profileUuid);
+      }
     }
 
     const storyResults = await this.db
