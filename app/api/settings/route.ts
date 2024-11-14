@@ -10,6 +10,10 @@ export const GET = async (req: NextRequest) => {
   let engine = req.nextUrl.searchParams.get("engine");
   if (!engine) engine = "gpt-3.5-turbo";
 
+  const formData = await req.formData();
+  console.log(formData);
+  return;
+
   const settingsObj = await storyDB.getStoryPrompts(engine);
 
   const options = {

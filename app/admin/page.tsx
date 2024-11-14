@@ -1,10 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
+import React from "react";
 
 export default function Admin() {
   const [data, setData] = useState<any>(null);
   const [isLoading, setLoading] = useState(true);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<{ [key: string]: any }>({
     uuid: "",
     engine: "",
     imageNegPrompt: "",
@@ -30,18 +31,28 @@ export default function Admin() {
     createdAt: "",
     updatedAt: "",
   });
+  const inputFileRef = React.useRef<HTMLInputElement | null>(null);
 
   const handleSubmit = async (event: any) => {
     event.preventDefault();
 
     console.log(formData);
+
+    var processedFormData = new FormData();
+    Object.keys(formData).forEach((key) => {
+      processedFormData.append(key, formData[key]);
+    });
+
+    if (inputFileRef.current?.files?.length) {
+      Object.values(inputFileRef?.current?.files).forEach((file) => {
+        processedFormData.append("avatarFile", file);
+      });
+    }
+
     alert("Sent");
     const response = await fetch("/api/settings", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
+      body: processedFormData,
     });
 
     const data = await response.json();
@@ -316,6 +327,11 @@ export default function Admin() {
             cols={100}
             rows={3}
           />
+        </div>
+        <div>
+          <label htmlFor='avatarUpload'>Avatar Upload (not ready)</label>
+          <br />
+          <input type='file' name='avatarUpload' ref={inputFileRef} />
         </div>
 
         <button type='submit'>Submit</button>
