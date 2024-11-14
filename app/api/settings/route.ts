@@ -67,15 +67,14 @@ export const GET = async (req: NextRequest) => {
 export const POST = async (req: Request) => {
   const formData = await req.formData();
   console.log(formData);
-  return;
 
-  const data = await req.json();
-  console.log("POST Settings");
-  console.log(data);
-  await storyDB.updateSettings(data);
+  // const data = await req.json();
+  // console.log("POST Settings");
+  // console.log(data);
+  // await storyDB.updateSettings(data);
 
   return NextResponse.json(
-    { message: "success", settings: data },
+    { message: "success" /*, settings: data*/ },
     { status: 200 }
   );
 };

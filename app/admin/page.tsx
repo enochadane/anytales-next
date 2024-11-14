@@ -48,7 +48,8 @@ export default function Admin() {
         processedFormData.append("avatarFile", file);
       });
     }
-
+    console.log(inputFileRef);
+    console.log(processedFormData);
     alert("Sent");
     const response = await fetch("/api/settings", {
       method: "POST",
