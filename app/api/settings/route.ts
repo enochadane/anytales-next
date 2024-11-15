@@ -66,15 +66,24 @@ export const GET = async (req: NextRequest) => {
 
 export const POST = async (req: Request) => {
   const formData = await req.formData();
-  console.log(formData);
+  //console.log(formData);
+
+  var data = {} as any;
+  formData.forEach(function (value, key) {
+    if (key != "avatarFile") {
+      data[key] = value;
+    }
+  });
+  var json = JSON.stringify(data);
+  console.log(json);
 
   // const data = await req.json();
   // console.log("POST Settings");
-  // console.log(data);
-  // await storyDB.updateSettings(data);
+  console.log(data);
+  await storyDB.updateSettings(data);
 
   return NextResponse.json(
-    { message: "success" /*, settings: data*/ },
+    { message: "success", settings: data },
     { status: 200 }
   );
 };
