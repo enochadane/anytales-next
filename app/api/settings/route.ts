@@ -76,9 +76,10 @@ export const POST = async (req: Request) => {
   });
   var json = JSON.stringify(data);
   console.log(json);
+  const avatarFile = formData.get("avatarFile");
   console.log("Avatar Info");
-  console.log(data["avatarFile"]);
-  console.log(JSON.stringify(data["avatarFile"]));
+  console.log(avatarFile);
+  console.log(JSON.stringify(avatarFile));
 
   // const data = await req.json();
   // console.log("POST Settings");
