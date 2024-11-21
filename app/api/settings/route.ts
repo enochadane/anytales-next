@@ -4,6 +4,16 @@ import { NextResponse } from "next/server";
 import { StoryRepository } from "@/repositories/StoryRepository";
 import AdmZip from "adm-zip";
 
+const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+
+const s3Bucket = new S3Client({
+  region: "us-west-2",
+  credentials: {
+    accessKeyId: process.env.S3_ACCESS_KEY_ID,
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+  },
+});
+
 const storyDB = new StoryRepository();
 const leoAPIKey = "d88aa50d-fcaa-493f-abf0-47fdb60d732b";
 
@@ -83,22 +93,36 @@ export const POST = async (req: Request) => {
   console.log("Avatar Info");
   console.log(avatarFile);
   const buffer = Buffer.from(await avatarFile.arrayBuffer());
-  console.log(buffer);
-  console.log(JSON.stringify(avatarFile));
   if (buffer) {
     const zip = new AdmZip(buffer);
     var fileList = zip.getEntries();
     //console.log(fileList);
-    fileList.forEach(function (zipEntry) {
+    const s3promises = fileList.map(function (zipEntry) {
       console.log(zipEntry.toString()); // outputs zip entries information
       console.log(zipEntry.entryName);
-      console.log(zipEntry.getData().toString("utf8"));
+      const s3data = new PutObjectCommand({
+        Bucket: "stax-assets",
+        Key: `avatars/${zipEntry.entryName}`,
+        Body: zipEntry.getData().toString("utf8"),
+        ContentEncoding: "base64",
+      });
+      // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
+      // console.log(s3data)
+      try {
+        return s3Bucket.send(s3data);
+        //console.log("Response obtained", s3data);
+      } catch (err) {
+        console.error("Error in uploading to S3 bucket", err);
+        throw err;
+      }
     });
+
+    await Promise.all(s3promises);
   }
   // const data = await req.json();
   // console.log("POST Settings");
   //console.log(data);
-  //await storyDB.updateSettings(data);
+  await storyDB.updateSettings(data);
 
   return NextResponse.json(
     { message: "success", settings: data },
