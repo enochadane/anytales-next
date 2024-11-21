@@ -98,22 +98,22 @@ export const POST = async (req: Request) => {
     var fileList = zip.getEntries();
     //console.log(fileList);
     const s3promises = fileList.map(function (zipEntry) {
-      console.log(zipEntry.toString()); // outputs zip entries information
-      console.log(zipEntry.entryName);
-      const s3data = new PutObjectCommand({
-        Bucket: "stax-assets",
-        Key: `avatars/${zipEntry.entryName}`,
-        Body: zipEntry.getData().toString("utf8"),
-        ContentEncoding: "base64",
-      });
-      // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
-      // console.log(s3data)
-      try {
-        return s3Bucket.send(s3data);
-        //console.log("Response obtained", s3data);
-      } catch (err) {
-        console.error("Error in uploading to S3 bucket", err);
-        throw err;
+      if (!zipEntry.isDirectory && zipEntry.name.charAt(0) != ".") {
+        console.log(zipEntry.toString()); // outputs zip entries information
+        const s3data = new PutObjectCommand({
+          Bucket: "stax-assets",
+          Key: `avatars/${zipEntry.name}`,
+          Body: zipEntry.getData(),
+        });
+        // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
+        // console.log(s3data)
+        try {
+          return s3Bucket.send(s3data);
+          //console.log("Response obtained", s3data);
+        } catch (err) {
+          console.error("Error in uploading to S3 bucket", err);
+          throw err;
+        }
       }
     });
 
