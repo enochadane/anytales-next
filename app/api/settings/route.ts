@@ -88,11 +88,16 @@ export const POST = async (req: Request) => {
   if (buffer) {
     const zip = new AdmZip(buffer);
     var fileList = zip.getEntries();
-    console.log(fileList);
+    //console.log(fileList);
+    fileList.forEach(function (zipEntry) {
+      console.log(zipEntry.toString()); // outputs zip entries information
+      console.log(zipEntry.entryName);
+      console.log(zipEntry.getData().toString("utf8"));
+    });
   }
   // const data = await req.json();
   // console.log("POST Settings");
-  console.log(data);
+  //console.log(data);
   //await storyDB.updateSettings(data);
 
   return NextResponse.json(
