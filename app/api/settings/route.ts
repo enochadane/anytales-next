@@ -1,9 +1,8 @@
 import { type NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { IncomingForm } from "formidable";
 
 import { StoryRepository } from "@/repositories/StoryRepository";
-import { NextApiRequest, NextApiResponse } from "next";
+import AdmZip from "adm-zip";
 
 const storyDB = new StoryRepository();
 const leoAPIKey = "d88aa50d-fcaa-493f-abf0-47fdb60d732b";
@@ -66,14 +65,7 @@ export const GET = async (req: NextRequest) => {
   );
 };
 
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
-
-export const POST = async (req: NextApiRequest, res: NextApiResponse) => {
-  /*
+export const POST = async (req: Request) => {
   const formData = await req.formData();
   //console.log(formData);
 
@@ -85,39 +77,26 @@ export const POST = async (req: NextApiRequest, res: NextApiResponse) => {
   });
   var json = JSON.stringify(data);
   console.log(json);
-  const avatarFile = formData.get("avatarFile");
+
+  const avatarFile = formData.get("avatarFile") as Blob;
+  //const avatarFileData = avatarFile?.arrayBuffer();
   console.log("Avatar Info");
   console.log(avatarFile);
+  const buffer = Buffer.from(await avatarFile.arrayBuffer());
+  console.log(buffer);
   console.log(JSON.stringify(avatarFile));
-  */
-
-  try {
-    const data: { fields: any; files: any } = await new Promise(
-      (resolve, reject) => {
-        const form = new IncomingForm();
-        form.parse(req, (err: any, fields: any, files: any) => {
-          if (err) reject({ err });
-          resolve({ fields, files });
-        });
-      }
-    );
-
-    Object.keys(data.files).forEach((key) => {
-      // Here you can handle the file, e.g. save it to disk, upload to cloud storage, etc.
-      console.log(`Received file ${key}:`, data.files[key]);
-    });
-    console.log(data);
-    console.log(JSON.stringify(data.fields));
-    // console.log("POST Settings");
-    //await storyDB.updateSettings(data);
-    res.status(200).json({ message: "success", settings: data });
-    // return NextResponse.json(
-    //   { message: "success", settings: data },
-    //   { status: 200 }
-    // );
-  } catch (error: any) {
-    res.status(500).json(error.message);
+  if (buffer) {
+    const zip = new AdmZip(buffer);
+    var fileList = zip.getEntries();
+    console.log(fileList);
   }
-
   // const data = await req.json();
+  // console.log("POST Settings");
+  console.log(data);
+  //await storyDB.updateSettings(data);
+
+  return NextResponse.json(
+    { message: "success", settings: data },
+    { status: 200 }
+  );
 };
