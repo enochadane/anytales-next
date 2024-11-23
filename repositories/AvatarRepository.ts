@@ -21,12 +21,18 @@ export class AvatarRepository {
     return result;
   };
 
+  getAllAvatars = async () => {
+    const result = await this.db.select().from(Avatars);
+    return result;
+  };
+
   addAvatar = async (filename: string) => {
     const result = await this.db
       .insert(Avatars)
       .values({ filename: filename, uuid: uuidv4() })
       .onConflictDoNothing();
-    console.log(`Add Avatar Results ${result}`);
+    console.log(`Add Avatar Results ${JSON.stringify(result)}`);
+    return result;
   };
 
   updateAvatar = async (

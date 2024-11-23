@@ -71,15 +71,22 @@ export const GET = async (req: NextRequest) => {
     ? settingsObj[0].leonardoelements[3].weight
     : 0;
 
+  const avatarList = await avatarDB.getAllAvatars();
+
   return NextResponse.json(
-    { settings: processedSettings, models: modelList, elements: elementList },
+    {
+      settings: processedSettings,
+      models: modelList,
+      avatars: avatarList,
+      elements: elementList,
+    },
     { status: 200 }
   );
 };
 
 export const POST = async (req: Request) => {
   const formData = await req.formData();
-  //console.log(formData);
+  console.log(formData);
 
   var data = {} as any;
   formData.forEach(function (value, key) {

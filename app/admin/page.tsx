@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import React from "react";
+import Image from "next/image";
 
 export default function Admin() {
   const [data, setData] = useState<any>(null);
@@ -28,6 +29,7 @@ export default function Admin() {
     leonardoweight_4: "",
     leonardowidth: 0,
     leonardoheight: 0,
+    avatarSettings: "",
     createdAt: "",
     updatedAt: "",
   });
@@ -66,6 +68,8 @@ export default function Admin() {
       [event.target.name]: event.target.value,
     });
   };
+
+  const handleAvatarChange = (event: any) => {};
 
   useEffect(() => {
     fetch("/api/settings?engine=gpt-4o-mini")
@@ -334,7 +338,17 @@ export default function Admin() {
           <br />
           <input type='file' name='avatarUpload' ref={inputFileRef} />
         </div>
-
+        <div>
+          {data.avatars.map((avatar: any, ind: number) => {
+            console.log(avatar);
+            const fileUrl = `https://stax-assets.s3.us-west-2.amazonaws.com/avatars/${avatar.filename}`;
+            return (
+              <div key={ind}>
+                <Image alt={avatar.filename} src={fileUrl} />
+              </div>
+            );
+          })}
+        </div>
         <button type='submit'>Submit</button>
       </form>
     </div>
