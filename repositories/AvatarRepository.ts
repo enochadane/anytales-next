@@ -26,6 +26,7 @@ export class AvatarRepository {
       .insert(Avatars)
       .values({ filename: filename, uuid: uuidv4() })
       .onConflictDoNothing();
+    console.log(`Add Avatar Results ${result}`);
   };
 
   updateAvatar = async (

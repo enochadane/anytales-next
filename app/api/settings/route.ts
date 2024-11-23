@@ -88,12 +88,12 @@ export const POST = async (req: Request) => {
     }
   });
   var json = JSON.stringify(data);
-  console.log(json);
+  //console.log(json);
 
   const avatarFile = formData.get("avatarFile") as Blob;
   //const avatarFileData = avatarFile?.arrayBuffer();
-  console.log("Avatar Info");
-  console.log(avatarFile);
+  //console.log("Avatar Info");
+  //console.log(avatarFile);
   const buffer = Buffer.from(await avatarFile.arrayBuffer());
   if (buffer) {
     const zip = new AdmZip(buffer);
@@ -101,7 +101,7 @@ export const POST = async (req: Request) => {
     //console.log(fileList);
     const s3promises = fileList.map(function (zipEntry) {
       if (!zipEntry.isDirectory && zipEntry.name.charAt(0) != ".") {
-        console.log(zipEntry.toString()); // outputs zip entries information
+        //console.log(zipEntry.toString()); // outputs zip entries information
         const s3data = new PutObjectCommand({
           Bucket: "stax-assets",
           Key: `avatars/${zipEntry.name}`,
@@ -110,7 +110,8 @@ export const POST = async (req: Request) => {
         // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
         // console.log(s3data)
         try {
-          return avatarDB.addAvatar(zipEntry.name).then(() => {
+          return avatarDB.addAvatar(zipEntry.name).then((res) => {
+            console.log(`Then ${res}`);
             s3Bucket.send(s3data);
           });
           //console.log("Response obtained", s3data);
