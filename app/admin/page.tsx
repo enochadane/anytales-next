@@ -344,7 +344,7 @@ export default function Admin() {
             const fileUrl = `https://stax-assets.s3.us-west-2.amazonaws.com/avatars/${avatar.filename}`;
             return (
               <div key={ind}>
-                <Image alt={avatar.filename} src={fileUrl} />
+                <img alt={avatar.filename} src={fileUrl} />
               </div>
             );
           })}
