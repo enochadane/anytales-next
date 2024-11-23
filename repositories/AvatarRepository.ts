@@ -1,0 +1,47 @@
+import { Avatars } from "@/schemas/avatars";
+import { eq, desc, isNull, inArray, and } from "drizzle-orm";
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
+import moment from "moment";
+
+const connection = neon(process.env.POSTGRES_DB_URL as string);
+
+export class AvatarRepository {
+  db: any;
+  constructor() {
+    this.db = drizzle(connection);
+  }
+
+  getAvatarByUuid = async (uuid: any) => {
+    const result = await this.db
+      .select()
+      .from(Avatars)
+      .where(and(eq(Avatars["uuid"], uuid)));
+    return result;
+  };
+
+  addAvatar = async (filename: string) => {
+    const result = await this.db
+      .insert(Avatars)
+      .values({ filename: filename })
+      .onConflictDoNothing();
+  };
+
+  updateAvatar = async (
+    uuid: any,
+    haircolor: string,
+    eyecolor: string,
+    skincolor: string,
+    keywords: string
+  ) => {
+    const result = await this.db
+      .update(Avatars)
+      .set({
+        haircolor: haircolor,
+        eyecolor: eyecolor,
+        skincolor: skincolor,
+        keywords: keywords,
+      })
+      .where(eq(Avatars.uuid, uuid));
+  };
+}

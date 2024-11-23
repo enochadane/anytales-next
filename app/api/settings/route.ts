@@ -2,6 +2,7 @@ import { type NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import { StoryRepository } from "@/repositories/StoryRepository";
+import { AvatarRepository } from "@/repositories/AvatarRepository";
 import AdmZip from "adm-zip";
 
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
@@ -15,6 +16,7 @@ const s3Bucket = new S3Client({
 });
 
 const storyDB = new StoryRepository();
+const avatarDB = new AvatarRepository();
 const leoAPIKey = "d88aa50d-fcaa-493f-abf0-47fdb60d732b";
 
 export const GET = async (req: NextRequest) => {
@@ -108,7 +110,9 @@ export const POST = async (req: Request) => {
         // console.log(`Send ${photoResults.objects[i].headerInfo.contentId}`)
         // console.log(s3data)
         try {
-          return s3Bucket.send(s3data);
+          return avatarDB.addAvatar(zipEntry.name).then(() => {
+            s3Bucket.send(s3data);
+          });
           //console.log("Response obtained", s3data);
         } catch (err) {
           console.error("Error in uploading to S3 bucket", err);
