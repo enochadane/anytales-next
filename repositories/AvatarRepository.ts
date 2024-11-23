@@ -3,6 +3,7 @@ import { eq, desc, isNull, inArray, and } from "drizzle-orm";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import moment from "moment";
+import { v4 as uuidv4 } from "uuid";
 
 const connection = neon(process.env.POSTGRES_DB_URL as string);
 
@@ -23,7 +24,7 @@ export class AvatarRepository {
   addAvatar = async (filename: string) => {
     const result = await this.db
       .insert(Avatars)
-      .values({ filename: filename })
+      .values({ filename: filename, uuid: uuidv4() })
       .onConflictDoNothing();
   };
 
