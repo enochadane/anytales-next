@@ -374,7 +374,6 @@ export default function Admin() {
             <tbody>
               {Object.keys(data.avatars).map((uuid) => {
                 const avatar = data.avatars[uuid];
-                console.log(avatar);
                 const fileUrl = `https://stax-assets.s3.us-west-2.amazonaws.com/avatars/${avatar.filename}`;
                 return (
                   <tr key={uuid}>

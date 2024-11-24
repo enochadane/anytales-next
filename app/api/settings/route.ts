@@ -97,13 +97,18 @@ export const POST = async (req: Request) => {
   var json = JSON.stringify(data);
   //console.log(json);
 
-  const avatarSettings = formData.get("avatarSettings");
+  const avatarSettings = formData.get("avatarSettings") as string;
   console.log(avatarSettings);
+  const avatarSettingsObj = JSON.parse(avatarSettings);
+  const updateResponse = await avatarDB.updateAllAvatars(avatarSettingsObj);
   const avatarFile = formData.get("avatarFile") as Blob;
   //const avatarFileData = avatarFile?.arrayBuffer();
   //console.log("Avatar Info");
   //console.log(avatarFile);
-  const buffer = Buffer.from(await avatarFile.arrayBuffer());
+  let buffer;
+  if (avatarFile) {
+    buffer = Buffer.from(await avatarFile.arrayBuffer());
+  }
   if (buffer) {
     const zip = new AdmZip(buffer);
     var fileList = zip.getEntries();

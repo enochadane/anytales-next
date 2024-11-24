@@ -21,6 +21,17 @@ export class AvatarRepository {
     return result;
   };
 
+  updateAllAvatars = async (avatarObj: any) => {
+    const updatePromises = Object.values(avatarObj).map((avatar: any) => {
+      return this.db
+        .update(Avatars)
+        .set(avatar)
+        .where(eq(Avatars.uuid, avatar.uuid));
+    });
+    const updateResponses = await Promise.all(updatePromises);
+    return updateResponses;
+  };
+
   getAllAvatars = async () => {
     const result = await this.db.select().from(Avatars);
 
