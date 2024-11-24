@@ -408,7 +408,7 @@ export default function Admin() {
                       <input
                         name={`keywords[${avatar.uuid}]`}
                         id={`keywords_${avatar.uuid}`}
-                        value={avatar.skincolor}
+                        value={avatar.keywords}
                         onChange={(e) => handleAvatarChange(e, avatar.uuid)}
                       />
                     </td>
