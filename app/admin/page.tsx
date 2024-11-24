@@ -372,11 +372,12 @@ export default function Admin() {
               </tr>
             </thead>
             <tbody>
-              {data.avatars.map((avatar: any, ind: number) => {
+              {Object.keys(data.avatars).map((uuid) => {
+                const avatar = data.avatars[uuid];
                 console.log(avatar);
                 const fileUrl = `https://stax-assets.s3.us-west-2.amazonaws.com/avatars/${avatar.filename}`;
                 return (
-                  <tr key={ind}>
+                  <tr key={uuid}>
                     <td style={{ width: "120px" }}>
                       <img alt={avatar.filename} src={fileUrl} width={100} />
                     </td>
