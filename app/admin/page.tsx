@@ -78,14 +78,10 @@ export default function Admin() {
     console.log(event.target.value);
     var oldAvatarSettings = formData.avatarSettings;
     const updKey = event.target.id.substr(0, event.target.id.indexOf("_"));
-    const avatarIndex = oldAvatarSettings.findIndex(
-      (el: any) => el.uuid == uuid
-    );
-    console.log(avatarIndex);
     const newAvatarSettings = {
       ...oldAvatarSettings,
-      [avatarIndex]: {
-        ...oldAvatarSettings[avatarIndex],
+      [uuid]: {
+        ...oldAvatarSettings[uuid],
         [updKey]: event.target.value,
       },
     };

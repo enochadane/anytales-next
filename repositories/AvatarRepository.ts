@@ -23,7 +23,14 @@ export class AvatarRepository {
 
   getAllAvatars = async () => {
     const result = await this.db.select().from(Avatars);
-    return result;
+
+    const processedAvatars = {} as any;
+
+    result.forEach((res: any) => {
+      processedAvatars[res.uuid] = res;
+    });
+
+    return processedAvatars;
   };
 
   addAvatar = async (filename: string) => {
