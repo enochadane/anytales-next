@@ -90,13 +90,15 @@ export const POST = async (req: Request) => {
 
   var data = {} as any;
   formData.forEach(function (value, key) {
-    if (key != "avatarFile") {
+    if (key != "avatarFile" && key != "avatarSettings") {
       data[key] = value;
     }
   });
   var json = JSON.stringify(data);
   //console.log(json);
 
+  const avatarSettings = formData.get("avatarSettings");
+  console.log(avatarSettings);
   const avatarFile = formData.get("avatarFile") as Blob;
   //const avatarFileData = avatarFile?.arrayBuffer();
   //console.log("Avatar Info");

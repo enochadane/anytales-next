@@ -29,7 +29,7 @@ export default function Admin() {
     leonardoweight_4: "",
     leonardowidth: 0,
     leonardoheight: 0,
-    avatarSettings: "",
+    avatarSettings: {},
     createdAt: "",
     updatedAt: "",
   });
@@ -42,7 +42,11 @@ export default function Admin() {
 
     var processedFormData = new FormData();
     Object.keys(formData).forEach((key) => {
-      processedFormData.append(key, formData[key]);
+      if (key == "avatarSettings") {
+        processedFormData.append(key, JSON.stringify(formData[key]));
+      } else {
+        processedFormData.append(key, formData[key]);
+      }
     });
 
     if (inputFileRef.current?.files?.length) {
@@ -69,7 +73,25 @@ export default function Admin() {
     });
   };
 
-  const handleAvatarChange = (event: any) => {};
+  const handleAvatarChange = (event: any, uuid: any) => {
+    console.log(uuid);
+    console.log(event.target.value);
+    var oldAvatarSettings = formData.avatarSettings;
+    const updKey = event.target.id.substr(0, event.target.id.indexOf("_"));
+    const newAvatarSettings = {
+      ...oldAvatarSettings,
+      [uuid]: {
+        ...oldAvatarSettings[uuid],
+        [updKey]: event.target.value,
+      },
+    };
+    console.log(oldAvatarSettings);
+    console.log(newAvatarSettings);
+    setFormData({
+      ...formData,
+      avatarSettings: newAvatarSettings,
+    });
+  };
 
   useEffect(() => {
     fetch("/api/settings?engine=gpt-4o-mini")
@@ -77,7 +99,7 @@ export default function Admin() {
       .then((data) => {
         console.log(data);
         setData(data);
-        setFormData(data.settings);
+        setFormData({ ...data.settings, avatarSettings: data.avatars });
         setLoading(false);
       });
   }, []);
@@ -339,15 +361,62 @@ export default function Admin() {
           <input type='file' name='avatarUpload' ref={inputFileRef} />
         </div>
         <div>
-          {data.avatars.map((avatar: any, ind: number) => {
-            console.log(avatar);
-            const fileUrl = `https://stax-assets.s3.us-west-2.amazonaws.com/avatars/${avatar.filename}`;
-            return (
-              <div key={ind}>
-                <img alt={avatar.filename} src={fileUrl} />
-              </div>
-            );
-          })}
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Hair</th>
+                <th>Eyes</th>
+                <th>Skin</th>
+                <th>Keywords</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.avatars.map((avatar: any, ind: number) => {
+                console.log(avatar);
+                const fileUrl = `https://stax-assets.s3.us-west-2.amazonaws.com/avatars/${avatar.filename}`;
+                return (
+                  <tr key={ind}>
+                    <td style={{ width: "120px" }}>
+                      <img alt={avatar.filename} src={fileUrl} width={100} />
+                    </td>
+                    <td>
+                      <input
+                        name={`haircolor[${avatar.uuid}]`}
+                        id={`haircolor_${avatar.uuid}`}
+                        value={avatar.haircolor}
+                        onChange={(e) => handleAvatarChange(e, avatar.uuid)}
+                      />
+                    </td>
+                    <td>
+                      <input
+                        name={`eyecolor[${avatar.uuid}]`}
+                        id={`eyecolor_${avatar.uuid}`}
+                        value={avatar.eyecolor}
+                        onChange={(e) => handleAvatarChange(e, avatar.uuid)}
+                      />
+                    </td>
+                    <td>
+                      <input
+                        name={`skincolor[${avatar.uuid}]`}
+                        id={`skincolor_${avatar.uuid}`}
+                        value={avatar.skincolor}
+                        onChange={(e) => handleAvatarChange(e, avatar.uuid)}
+                      />
+                    </td>
+                    <td>
+                      <input
+                        name={`keywords[${avatar.uuid}]`}
+                        id={`keywords_${avatar.uuid}`}
+                        value={avatar.skincolor}
+                        onChange={(e) => handleAvatarChange(e, avatar.uuid)}
+                      />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
         <button type='submit'>Submit</button>
       </form>
