@@ -163,6 +163,13 @@ export class StoryRepository {
       .where(eq(Stories.uuid, storyUuid));
   };
 
+  updatePublic = async (storyUuid: string, isPublic: boolean) => {
+    await this.db
+      .update(Stories)
+      .set({ public: isPublic })
+      .where(eq(Stories.uuid, storyUuid));
+  };
+
   getStoryList = async (
     email: any,
     timestamp: any,
