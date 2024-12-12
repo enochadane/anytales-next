@@ -274,4 +274,11 @@ export class StoryRepository {
 
     return { story: storyResults, pages: pageResults };
   };
+
+  updatePublished = async (storyUuid: string, isPublished: boolean) => {
+    await this.db
+      .update(Stories)
+      .set({ published: isPublished })
+      .where(eq(Stories.uuid, storyUuid));
+  };
 }
