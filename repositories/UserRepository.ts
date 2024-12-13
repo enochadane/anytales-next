@@ -22,8 +22,12 @@ export class UserRepository {
   getUserInfo = async (searchParams: any) => {
     const tableWhere = [] as any;
     const uuid = searchParams.get("uuid");
+    const email = searchParams.get("email");
     if (uuid) {
       tableWhere.push(eq(Users["uuid"], uuid));
+    }
+    if (email) {
+      tableWhere.push(eq(Users["email"], email));
     }
     const result = await this.db
       .select()
