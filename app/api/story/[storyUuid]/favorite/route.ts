@@ -11,9 +11,9 @@ export const POST = async (
   console.log(`Data: ${JSON.stringify(data)}`);
 
   if (data.action == "add") {
-    await userDB.addUserFavorites(params.storyUuid, data.userUuid);
+    await userDB.addUserFavorites(data.userUuid, params.storyUuid);
   } else if (data.action == "remove") {
-    await userDB.removeUserFavorite(params.storyUuid, data.userUuid);
+    await userDB.removeUserFavorite(data.userUuid, params.storyUuid);
   }
   return NextResponse.json({ status: "Done" }, { status: 200 });
 };
