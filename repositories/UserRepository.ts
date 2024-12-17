@@ -14,6 +14,7 @@ export class UserRepository {
 
   addUserFavorites = async (userUuid: any, storyUuid: any) => {
     console.log("AddUserFavorites");
+    console.log(userUuid);
     const userInfo = await this.getUserByUuid(userUuid);
     console.log(userInfo[0]);
     let userFavorites = userInfo[0].favorites;

@@ -8,7 +8,7 @@ export const POST = async (
   const userDB = new UserRepository();
   const data = await req.json();
   console.log("Log status");
-  console.log(`Data: ${JSON.stringify(data.data)}`);
+  console.log(`Data: ${JSON.stringify(data)}`);
 
   if (data.action == "add") {
     await userDB.addUserFavorites(params.storyUuid, data.userUuid);
