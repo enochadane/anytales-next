@@ -12,6 +12,43 @@ export class UserRepository {
     this.db = drizzle(connection);
   }
 
+  addUserFavorites = async (userUuid: any, storyUuid: any) => {
+    console.log("AddUserFavorites");
+    const userInfo = await this.getUserByUuid(userUuid);
+    console.log(userInfo[0]);
+    let userFavorites = userInfo[0].favorites;
+    console.log(userFavorites);
+    if (userFavorites.indexOf(storyUuid) < 0) {
+      userFavorites.push(storyUuid);
+    }
+    console.log(userFavorites);
+    await this.db
+      .update(Users)
+      .set({ favorites: userFavorites })
+      .where(eq(Users.uuid, userUuid));
+
+    return;
+  };
+
+  removeUserFavorite = async (userUuid: any, storyUuid: any) => {
+    console.log("RemoveUserFavorites");
+    const userInfo = await this.getUserByUuid(userUuid);
+    console.log(userInfo[0]);
+    let userFavorites = userInfo[0].favorites;
+    console.log(userFavorites);
+    const storyInd = userFavorites.indexOf(storyUuid);
+    if (storyInd >= 0) {
+      userFavorites.splice(storyInd, 1);
+    }
+    console.log(userFavorites);
+    await this.db
+      .update(Users)
+      .set({ favorites: userFavorites })
+      .where(eq(Users.uuid, userUuid));
+
+    return;
+  };
+
   getUserByUuid = async (uuid: any) => {
     const result = await this.db
       .select()

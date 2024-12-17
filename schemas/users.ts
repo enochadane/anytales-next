@@ -9,6 +9,7 @@ export const Users = pgTable("users", {
   lastName: varchar("lastName", { length: 255 }),
   extraDetails: json("extraDetails"),
   profiles: json("profiles"),
+  favorites: json("favorites"),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
 });
