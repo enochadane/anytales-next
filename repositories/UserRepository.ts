@@ -18,6 +18,7 @@ export class UserRepository {
     const userInfo = await this.getUserByUuid(userUuid);
     console.log(userInfo[0]);
     let userFavorites = userInfo[0].favorites;
+    if (!userFavorites) userFavorites = [];
     console.log(userFavorites);
     if (userFavorites.indexOf(storyUuid) < 0) {
       userFavorites.push(storyUuid);
