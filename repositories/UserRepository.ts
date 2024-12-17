@@ -13,17 +13,12 @@ export class UserRepository {
   }
 
   addUserFavorites = async (userUuid: any, storyUuid: any) => {
-    console.log("AddUserFavorites");
-    console.log(userUuid);
     const userInfo = await this.getUserByUuid(userUuid);
-    console.log(userInfo[0]);
     let userFavorites = userInfo[0].favorites;
     if (!userFavorites) userFavorites = [];
-    console.log(userFavorites);
     if (userFavorites.indexOf(storyUuid) < 0) {
       userFavorites.push(storyUuid);
     }
-    console.log(userFavorites);
     await this.db
       .update(Users)
       .set({ favorites: userFavorites })
@@ -33,16 +28,12 @@ export class UserRepository {
   };
 
   removeUserFavorite = async (userUuid: any, storyUuid: any) => {
-    console.log("RemoveUserFavorites");
     const userInfo = await this.getUserByUuid(userUuid);
-    console.log(userInfo[0]);
     let userFavorites = userInfo[0].favorites;
-    console.log(userFavorites);
     const storyInd = userFavorites.indexOf(storyUuid);
     if (storyInd >= 0) {
       userFavorites.splice(storyInd, 1);
     }
-    console.log(userFavorites);
     await this.db
       .update(Users)
       .set({ favorites: userFavorites })

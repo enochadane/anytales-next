@@ -17,6 +17,8 @@ import { drizzle } from "drizzle-orm/neon-http";
 import moment from "moment";
 import { v4 as uuidv4 } from "uuid";
 
+import { UserRepository } from "@/repositories/UserRepository";
+
 const connection = neon(process.env.POSTGRES_DB_URL as string);
 
 export class StoryRepository {
@@ -95,6 +97,21 @@ export class StoryRepository {
       .update(Pages)
       .set({ imgUrl: generationId })
       .where(and(eq(Pages.storyUuid, storyUuid), eq(Pages.pageNum, pageNum)));
+  };
+
+  getUserFavorites = async (userUuid: any) => {
+    const userDB = new UserRepository();
+
+    const userInfo = await userDB.getUserByUuid(userUuid);
+
+    const userFavorites = userInfo[0].favorites;
+
+    let favStories;
+    if (userFavorites) {
+      favStories = await this.getMultipleStoryInfo(userFavorites);
+    }
+
+    return favStories;
   };
 
   addAudioLength = async (
