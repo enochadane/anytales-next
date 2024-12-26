@@ -8,7 +8,7 @@ export const GET = async (req: NextRequest) => {
   console.log(req.nextUrl.searchParams);
   const userDB = new UserRepository();
   const userObj = await userDB.getUserInfo(req.nextUrl.searchParams);
-  return NextResponse.json({ user: userObj[0] }, { status: 200 });
+  return NextResponse.json({ users: userObj }, { status: 200 });
 };
 
 export const PUT = async (req: Request) => {
