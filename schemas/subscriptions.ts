@@ -1,6 +1,5 @@
 import {
   uuid,
-  varchar,
   pgTable,
   timestamp,
   integer,

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import { StoryRepository } from "@/repositories/StoryRepository";
+import StoryService from "@/services/StoryService";
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 
 const s3Bucket = new S3Client({
@@ -150,6 +151,28 @@ const generateStoryAsync = async (data: any) => {
 export const POST = async (req: Request) => {
   const data = await req.json();
   console.log(`story/generate POST: ${JSON.stringify(data)}`);
+
+  const userUuid = data.userUuid;
+  let totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
+  const hasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
+
+  if (!hasUsedFreeStory) {
+    totalStoriesLeft = 1;
+    await StoryService.markFreeStoryAsUsed(userUuid);
+  } else if (totalStoriesLeft == 0) {
+    return NextResponse.json(
+      { message: "error", error: "No stories left." },
+      { status: 400 }
+    );
+  }
+
+  if (totalStoriesLeft == 0) {
+    return NextResponse.json(
+      { message: "error", error: "No stories left." },
+      { status: 400 }
+    );
+  }
+
   const storyUuid = data.uuid;
 
   if (data.generateMode === "async") {
@@ -319,6 +342,10 @@ export const POST = async (req: Request) => {
   //console.log(generationIds);
 
   await storyDB.addStory(data, pagesObjArr, null);
+
+  if (hasUsedFreeStory) {
+    await StoryService.deductStory(userUuid);
+  }
 
   return NextResponse.json(
     { message: "success", storyUuid: storyUuid },

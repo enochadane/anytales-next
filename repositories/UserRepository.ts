@@ -102,6 +102,14 @@ export class UserRepository {
     return result;
   };
 
+  markFreeStoryAsUsed = async (uuid: string) => {
+    const result = await this.db
+      .update(Users)
+      .set({ hasUsedFreeStory: true })
+      .where(eq(Users.uuid, uuid));
+    return result;
+  };
+
   deleteUser = async (uuid: any) => {
     const result = await this.db.delete(Users).where(eq(Users.uuid, uuid));
   };
