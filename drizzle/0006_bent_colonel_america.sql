@@ -1,1 +1,0 @@
-ALTER TABLE `stories` ADD `audioStatus` varchar(255);

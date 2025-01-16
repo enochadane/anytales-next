@@ -1,5 +1,11 @@
-//import { timestamp, mysqlTable, varchar, json } from "drizzle-orm/mysql-core";
-import { uuid, varchar, pgTable, timestamp, json } from "drizzle-orm/pg-core";
+import {
+  uuid,
+  varchar,
+  pgTable,
+  timestamp,
+  json,
+  boolean,
+} from "drizzle-orm/pg-core";
 
 export const Users = pgTable("users", {
   uuid: uuid("uuid").defaultRandom().primaryKey(),
@@ -10,6 +16,7 @@ export const Users = pgTable("users", {
   extraDetails: json("extraDetails"),
   profiles: json("profiles"),
   favorites: json("favorites"),
+  hasUsedFreeStory: boolean("hasUsedFreeStory").notNull().default(false),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),
   updatedAt: timestamp("updatedAt", { precision: 6, withTimezone: true }),
 });
