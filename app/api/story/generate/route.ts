@@ -158,12 +158,6 @@ export const POST = async (req: Request) => {
 
   if (!hasUsedFreeStory) {
     totalStoriesLeft = 1;
-    await StoryService.markFreeStoryAsUsed(userUuid);
-  } else if (totalStoriesLeft == 0) {
-    return NextResponse.json(
-      { message: "error", error: "No stories left." },
-      { status: 400 }
-    );
   }
 
   if (totalStoriesLeft == 0) {
@@ -343,7 +337,9 @@ export const POST = async (req: Request) => {
 
   await storyDB.addStory(data, pagesObjArr, null);
 
-  if (hasUsedFreeStory) {
+  if (!hasUsedFreeStory) {
+    await StoryService.markFreeStoryAsUsed(userUuid);
+  } else {
     await StoryService.deductStory(userUuid);
   }
 

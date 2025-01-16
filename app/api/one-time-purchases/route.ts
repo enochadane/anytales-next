@@ -7,6 +7,7 @@ export const GET = async (req: NextRequest) => {
   const userUuid = searchParams.get("userUuid");
 
   if (!userUuid) {
+    console.error("Error: User UUID is required");
     return NextResponse.json(
       { error: "User UUID is required" },
       { status: 400 }
@@ -17,8 +18,10 @@ export const GET = async (req: NextRequest) => {
     const purchases = await OneTimePurchasesService.getOneTimePurchases(
       userUuid
     );
+    console.log(`Successfully fetched one-time purchases for user ${userUuid}`);
     return NextResponse.json(purchases);
   } catch (error) {
+    console.error(`Error fetching one-time purchases: ${error}`);
     return NextResponse.json(
       { error: "Error fetching one-time purchases" },
       { status: 500 }
@@ -26,12 +29,13 @@ export const GET = async (req: NextRequest) => {
   }
 };
 
-export const POST = async (req: Request) => {
+export const POST = async (req: NextRequest) => {
   const body = await req.json();
 
   const { userUuid, type, totalStories } = body;
 
   if (!userUuid || !type || !totalStories) {
+    console.error("Error: All fields are required");
     return NextResponse.json(
       { error: "All fields are required" },
       { status: 400 }
@@ -39,6 +43,11 @@ export const POST = async (req: Request) => {
   }
 
   if (!PurchaseType.enumValues.includes(type)) {
+    console.error(
+      `Error: Invalid purchase type. Allowed values: ${PurchaseType.enumValues.join(
+        ", "
+      )}`
+    );
     return NextResponse.json(
       {
         error: `Invalid purchase type. Allowed values: ${PurchaseType.enumValues.join(
@@ -50,6 +59,7 @@ export const POST = async (req: Request) => {
   }
 
   if (typeof totalStories !== "number" || totalStories <= 0) {
+    console.error("Error: Total stories must be a positive number");
     return NextResponse.json(
       { error: "Total stories must be a positive number" },
       { status: 400 }
@@ -57,14 +67,18 @@ export const POST = async (req: Request) => {
   }
 
   try {
-    const purchase = await OneTimePurchasesService.createOneTimePurchase({
+    const [purchase] = await OneTimePurchasesService.createOneTimePurchase({
       userUuid,
       type,
       totalStories,
       storiesLeft: totalStories,
     });
+    console.log(
+      `Successfully created one-time purchase for user ${userUuid} with ${totalStories} stories`
+    );
     return NextResponse.json(purchase, { status: 201 });
   } catch (error) {
+    console.error(`Error creating one-time purchase: ${error}`);
     return NextResponse.json(
       { error: "Error creating one-time purchase" },
       { status: 500 }
@@ -73,13 +87,14 @@ export const POST = async (req: Request) => {
 };
 
 export const PUT = async (
-  req: Request,
+  req: NextRequest,
   { params }: { params: { id: string } }
 ) => {
   const body = await req.json();
   const { id } = params;
 
   if (!id) {
+    console.error("Error: Purchase ID is required");
     return NextResponse.json(
       { error: "Purchase ID is required" },
       { status: 400 }
@@ -87,12 +102,12 @@ export const PUT = async (
   }
 
   try {
-    const updatedPurchase = await OneTimePurchasesService.updateOneTimePurchase(
-      id,
-      body
-    );
+    const [updatedPurchase] =
+      await OneTimePurchasesService.updateOneTimePurchase(id, body);
+    console.log(`Successfully updated one-time purchase with ID ${id}`);
     return NextResponse.json(updatedPurchase, { status: 200 });
   } catch (error) {
+    console.error(`Error updating one-time purchase: ${error}`);
     return NextResponse.json(
       { error: "Error updating one-time purchase" },
       { status: 500 }
