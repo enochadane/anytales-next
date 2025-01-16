@@ -29,9 +29,9 @@ export const GET = async (req: NextRequest) => {
 export const POST = async (req: Request) => {
   const body = await req.json();
 
-  const { userUuid, type, interval, totalStories } = body;
+  const { userUuid, type, totalStories } = body;
 
-  if (!userUuid || !type || !interval || !totalStories) {
+  if (!userUuid || !type || !totalStories) {
     return NextResponse.json(
       { error: "All fields are required" },
       { status: 400 }
@@ -45,6 +45,13 @@ export const POST = async (req: Request) => {
           ", "
         )}`,
       },
+      { status: 400 }
+    );
+  }
+
+  if (typeof totalStories !== "number" || totalStories <= 0) {
+    return NextResponse.json(
+      { error: "Total stories must be a positive number" },
       { status: 400 }
     );
   }

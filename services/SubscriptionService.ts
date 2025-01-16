@@ -17,9 +17,7 @@ class SubscriptionsService {
     }
   }
 
-  static async createSubscription(
-    subscriptionData: Partial<typeof Subscriptions>
-  ) {
+  static async createSubscription(subscriptionData: any) {
     try {
       return this.subscriptionRepository.createSubscription(subscriptionData);
     } catch (error) {
@@ -28,10 +26,7 @@ class SubscriptionsService {
     }
   }
 
-  static async updateSubscription(
-    id: string,
-    updatedData: Partial<typeof Subscriptions>
-  ) {
+  static async updateSubscription(id: string, updatedData: any) {
     try {
       return this.subscriptionRepository.updateSubscription(id, updatedData);
     } catch (error) {

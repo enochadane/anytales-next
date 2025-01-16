@@ -20,6 +20,11 @@ export const Subscriptions = pgTable("subscriptions", {
   totalStories: integer("total_stories").notNull(),
   storiesLeft: integer("stories_left").notNull(),
   isActive: boolean("is_active").notNull().default(true),
-  createdAt: timestamp("created_at", { precision: 6, withTimezone: true }),
-  updatedAt: timestamp("updated_at", { precision: 6, withTimezone: true }),
+  createdAt: timestamp("created_at", {
+    precision: 6,
+    withTimezone: true,
+  }).defaultNow(),
+  updatedAt: timestamp("updated_at", { precision: 6, withTimezone: true })
+    .defaultNow()
+    .$onUpdateFn(() => new Date()),
 });

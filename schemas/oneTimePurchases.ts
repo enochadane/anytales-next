@@ -9,6 +9,11 @@ export const OneTimePurchases = pgTable("one_time_purchase", {
   type: PurchaseType("type").notNull(),
   totalStories: integer("total_stories").notNull(),
   storiesLeft: integer("stories_left").notNull(),
-  createdAt: timestamp("created_at", { precision: 6, withTimezone: true }),
-  updatedAt: timestamp("updated_at", { precision: 6, withTimezone: true }),
+  createdAt: timestamp("created_at", {
+    precision: 6,
+    withTimezone: true,
+  }).defaultNow(),
+  updatedAt: timestamp("updated_at", { precision: 6, withTimezone: true })
+    .defaultNow()
+    .$onUpdateFn(() => new Date()),
 });

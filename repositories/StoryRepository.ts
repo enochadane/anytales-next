@@ -301,7 +301,7 @@ export class StoryRepository {
 
   async hasUsedFreeStory(userUuid: string): Promise<boolean> {
     const userRepository = new UserRepository();
-    const user = await userRepository.getUserByUuid(userUuid);
+    const [user] = await userRepository.getUserByUuid(userUuid);
     return user.hasUsedFreeStory;
   }
 

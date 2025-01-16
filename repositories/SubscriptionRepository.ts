@@ -36,7 +36,12 @@ class SubscriptionRepository {
         storiesLeft: Subscriptions.storiesLeft,
       })
       .from(Subscriptions)
-      .where(eq(Subscriptions.userUuid, userUuid));
+      .where(
+        and(
+          eq(Subscriptions.userUuid, userUuid),
+          eq(Subscriptions.isActive, true)
+        )
+      );
 
     return result.reduce(
       (total: any, row: any) => total + (row.storiesLeft || 0),

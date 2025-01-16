@@ -5,32 +5,23 @@ class OneTimePurchasesService {
   static oneTimePurchaseRepository = new OneTimePurchaseRepository();
   static async getOneTimePurchases(userUuid: string) {
     try {
-      return this.oneTimePurchaseRepository.getOneTimePurchasesByUser(
-        userUuid
-      );
+      return this.oneTimePurchaseRepository.getOneTimePurchasesByUser(userUuid);
     } catch (error) {
       console.error("Error fetching one-time purchases: ", error);
       throw error;
     }
   }
 
-  static async createOneTimePurchase(
-    purchaseData: Partial<typeof OneTimePurchases>
-  ) {
+  static async createOneTimePurchase(purchaseData: any) {
     try {
-      return this.oneTimePurchaseRepository.createOneTimePurchase(
-        purchaseData
-      );
+      return this.oneTimePurchaseRepository.createOneTimePurchase(purchaseData);
     } catch (error) {
       console.error("Error creating one-time purchase: ", error);
       throw error;
     }
   }
 
-  static async updateOneTimePurchase(
-    id: string,
-    updatedData: Partial<typeof OneTimePurchases>
-  ) {
+  static async updateOneTimePurchase(id: string, updatedData: any) {
     try {
       return await this.oneTimePurchaseRepository.updateOneTimePurchase(
         id,

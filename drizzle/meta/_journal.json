@@ -15,6 +15,13 @@
       "when": 1736861654586,
       "tag": "0001_puzzling_professor_monster",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1737033323818,
+      "tag": "0002_lyrical_northstar",
+      "breakpoints": true
     }
   ]
 }

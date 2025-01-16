@@ -1,15 +1,12 @@
 import { Users } from "@/schemas/users";
-import { eq, desc, isNull, inArray, and } from "drizzle-orm";
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+import { eq, and } from "drizzle-orm";
 import moment from "moment";
-
-const connection = neon(process.env.POSTGRES_DB_URL as string);
+import { db } from "@/db/index";
 
 export class UserRepository {
   db: any;
   constructor() {
-    this.db = drizzle(connection);
+    this.db = db;
   }
 
   addUserFavorites = async (userUuid: any, storyUuid: any) => {
