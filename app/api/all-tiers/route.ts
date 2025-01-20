@@ -26,8 +26,15 @@ export const GET = async (req: NextRequest) => {
 
     const totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
 
+    const userHasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
+
     return NextResponse.json({
-      data: { purchases, subscriptions, totalStoriesLeft },
+      data: {
+        purchases,
+        subscriptions,
+        totalStoriesLeft,
+        userHasUsedFreeStory,
+      },
     });
   } catch (error) {
     console.error(`Error fetching all-tiers: ${error}`);
