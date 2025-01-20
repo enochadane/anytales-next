@@ -11,7 +11,7 @@ describe("SubscriptionsService", () => {
   describe("getActiveSubscriptions", () => {
     it("should return the active subscription for a given user", async () => {
       const userUuid = usersData[0].uuid;
-      const subscription = await SubscriptionsService.getActiveSubscriptions(
+      const [subscription] = await SubscriptionsService.getActiveSubscriptions(
         userUuid
       );
       expect(subscription).toEqual(

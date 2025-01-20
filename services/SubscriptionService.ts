@@ -5,12 +5,7 @@ class SubscriptionsService {
   static subscriptionRepository = new SubscriptionRepository();
   static async getActiveSubscriptions(userUuid: string) {
     try {
-      const subscription =
-        await this.subscriptionRepository.getActiveSubscriptionByUser(userUuid);
-      if (!subscription.length) {
-        throw new Error("No active subscription found");
-      }
-      return subscription[0];
+      return this.subscriptionRepository.getActiveSubscriptionByUser(userUuid);
     } catch (error) {
       console.error("Error fetching active subscription: ", error);
       throw error;
