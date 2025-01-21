@@ -335,13 +335,7 @@ export const POST = async (req: Request) => {
   const imagePromptResponses = await Promise.all(imageGenerationPromises);
   //console.log(generationIds);
 
-  await storyDB.addStory(data, pagesObjArr, null);
-
-  if (!hasUsedFreeStory) {
-    await StoryService.markFreeStoryAsUsed(userUuid);
-  } else {
-    await StoryService.deductStory(userUuid);
-  }
+  await storyDB.addStory(data, pagesObjArr, null, userUuid, hasUsedFreeStory);
 
   return NextResponse.json(
     { message: "success", storyUuid: storyUuid },
