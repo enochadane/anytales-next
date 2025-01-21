@@ -18,6 +18,7 @@ import moment from "moment";
 import { v4 as uuidv4 } from "uuid";
 
 import { UserRepository } from "@/repositories/UserRepository";
+import StoryService from "@/services/StoryService";
 
 const connection = neon(process.env.POSTGRES_DB_URL as string);
 
@@ -137,7 +138,13 @@ export class StoryRepository {
       .where(eq(Pages.imgUrl, generationId));
   };
 
-  addStory = async (storyData: any, pages: any, errors: any) => {
+  addStory = async (
+    storyData: any,
+    pages: any,
+    errors: any,
+    userUuid?: string,
+    hasUsedFreeStory?: boolean
+  ) => {
     let storyUuid = storyData["uuid"];
     if (!storyUuid) storyUuid = uuidv4();
     const result = await this.db.insert(Stories).values({
@@ -170,6 +177,13 @@ export class StoryRepository {
         updatedAt: new Date(moment().toISOString()),
       });
     }
+
+    if (!hasUsedFreeStory && userUuid) {
+      await StoryService.markFreeStoryAsUsed(userUuid);
+    } else if (userUuid) {
+      await StoryService.deductStory(userUuid);
+    }
+
     return storyUuid;
   };
 
