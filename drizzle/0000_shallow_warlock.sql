@@ -1,6 +1,22 @@
-CREATE TYPE "public"."purchase_interval" AS ENUM('no_expire', 'per_year');--> statement-breakpoint
-CREATE TYPE "public"."purchase_type" AS ENUM('lifetime', 'top-up');--> statement-breakpoint
-CREATE TYPE "public"."subscription_interval" AS ENUM('weekly', 'monthly');--> statement-breakpoint
+DO $$ BEGIN
+  CREATE TYPE "public"."purchase_interval" AS ENUM('no_expire', 'per_year');
+EXCEPTION
+  WHEN duplicate_object THEN null;
+END $$;
+--> statement-breakpoint
+
+DO $$ BEGIN
+  CREATE TYPE "public"."purchase_type" AS ENUM('lifetime', 'top-up');
+EXCEPTION
+  WHEN duplicate_object THEN null;
+END $$;
+--> statement-breakpoint
+DO $$ BEGIN
+  CREATE TYPE "public"."subscription_interval" AS ENUM('weekly', 'monthly');
+EXCEPTION
+  WHEN duplicate_object THEN null;
+END $$;
+--> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "avatars" (
 	"uuid" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"filename" varchar,
@@ -113,3 +129,4 @@ DO $$ BEGIN
 EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
+
