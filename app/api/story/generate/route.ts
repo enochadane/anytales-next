@@ -334,7 +334,7 @@ export const POST = async (req: Request) => {
 
   const imagePromptResponses = await Promise.all(imageGenerationPromises);
   //console.log(generationIds);
-
+  console.log(`Add Story - ${userUuid} / ${hasUsedFreeStory}`);
   await storyDB.addStory(data, pagesObjArr, null, userUuid, hasUsedFreeStory);
 
   return NextResponse.json(

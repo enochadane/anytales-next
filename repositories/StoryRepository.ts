@@ -181,9 +181,13 @@ export class StoryRepository {
       });
     }
 
+    console.log("Story count check");
+    console.log(`Has Free Story: ${hasUsedFreeStory} - User UUID: ${userUuid}`);
     if (!hasUsedFreeStory && userUuid) {
+      console.log("Mark Free Story as Used");
       await this.markFreeStoryAsUsed(userUuid);
     } else if (userUuid) {
+      console.log("Deduct Story Count");
       await this.deductStoryCount(userUuid);
     }
 
@@ -329,12 +333,16 @@ export class StoryRepository {
 
   async deductStoryCount(userUuid: string): Promise<void> {
     const subscriptionStoriesLeft =
-      await StoryRepository.subscriptionRepository.getStoriesLeftByUser(userUuid);
-
+      await StoryRepository.subscriptionRepository.getStoriesLeftByUser(
+        userUuid
+      );
+    console.log("subscriptionStoriesLeft: " + subscriptionStoriesLeft);
     if (subscriptionStoriesLeft > 0) {
       await StoryRepository.subscriptionRepository.reduceStoriesLeft(userUuid);
     } else {
-      await StoryRepository.oneTimePurchaseRepository.reduceStoriesLeft(userUuid);
+      await StoryRepository.oneTimePurchaseRepository.reduceStoriesLeft(
+        userUuid
+      );
     }
   }
 }
