@@ -18,7 +18,8 @@ import moment from "moment";
 import { v4 as uuidv4 } from "uuid";
 
 import { UserRepository } from "@/repositories/UserRepository";
-import StoryService from "@/services/StoryService";
+import SubscriptionRepository from "@/repositories/SubscriptionRepository";
+import OneTimePurchasesRepository from "@/repositories/OneTimePurchaseRepository";
 
 const connection = neon(process.env.POSTGRES_DB_URL as string);
 
@@ -27,6 +28,8 @@ export class StoryRepository {
   constructor() {
     this.db = drizzle(connection);
   }
+  static subscriptionRepository = new SubscriptionRepository();
+  static oneTimePurchaseRepository = new OneTimePurchasesRepository();
 
   getStoryPrompts = async (engine: any) => {
     return await this.db
@@ -142,8 +145,8 @@ export class StoryRepository {
     storyData: any,
     pages: any,
     errors: any,
-    userUuid?: string,
-    hasUsedFreeStory?: boolean
+    userUuid?: any,
+    hasUsedFreeStory?: any
   ) => {
     let storyUuid = storyData["uuid"];
     if (!storyUuid) storyUuid = uuidv4();
@@ -179,9 +182,9 @@ export class StoryRepository {
     }
 
     if (!hasUsedFreeStory && userUuid) {
-      await StoryService.markFreeStoryAsUsed(userUuid);
+      await this.markFreeStoryAsUsed(userUuid);
     } else if (userUuid) {
-      await StoryService.deductStory(userUuid);
+      await this.deductStoryCount(userUuid);
     }
 
     return storyUuid;
@@ -322,5 +325,16 @@ export class StoryRepository {
   async markFreeStoryAsUsed(userUuid: string): Promise<void> {
     const userRepository = new UserRepository();
     await userRepository.markFreeStoryAsUsed(userUuid);
+  }
+
+  async deductStoryCount(userUuid: string): Promise<void> {
+    const subscriptionStoriesLeft =
+      await StoryRepository.subscriptionRepository.getStoriesLeftByUser(userUuid);
+
+    if (subscriptionStoriesLeft > 0) {
+      await StoryRepository.subscriptionRepository.reduceStoriesLeft(userUuid);
+    } else {
+      await StoryRepository.oneTimePurchaseRepository.reduceStoriesLeft(userUuid);
+    }
   }
 }
