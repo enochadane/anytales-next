@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { type NextRequest } from "next/server";
 import moment from "moment";
 
+import StoryService from "@/services/StoryService";
 import { StoryRepository } from "@/repositories/StoryRepository";
 
 // To handle a GET request to /api
@@ -45,7 +46,24 @@ export const PUT = async (req: Request) => {
   console.log("PUT");
   console.log(process.env);
   console.log(data);
-  const storyUuid = await storyDB.addStory(data.story, data.pages, data.errors);
+
+  const userUuid = data.story.userUuid;
+  let totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
+  const hasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
+  if (!hasUsedFreeStory) {
+    totalStoriesLeft = 1;
+  }
+  console.log(
+    `UUID: ${userUuid} - Has Used Free Story: ${hasUsedFreeStory} - tS LEFT: ${totalStoriesLeft}`
+  );
+
+  const storyUuid = await storyDB.addStory(
+    data.story,
+    data.pages,
+    data.errors,
+    userUuid,
+    hasUsedFreeStory
+  );
   return NextResponse.json(
     { message: "success", storyUuid: storyUuid },
     { status: 200 }

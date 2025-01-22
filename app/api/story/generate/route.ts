@@ -153,12 +153,8 @@ export const POST = async (req: Request) => {
   console.log(`story/generate POST: ${JSON.stringify(data)}`);
 
   const userUuid = data.userUuid;
-  console.log("U: " + userUuid);
   let totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
   const hasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
-  console.log(
-    `Total Story Left: ${totalStoriesLeft} + Free Story: ${hasUsedFreeStory}`
-  );
   if (!hasUsedFreeStory) {
     totalStoriesLeft = 1;
   }
@@ -337,7 +333,6 @@ export const POST = async (req: Request) => {
 
   const imagePromptResponses = await Promise.all(imageGenerationPromises);
   //console.log(generationIds);
-  console.log(`Add Story - ${userUuid} / ${hasUsedFreeStory}`);
   await storyDB.addStory(data, pagesObjArr, null, userUuid, hasUsedFreeStory);
 
   return NextResponse.json(
