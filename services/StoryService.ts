@@ -23,14 +23,7 @@ class StoryService {
 
   static async deductStory(userUuid: string): Promise<void> {
     try {
-      const subscriptionStoriesLeft =
-        await this.subscriptionRepository.getStoriesLeftByUser(userUuid);
-
-      if (subscriptionStoriesLeft > 0) {
-        await this.subscriptionRepository.reduceStoriesLeft(userUuid);
-      } else {
-        await this.oneTimePurchaseRepository.reduceStoriesLeft(userUuid);
-      }
+      return this.storyRepository.deductStoryCount(userUuid);
     } catch (error) {
       console.error("Error deducting story: ", error);
       throw error;
