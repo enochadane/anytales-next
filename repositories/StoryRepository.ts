@@ -146,7 +146,8 @@ export class StoryRepository {
     pages: any,
     errors: any,
     userUuid?: any,
-    hasUsedFreeStory?: any
+    hasUsedFreeStory?: any,
+    hasUnlimitedAccess?: any
   ) => {
     let storyUuid = storyData["uuid"];
     if (!storyUuid) storyUuid = uuidv4();
@@ -183,12 +184,14 @@ export class StoryRepository {
 
     console.log("Story count check");
     console.log(`Has Free Story: ${hasUsedFreeStory} - User UUID: ${userUuid}`);
-    if (!hasUsedFreeStory && userUuid) {
-      console.log("Mark Free Story as Used");
-      await this.markFreeStoryAsUsed(userUuid);
-    } else if (userUuid) {
-      console.log("Deduct Story Count");
-      await this.deductStoryCount(userUuid);
+    if (userUuid && !hasUnlimitedAccess) {
+      if (!hasUsedFreeStory) {
+        console.log("Mark Free Story as Used");
+        await this.markFreeStoryAsUsed(userUuid);
+      } else {
+        console.log("Deduct Story Count");
+        await this.deductStoryCount(userUuid);
+      }
     }
 
     return storyUuid;
@@ -344,5 +347,11 @@ export class StoryRepository {
         userUuid
       );
     }
+  }
+
+  async hasUnlimitedAccess(userUuid: string): Promise<boolean> {
+    const userRepository = new UserRepository();
+    const [user] = await userRepository.getUserByUuid(userUuid);
+    return user.hasUnlimitedAccess;
   }
 }

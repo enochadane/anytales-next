@@ -155,11 +155,12 @@ export const POST = async (req: Request) => {
   const userUuid = data.userUuid;
   let totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
   const hasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
+  const hasUnlimitedAccess = await StoryService.hasUnlimitedAccess(userUuid);
   if (!hasUsedFreeStory) {
     totalStoriesLeft = 1;
   }
 
-  if (totalStoriesLeft == 0) {
+  if (totalStoriesLeft === 0 && !hasUnlimitedAccess) {
     return NextResponse.json(
       { message: "error", error: "No stories left." },
       { status: 400 }
@@ -333,7 +334,14 @@ export const POST = async (req: Request) => {
 
   const imagePromptResponses = await Promise.all(imageGenerationPromises);
   //console.log(generationIds);
-  await storyDB.addStory(data, pagesObjArr, null, userUuid, hasUsedFreeStory);
+  await storyDB.addStory(
+    data,
+    pagesObjArr,
+    null,
+    userUuid,
+    hasUsedFreeStory,
+    hasUnlimitedAccess
+  );
 
   return NextResponse.json(
     { message: "success", storyUuid: storyUuid },

@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "hasUnlimitedAccess" boolean DEFAULT false NOT NULL;
