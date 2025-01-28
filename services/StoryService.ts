@@ -47,6 +47,15 @@ class StoryService {
       throw error;
     }
   }
+
+  static async hasUnlimitedAccess(userUuid: string): Promise<boolean> {
+    try {
+      return this.storyRepository.hasUnlimitedAccess(userUuid);
+    } catch (error) {
+      console.error("Error checking unlimited access: ", error);
+      throw error;
+    }
+  }
 }
 
 export default StoryService;
