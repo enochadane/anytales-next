@@ -8,6 +8,34 @@ describe("SubscriptionsService", () => {
     await seedAll();
   });
 
+  describe("getSubscriptionByUuid", () => {
+    it("should return the subscription for a valid UUID", async () => {
+      const subscriptionUuid = subscriptionsData[0].id; 
+      const [subscription] = await SubscriptionsService.getSubscriptionByUuid(
+        subscriptionUuid
+      );
+      expect(subscription).toEqual(
+        expect.objectContaining({
+          id: subscriptionUuid,
+          userUuid: subscriptionsData[0].userUuid,
+          interval: subscriptionsData[0].interval,
+          totalStories: subscriptionsData[0].totalStories,
+          storiesLeft: subscriptionsData[0].storiesLeft,
+          isActive: subscriptionsData[0].isActive,
+        })
+      );
+    });
+
+    it("should throw an error for a non-existent UUID", async () => {
+      const nonExistentUuid = "non-existent-uuid";
+      await expect(
+        SubscriptionsService.getSubscriptionByUuid(nonExistentUuid)
+      ).rejects.toThrow(
+        'invalid input syntax for type uuid: "non-existent-uuid"'
+      );
+    });
+  });
+
   describe("getActiveSubscriptions", () => {
     it("should return the active subscription for a given user", async () => {
       const userUuid = usersData[0].uuid;

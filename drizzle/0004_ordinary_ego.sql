@@ -1,0 +1,1 @@
+ALTER TABLE "subscriptions" ADD COLUMN "store_product_id" varchar;

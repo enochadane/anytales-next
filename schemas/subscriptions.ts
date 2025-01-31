@@ -3,6 +3,7 @@ import {
   pgTable,
   timestamp,
   integer,
+  varchar,
   boolean,
   pgEnum,
 } from "drizzle-orm/pg-core";
@@ -16,6 +17,7 @@ export const SubscriptionInterval = pgEnum("subscription_interval", [
 export const Subscriptions = pgTable("subscriptions", {
   id: uuid("id").defaultRandom().primaryKey(),
   userUuid: uuid("user_uuid").references(() => Users.uuid),
+  storeProductId: varchar("store_product_id"),
   interval: SubscriptionInterval("interval").notNull(),
   totalStories: integer("total_stories").notNull(),
   storiesLeft: integer("stories_left").notNull(),

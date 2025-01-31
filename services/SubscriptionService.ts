@@ -3,6 +3,16 @@ import { Subscriptions } from "@/schemas/subscriptions";
 
 class SubscriptionsService {
   static subscriptionRepository = new SubscriptionRepository();
+
+  static async getSubscriptionByUuid(uuid: string) {
+    try {
+      return this.subscriptionRepository.getSubscriptionByUuid(uuid);
+    } catch (error) {
+      console.error("Error fetching subscription: ", error);
+      throw error;
+    }
+  }
+
   static async getActiveSubscriptions(userUuid: string) {
     try {
       return this.subscriptionRepository.getActiveSubscriptionByUser(userUuid);

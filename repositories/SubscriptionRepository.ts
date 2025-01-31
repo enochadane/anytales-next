@@ -3,6 +3,13 @@ import { and, eq, gt } from "drizzle-orm";
 import { db } from "@/db/index";
 
 class SubscriptionRepository {
+  async getSubscriptionByUuid(uuid: string) {
+    return db
+      .select()
+      .from(Subscriptions)
+      .where(eq(Subscriptions.id, uuid));
+  }
+
   async getActiveSubscriptionByUser(userUuid: string) {
     return db
       .select()
