@@ -339,7 +339,7 @@ export class StoryRepository {
       await StoryRepository.subscriptionRepository.getStoriesLeftByUser(
         userUuid
       );
-    console.log("subscriptionStoriesLeft: " + subscriptionStoriesLeft);
+
     if (subscriptionStoriesLeft > 0) {
       await StoryRepository.subscriptionRepository.reduceStoriesLeft(userUuid);
     } else {

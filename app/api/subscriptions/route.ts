@@ -32,59 +32,99 @@ export const GET = async (req: NextRequest) => {
   }
 };
 
-export const POST = async (req: NextRequest) => {
-  const body = await req.json();
+const validateSubscriptionFields = (
+  userUuid: string,
+  interval: any,
+  totalStories: number
+) => {
+  const missingFields = [];
+  if (!userUuid) missingFields.push("userUuid");
+  if (!interval) missingFields.push("interval");
+  if (!totalStories) missingFields.push("totalStories");
 
-  const { userUuid, interval, totalStories } = body;
-
-  if (!userUuid || !interval || !totalStories) {
-    console.error("Error: All fields are required");
-    return NextResponse.json(
-      { error: "All fields are required" },
-      { status: 400 }
-    );
+  if (missingFields.length > 0) {
+    return missingFields.map((field) => `${field} is required.`);
   }
 
   if (!SubscriptionInterval.enumValues.includes(interval)) {
-    console.error(
-      `Error: Invalid purchase type. Allowed values: ${SubscriptionInterval.enumValues.join(
+    return [
+      `Invalid interval type. Allowed values: ${SubscriptionInterval.enumValues.join(
         ", "
-      )}`
-    );
-    return NextResponse.json(
-      {
-        error: `Invalid purchase type. Allowed values: ${SubscriptionInterval.enumValues.join(
-          ", "
-        )}`,
-      },
-      { status: 400 }
-    );
+      )}`,
+    ];
   }
 
   if (typeof totalStories !== "number" || totalStories <= 0) {
-    console.error("Error: Total stories must be a positive number");
+    return ["Total stories must be a positive number"];
+  }
+
+  return [];
+};
+
+export const POST = async (req: NextRequest) => {
+  const body = await req.json();
+
+  const { userUuid, interval, totalStories, subscriptionUuid, storeProductId } =
+    body;
+
+  const validationErrors = validateSubscriptionFields(
+    userUuid,
+    interval,
+    totalStories
+  );
+  if (validationErrors.length > 0) {
     return NextResponse.json(
-      { error: "Total stories must be a positive number" },
+      { error: validationErrors.join(", ") },
       { status: 400 }
     );
   }
 
-  try {
-    console.log(`Creating subscription with data ${JSON.stringify(body)}`);
-    const [subscription] = await SubscriptionsService.createSubscription({
-      userUuid,
-      interval,
-      totalStories,
-      storiesLeft: totalStories,
-    });
-    console.log(`Successfully created subscription with ID ${subscription.id}`);
-    return NextResponse.json(subscription, { status: 201 });
-  } catch (error) {
-    console.error(`Error creating subscription: ${error}`);
-    return NextResponse.json(
-      { error: "Error creating subscription" },
-      { status: 500 }
+  if (subscriptionUuid) {
+    const [existingSubscription] =
+      await SubscriptionsService.getSubscriptionByUuid(subscriptionUuid);
+    if (!existingSubscription) {
+      console.log(
+        `Subscription not found with uuid ${subscriptionUuid}. Returning 404.`
+      );
+      return NextResponse.json(
+        { error: "Subscription not found." },
+        { status: 404 }
+      );
+    }
+
+    console.log(
+      `Updating subscription ${subscriptionUuid} with total stories ${totalStories}`
     );
+    const [subscription] = await SubscriptionsService.updateSubscription(
+      existingSubscription.id,
+      {
+        storiesLeft: existingSubscription.storiesLeft + totalStories,
+      }
+    );
+
+    console.log(`Updated subscription ${subscriptionUuid}`);
+    return NextResponse.json(subscription, { status: 200 });
+  } else {
+    try {
+      console.log(`Creating subscription with data ${JSON.stringify(body)}`);
+      const [subscription] = await SubscriptionsService.createSubscription({
+        userUuid,
+        interval,
+        totalStories,
+        storiesLeft: totalStories,
+        storeProductId,
+      });
+      console.log(
+        `Successfully created subscription with ID ${subscription.id}`
+      );
+      return NextResponse.json(subscription, { status: 201 });
+    } catch (error) {
+      console.error(`Error creating subscription: ${error}`);
+      return NextResponse.json(
+        { error: "Error creating subscription" },
+        { status: 500 }
+      );
+    }
   }
 };
 
