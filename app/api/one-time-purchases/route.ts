@@ -32,7 +32,14 @@ export const GET = async (req: NextRequest) => {
 export const POST = async (req: NextRequest) => {
   const body = await req.json();
 
-  const { userUuid, type, totalStories } = body;
+  const {
+    userUuid,
+    type,
+    totalStories,
+    storeProductId,
+    storeTransactionId,
+    storeOriginalTransactionId,
+  } = body;
 
   if (!userUuid || !type || !totalStories) {
     console.error("Error: All fields are required");
@@ -72,6 +79,9 @@ export const POST = async (req: NextRequest) => {
       type,
       totalStories,
       storiesLeft: totalStories,
+      storeProductId,
+      storeTransactionId,
+      storeOriginalTransactionId,
     });
     console.log(
       `Successfully created one-time purchase for user ${userUuid} with ${totalStories} stories`

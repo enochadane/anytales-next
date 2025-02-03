@@ -64,8 +64,15 @@ const validateSubscriptionFields = (
 export const POST = async (req: NextRequest) => {
   const body = await req.json();
 
-  const { userUuid, interval, totalStories, subscriptionUuid, storeProductId } =
-    body;
+  const {
+    userUuid,
+    interval,
+    totalStories,
+    subscriptionUuid,
+    storeProductId,
+    storeTransactionId,
+    storeOriginalTransactionId,
+  } = body;
 
   const validationErrors = validateSubscriptionFields(
     userUuid,
@@ -113,6 +120,8 @@ export const POST = async (req: NextRequest) => {
         totalStories,
         storiesLeft: totalStories,
         storeProductId,
+        storeTransactionId,
+        storeOriginalTransactionId,
       });
       console.log(
         `Successfully created subscription with ID ${subscription.id}`
