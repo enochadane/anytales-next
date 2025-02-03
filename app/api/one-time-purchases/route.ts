@@ -86,12 +86,9 @@ export const POST = async (req: NextRequest) => {
   }
 };
 
-export const PUT = async (
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) => {
-  const body = await req.json();
-  const { id } = params;
+export const PUT = async (req: NextRequest) => {
+  const { searchParams } = new URL(req.url);
+  const id = searchParams.get("id");
 
   if (!id) {
     console.error("Error: Purchase ID is required");
@@ -100,6 +97,8 @@ export const PUT = async (
       { status: 400 }
     );
   }
+
+  const body = await req.json();
 
   try {
     const [updatedPurchase] =

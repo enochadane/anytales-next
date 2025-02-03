@@ -128,11 +128,18 @@ export const POST = async (req: NextRequest) => {
   }
 };
 
-export const PUT = async (
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) => {
-  const id = params.id;
+export const PUT = async (req: NextRequest) => {
+  const { searchParams } = new URL(req.url);
+  const id = searchParams.get("id");
+
+  if (!id) {
+    console.error("Error: Subscription ID is required");
+    return NextResponse.json(
+      { error: "Subscription ID is required" },
+      { status: 400 }
+    );
+  }
+
   const body = await req.json();
 
   try {
