@@ -122,6 +122,7 @@ export const PUT = async (req: NextRequest) => {
   const body = await req.json();
   const {
     totalStories,
+    isActive,
     storeProductId,
     storeTransactionId,
     storeOriginalTransactionId,
@@ -145,6 +146,10 @@ export const PUT = async (req: NextRequest) => {
         `Updating subscription ${id} with total stories ${totalStories}`
       );
       updateData.storiesLeft = existingSubscription.storiesLeft + totalStories;
+    }
+
+    if (isActive !== undefined) {
+      updateData.isActive = isActive;
     }
 
     if (storeProductId) {
