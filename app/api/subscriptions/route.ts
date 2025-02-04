@@ -68,7 +68,6 @@ export const POST = async (req: NextRequest) => {
     userUuid,
     interval,
     totalStories,
-    subscriptionUuid,
     storeProductId,
     storeTransactionId,
     storeOriginalTransactionId,
@@ -86,57 +85,25 @@ export const POST = async (req: NextRequest) => {
     );
   }
 
-  if (subscriptionUuid) {
-    const [existingSubscription] =
-      await SubscriptionsService.getSubscriptionByUuid(subscriptionUuid);
-    if (!existingSubscription) {
-      console.log(
-        `Subscription not found with uuid ${subscriptionUuid}. Returning 404.`
-      );
-      return NextResponse.json(
-        { error: "Subscription not found." },
-        { status: 404 }
-      );
-    }
-
-    console.log(
-      `Updating subscription ${subscriptionUuid} with total stories ${totalStories}`
+  try {
+    console.log(`Creating subscription with data ${JSON.stringify(body)}`);
+    const [subscription] = await SubscriptionsService.createSubscription({
+      userUuid,
+      interval,
+      totalStories,
+      storiesLeft: totalStories,
+      storeProductId,
+      storeTransactionId,
+      storeOriginalTransactionId,
+    });
+    console.log(`Successfully created subscription with ID ${subscription.id}`);
+    return NextResponse.json(subscription, { status: 201 });
+  } catch (error) {
+    console.error(`Error creating subscription: ${error}`);
+    return NextResponse.json(
+      { error: "Error creating subscription" },
+      { status: 500 }
     );
-    const [subscription] = await SubscriptionsService.updateSubscription(
-      existingSubscription.id,
-      {
-        storiesLeft: existingSubscription.storiesLeft + totalStories,
-        storeProductId,
-        storeTransactionId,
-        storeOriginalTransactionId,
-      }
-    );
-
-    console.log(`Updated subscription ${subscriptionUuid}`);
-    return NextResponse.json(subscription, { status: 200 });
-  } else {
-    try {
-      console.log(`Creating subscription with data ${JSON.stringify(body)}`);
-      const [subscription] = await SubscriptionsService.createSubscription({
-        userUuid,
-        interval,
-        totalStories,
-        storiesLeft: totalStories,
-        storeProductId,
-        storeTransactionId,
-        storeOriginalTransactionId,
-      });
-      console.log(
-        `Successfully created subscription with ID ${subscription.id}`
-      );
-      return NextResponse.json(subscription, { status: 201 });
-    } catch (error) {
-      console.error(`Error creating subscription: ${error}`);
-      return NextResponse.json(
-        { error: "Error creating subscription" },
-        { status: 500 }
-      );
-    }
   }
 };
 
@@ -153,16 +120,52 @@ export const PUT = async (req: NextRequest) => {
   }
 
   const body = await req.json();
+  const {
+    totalStories,
+    storeProductId,
+    storeTransactionId,
+    storeOriginalTransactionId,
+  } = body;
 
   try {
-    console.log(
-      `Updating subscription with ID ${id} and data ${JSON.stringify(body)}`
-    );
+    const [existingSubscription] =
+      await SubscriptionsService.getSubscriptionByUuid(id);
+    if (!existingSubscription) {
+      console.log(`Subscription not found with uuid ${id}. Returning 404.`);
+      return NextResponse.json(
+        { error: "Subscription not found." },
+        { status: 404 }
+      );
+    }
+
+    const updateData: any = {};
+
+    if (totalStories) {
+      console.log(
+        `Updating subscription ${id} with total stories ${totalStories}`
+      );
+      updateData.storiesLeft = existingSubscription.storiesLeft + totalStories;
+    }
+
+    if (storeProductId) {
+      updateData.storeProductId = storeProductId;
+    }
+
+    if (storeTransactionId) {
+      updateData.storeTransactionId = storeTransactionId;
+    }
+
+    if (storeOriginalTransactionId) {
+      updateData.storeOriginalTransactionId = storeOriginalTransactionId;
+    }
+
+    console.log(`Updating subscription ${id}`);
     const [subscription] = await SubscriptionsService.updateSubscription(
       id,
-      body
+      updateData
     );
-    console.log(`Successfully updated subscription with ID ${id}`);
+
+    console.log(`Updated subscription ${id}`);
     return NextResponse.json(subscription, { status: 201 });
   } catch (error) {
     console.error(`Error updating subscription: ${error}`);
