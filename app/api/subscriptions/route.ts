@@ -106,6 +106,9 @@ export const POST = async (req: NextRequest) => {
       existingSubscription.id,
       {
         storiesLeft: existingSubscription.storiesLeft + totalStories,
+        storeProductId,
+        storeTransactionId,
+        storeOriginalTransactionId,
       }
     );
 
