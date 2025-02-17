@@ -4,10 +4,7 @@ import { db } from "@/db/index";
 
 class SubscriptionRepository {
   async getSubscriptionByUuid(uuid: string) {
-    return db
-      .select()
-      .from(Subscriptions)
-      .where(eq(Subscriptions.id, uuid));
+    return db.select().from(Subscriptions).where(eq(Subscriptions.id, uuid));
   }
 
   async getActiveSubscriptionByUser(userUuid: string) {
@@ -54,6 +51,33 @@ class SubscriptionRepository {
       (total: any, row: any) => total + (row.storiesLeft || 0),
       0
     );
+  }
+
+  async increaseStoriesLeft(
+    userUuid: string,
+    increment: number
+  ): Promise<void> {
+    const activeSubscription = await db
+      .select()
+      .from(Subscriptions)
+      .where(
+        and(
+          eq(Subscriptions.userUuid, userUuid),
+          eq(Subscriptions.isActive, true)
+        )
+      )
+      .limit(1);
+
+    if (!activeSubscription.length) {
+      throw new Error("No active subscription found to increase stories.");
+    }
+
+    const subscription = activeSubscription[0];
+
+    await db
+      .update(Subscriptions)
+      .set({ storiesLeft: subscription.storiesLeft + increment })
+      .where(eq(Subscriptions.id, subscription.id));
   }
 
   async reduceStoriesLeft(userUuid: string): Promise<void> {
