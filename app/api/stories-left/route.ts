@@ -36,13 +36,9 @@ export async function PUT(req: NextRequest) {
     const body = await req.json();
     const { userUuid, increment } = body;
 
-    if (
-      !userUuid ||
-      typeof increment !== "number" ||
-      ![-1, 1].includes(increment)
-    ) {
+    if (!userUuid || typeof increment !== "number") {
       return NextResponse.json(
-        { error: "Invalid input. Provide userUuid and increment (1 or -1)." },
+        { error: "Invalid input. Provide userUuid and increment (number)." },
         { status: 400 }
       );
     }
