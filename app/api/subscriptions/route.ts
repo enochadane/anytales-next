@@ -146,6 +146,7 @@ export const PUT = async (req: NextRequest) => {
         `Updating subscription ${id} with total stories ${totalStories}`
       );
       updateData.storiesLeft = existingSubscription.storiesLeft + totalStories;
+      updateData.totalStories = existingSubscription.totalStories + totalStories;
     }
 
     if (isActive !== undefined) {

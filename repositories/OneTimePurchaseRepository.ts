@@ -39,6 +39,28 @@ class OneTimePurchasesRepository {
     );
   }
 
+  async increaseStoriesLeft(
+    userUuid: string,
+    increment: number
+  ): Promise<void> {
+    const purchase = await db
+      .select()
+      .from(OneTimePurchases)
+      .where(eq(OneTimePurchases.userUuid, userUuid))
+      .limit(1);
+
+    if (!purchase.length) {
+      throw new Error("No one-time purchase found to increase stories.");
+    }
+
+    const oneTimePurchase = purchase[0];
+
+    await db
+      .update(OneTimePurchases)
+      .set({ storiesLeft: oneTimePurchase.storiesLeft + increment })
+      .where(eq(OneTimePurchases.id, oneTimePurchase.id));
+  }
+
   async reduceStoriesLeft(userUuid: string): Promise<void> {
     const purchase = await db
       .select()

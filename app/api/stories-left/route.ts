@@ -29,3 +29,34 @@ export async function GET(req: NextRequest) {
   }
 }
 
+export async function PUT(req: NextRequest) {
+  console.log("Received PUT request:", req.url);
+
+  try {
+    const body = await req.json();
+    const { userUuid, increment } = body;
+
+    if (
+      !userUuid ||
+      typeof increment !== "number" ||
+      ![-1, 1].includes(increment)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid input. Provide userUuid and increment (1 or -1)." },
+        { status: 400 }
+      );
+    }
+
+    console.log(`Updating storiesLeft for user ${userUuid} by ${increment}`);
+    await StoryService.updateStoriesLeft(userUuid, increment);
+
+    return NextResponse.json({ message: "Stories updated successfully." });
+  } catch (error) {
+    console.error("Error updating storiesLeft: ", error);
+    return NextResponse.json(
+      { error: "Error updating storiesLeft" },
+      { status: 500 }
+    );
+  }
+}
+

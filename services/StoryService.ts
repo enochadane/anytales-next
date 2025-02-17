@@ -21,6 +21,47 @@ class StoryService {
     }
   }
 
+  static async updateStoriesLeft(
+    userUuid: string,
+    increment: number
+  ): Promise<void> {
+    try {
+      const subscriptionStoriesLeft =
+        await this.subscriptionRepository.getStoriesLeftByUser(userUuid);
+      const oneTimePurchaseStoriesLeft =
+        await this.oneTimePurchaseRepository.getStoriesLeftByUser(userUuid);
+
+      if (increment > 0) {
+        if (subscriptionStoriesLeft > 0) {
+          await this.subscriptionRepository.increaseStoriesLeft(
+            userUuid,
+            increment
+          );
+        } else if (oneTimePurchaseStoriesLeft > 0) {
+          await this.oneTimePurchaseRepository.increaseStoriesLeft(
+            userUuid,
+            increment
+          );
+        } else {
+          throw new Error(
+            "No active subscription or one-time purchases to update."
+          );
+        }
+      } else {
+        if (subscriptionStoriesLeft > 0) {
+          await this.subscriptionRepository.reduceStoriesLeft(userUuid);
+        } else if (oneTimePurchaseStoriesLeft > 0) {
+          await this.oneTimePurchaseRepository.reduceStoriesLeft(userUuid);
+        } else {
+          throw new Error("No available stories left to deduct.");
+        }
+      }
+    } catch (error) {
+      console.error("Error updating storiesLeft: ", error);
+      throw error;
+    }
+  }
+
   static async deductStory(userUuid: string): Promise<void> {
     try {
       return this.storyRepository.deductStoryCount(userUuid);
