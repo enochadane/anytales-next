@@ -7,7 +7,12 @@ export const GET = async (req: NextRequest) => {
       ios: [
         {
           version: "1.0.0",
-          build: ["10", "12"],
+          build: ["60"],
+          isShowTopUpPlanSelectionInMySubscription: true,
+        },
+        {
+          version: "1.0.1",
+          build: ["61", "62"],
           isShowTopUpPlanSelectionInMySubscription: true,
         },
       ],
