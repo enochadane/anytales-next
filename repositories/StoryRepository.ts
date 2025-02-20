@@ -141,14 +141,7 @@ export class StoryRepository {
       .where(eq(Pages.imgUrl, generationId));
   };
 
-  addStory = async (
-    storyData: any,
-    pages: any,
-    errors: any,
-    userUuid?: any,
-    hasUsedFreeStory?: any,
-    hasUnlimitedAccess?: any
-  ) => {
+  addStory = async (storyData: any, pages: any, errors: any) => {
     let storyUuid = storyData["uuid"];
     if (!storyUuid) storyUuid = uuidv4();
     const result = await this.db.insert(Stories).values({
@@ -180,18 +173,6 @@ export class StoryRepository {
         createdAt: new Date(moment().toISOString()),
         updatedAt: new Date(moment().toISOString()),
       });
-    }
-
-    console.log("Story count check");
-    console.log(`Has Free Story: ${hasUsedFreeStory} - User UUID: ${userUuid}`);
-    if (userUuid && !hasUnlimitedAccess) {
-      if (!hasUsedFreeStory) {
-        console.log("Mark Free Story as Used");
-        await this.markFreeStoryAsUsed(userUuid);
-      } else {
-        console.log("Deduct Story Count");
-        await this.deductStoryCount(userUuid);
-      }
     }
 
     return storyUuid;
