@@ -152,21 +152,6 @@ export const POST = async (req: Request) => {
   const data = await req.json();
   console.log(`story/generate POST: ${JSON.stringify(data)}`);
 
-  const userUuid = data.userUuid;
-  let totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
-  const hasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
-  const hasUnlimitedAccess = await StoryService.hasUnlimitedAccess(userUuid);
-  if (!hasUsedFreeStory) {
-    totalStoriesLeft = 1;
-  }
-
-  if (totalStoriesLeft === 0 && !hasUnlimitedAccess) {
-    return NextResponse.json(
-      { message: "error", error: "No stories left." },
-      { status: 400 }
-    );
-  }
-
   const storyUuid = data.uuid;
 
   if (data.generateMode === "async") {
