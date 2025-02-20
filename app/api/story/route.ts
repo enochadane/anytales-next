@@ -57,13 +57,7 @@ export const PUT = async (req: Request) => {
     `UUID: ${userUuid} - Has Used Free Story: ${hasUsedFreeStory} - tS LEFT: ${totalStoriesLeft}`
   );
 
-  const storyUuid = await storyDB.addStory(
-    data.story,
-    data.pages,
-    data.errors,
-    userUuid,
-    hasUsedFreeStory
-  );
+  const storyUuid = await storyDB.addStory(data.story, data.pages, data.errors);
   return NextResponse.json(
     { message: "success", storyUuid: storyUuid },
     { status: 200 }

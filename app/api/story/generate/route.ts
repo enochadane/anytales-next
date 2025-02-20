@@ -334,14 +334,7 @@ export const POST = async (req: Request) => {
 
   const imagePromptResponses = await Promise.all(imageGenerationPromises);
   //console.log(generationIds);
-  await storyDB.addStory(
-    data,
-    pagesObjArr,
-    null,
-    userUuid,
-    hasUsedFreeStory,
-    hasUnlimitedAccess
-  );
+  await storyDB.addStory(data, pagesObjArr, null);
 
   return NextResponse.json(
     { message: "success", storyUuid: storyUuid },

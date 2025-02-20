@@ -43,17 +43,31 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    const hasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
     const hasUnlimitedAccess = await StoryService.hasUnlimitedAccess(userUuid);
+    if (hasUnlimitedAccess) {
+      return NextResponse.json(
+        { message: "Stories updated successfully." },
+        { status: 200 }
+      );
+    }
 
-    if (!hasUsedFreeStory || hasUnlimitedAccess) {
-      return NextResponse.json({ message: "Stories updated successfully." }, { status: 200 });
+    const hasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
+    if (!hasUsedFreeStory) {
+      console.log(`Marking user ${userUuid} as used free story`);
+      await StoryService.markFreeStoryAsUsed(userUuid);
+      return NextResponse.json(
+        { message: "Stories updated successfully." },
+        { status: 200 }
+      );
     }
 
     console.log(`Updating storiesLeft for user ${userUuid} by ${increment}`);
     await StoryService.updateStoriesLeft(userUuid, increment);
 
-    return NextResponse.json({ message: "Stories updated successfully." }, { status: 200 });
+    return NextResponse.json(
+      { message: "Stories updated successfully." },
+      { status: 200 }
+    );
   } catch (error) {
     console.error("Error updating storiesLeft: ", error);
     return NextResponse.json(
@@ -62,4 +76,3 @@ export async function PUT(req: NextRequest) {
     );
   }
 }
-
