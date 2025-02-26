@@ -39,6 +39,8 @@ export const POST = async (req: NextRequest) => {
     storeProductId,
     storeTransactionId,
     storeOriginalTransactionId,
+    expiryTimeMillis,
+    receipt,
   } = body;
 
   if (!userUuid || !type || !totalStories) {
@@ -82,6 +84,8 @@ export const POST = async (req: NextRequest) => {
       storeProductId,
       storeTransactionId,
       storeOriginalTransactionId,
+      expiryTimeMillis,
+      receipt,
     });
     console.log(
       `Successfully created one-time purchase for user ${userUuid} with ${totalStories} stories`
