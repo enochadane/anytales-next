@@ -71,6 +71,8 @@ export const POST = async (req: NextRequest) => {
     storeProductId,
     storeTransactionId,
     storeOriginalTransactionId,
+    expiryTimeMillis,
+    receipt,
   } = body;
 
   const validationErrors = validateSubscriptionFields(
@@ -95,6 +97,8 @@ export const POST = async (req: NextRequest) => {
       storeProductId,
       storeTransactionId,
       storeOriginalTransactionId,
+      expiryTimeMillis,
+      receipt,
     });
     console.log(`Successfully created subscription with ID ${subscription.id}`);
     return NextResponse.json(subscription, { status: 201 });
@@ -126,6 +130,8 @@ export const PUT = async (req: NextRequest) => {
     storeProductId,
     storeTransactionId,
     storeOriginalTransactionId,
+    expiryTimeMillis,
+    receipt,
   } = body;
 
   try {
@@ -146,7 +152,8 @@ export const PUT = async (req: NextRequest) => {
         `Updating subscription ${id} with total stories ${totalStories}`
       );
       updateData.storiesLeft = existingSubscription.storiesLeft + totalStories;
-      updateData.totalStories = existingSubscription.totalStories + totalStories;
+      updateData.totalStories =
+        existingSubscription.totalStories + totalStories;
     }
 
     if (isActive !== undefined) {
@@ -163,6 +170,14 @@ export const PUT = async (req: NextRequest) => {
 
     if (storeOriginalTransactionId) {
       updateData.storeOriginalTransactionId = storeOriginalTransactionId;
+    }
+
+    if (expiryTimeMillis) {
+      updateData.expiryTimeMillis = expiryTimeMillis;
+    }
+
+    if (receipt) {
+      updateData.receipt = receipt;
     }
 
     console.log(`Updating subscription ${id}`);

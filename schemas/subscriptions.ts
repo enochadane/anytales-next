@@ -6,6 +6,7 @@ import {
   varchar,
   boolean,
   pgEnum,
+  text,
 } from "drizzle-orm/pg-core";
 import { Users } from "@/schemas/users";
 
@@ -20,6 +21,8 @@ export const Subscriptions = pgTable("subscriptions", {
   storeProductId: varchar("store_product_id"),
   storeTransactionId: varchar("store_transaction_id"),
   storeOriginalTransactionId: varchar("store_original_transaction_id"),
+  expiryTimeMillis: varchar('expiry_time_millis'),
+  receipt: text('receipt'),
   interval: SubscriptionInterval("interval").notNull(),
   totalStories: integer("total_stories").notNull(),
   storiesLeft: integer("stories_left").notNull(),

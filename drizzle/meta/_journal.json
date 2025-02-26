@@ -43,6 +43,13 @@
       "when": 1738587837303,
       "tag": "0005_early_gideon",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1740554145758,
+      "tag": "0006_public_shard",
+      "breakpoints": true
     }
   ]
 }
