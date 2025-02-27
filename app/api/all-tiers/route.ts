@@ -6,6 +6,7 @@ import StoryService from "@/services/StoryService";
 export const GET = async (req: NextRequest) => {
   const { searchParams } = new URL(req.url);
   const userUuid = searchParams.get("userUuid");
+  const activeParam = searchParams.get("active");
 
   if (!userUuid) {
     console.error("Error: User UUID is required");
@@ -20,9 +21,19 @@ export const GET = async (req: NextRequest) => {
       userUuid
     );
 
-    const subscriptions = await SubscriptionsService.getActiveSubscriptions(
-      userUuid
-    );
+    let subscriptions;
+    if (activeParam === null) {
+      subscriptions = await SubscriptionsService.getActiveSubscriptions(
+        userUuid
+      );
+    } else {
+      const isActive = activeParam === "true";
+      subscriptions = isActive
+        ? await SubscriptionsService.getActiveSubscriptions(userUuid)
+        : await SubscriptionsService.getAllSubscriptions(userUuid).then(
+            (allSubs) => allSubs.filter((sub) => !sub.isActive)
+          );
+    }
 
     const totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
 
