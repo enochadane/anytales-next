@@ -22,6 +22,15 @@ class SubscriptionsService {
     }
   }
 
+  static async getAllSubscriptions(userUuid: string) {
+    try {
+      return this.subscriptionRepository.getAllSubscriptionsByUser(userUuid);
+    } catch (error) {
+      console.error("Error fetching all subscriptions: ", error);
+      throw error;
+    }
+  }
+
   static async createSubscription(subscriptionData: any) {
     try {
       return this.subscriptionRepository.createSubscription(subscriptionData);
@@ -42,3 +51,4 @@ class SubscriptionsService {
 }
 
 export default SubscriptionsService;
+

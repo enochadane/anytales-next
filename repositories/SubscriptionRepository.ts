@@ -19,6 +19,13 @@ class SubscriptionRepository {
       );
   }
 
+  async getAllSubscriptionsByUser(userUuid: string) {
+    return db
+      .select()
+      .from(Subscriptions)
+      .where(eq(Subscriptions.userUuid, userUuid));
+  }
+
   async createSubscription(subscriptionData: any) {
     return db.insert(Subscriptions).values(subscriptionData).returning();
   }
@@ -107,3 +114,4 @@ class SubscriptionRepository {
 }
 
 export default SubscriptionRepository;
+
