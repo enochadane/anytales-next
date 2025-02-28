@@ -6,7 +6,7 @@ import StoryService from "@/services/StoryService";
 export const GET = async (req: NextRequest) => {
   const { searchParams } = new URL(req.url);
   const userUuid = searchParams.get("userUuid");
-  const activeParam = searchParams.get("active");
+  const activeParam = searchParams.get("onlyActive");
 
   if (!userUuid) {
     console.error("Error: User UUID is required");
