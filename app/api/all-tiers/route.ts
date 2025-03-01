@@ -37,14 +37,14 @@ export const GET = async (req: NextRequest) => {
 
     const totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
 
-    const userHasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
+    const freeStoriesLeft = await StoryService.getFreeStoriesLeft(userUuid);
 
     return NextResponse.json({
       data: {
         purchases,
         subscriptions,
         totalStoriesLeft,
-        userHasUsedFreeStory,
+        freeStoriesLeft,
       },
     });
   } catch (error) {

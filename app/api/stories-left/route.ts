@@ -18,8 +18,14 @@ export async function GET(req: NextRequest) {
   try {
     console.log(`Fetching total stories left for user ${userUuid}`);
     const totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
-    console.log(`Total stories left for user ${userUuid}: ${totalStoriesLeft}`);
-    return NextResponse.json({ totalStoriesLeft }, { status: 200 });
+    const freeStoriesLeft = await StoryService.getFreeStoriesLeft(userUuid);
+    console.log(
+      `Total stories left for user ${userUuid}: ${totalStoriesLeft} - Free stories left: ${freeStoriesLeft}`
+    );
+    return NextResponse.json(
+      { totalStoriesLeft, freeStoriesLeft },
+      { status: 200 }
+    );
   } catch (error) {
     console.error("Error fetching total stories left: ", error);
     return NextResponse.json(
@@ -45,6 +51,15 @@ export async function PUT(req: NextRequest) {
 
     const hasUnlimitedAccess = await StoryService.hasUnlimitedAccess(userUuid);
     if (hasUnlimitedAccess) {
+      return NextResponse.json(
+        { message: "Stories updated successfully." },
+        { status: 200 }
+      );
+    }
+
+    const freeStoriesLeft = await StoryService.getFreeStoriesLeft(userUuid);
+    if (freeStoriesLeft > 0) {
+      await StoryService.reduceFreeStoriesLeft(userUuid);
       return NextResponse.json(
         { message: "Stories updated successfully." },
         { status: 200 }

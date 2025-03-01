@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "freeStoriesLeft" integer DEFAULT 3 NOT NULL;
