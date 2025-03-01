@@ -62,6 +62,15 @@ class StoryService {
     }
   }
 
+  static async reduceFreeStoriesLeft(userUuid: string): Promise<void> {
+    try {
+      return this.storyRepository.reduceFreeStoriesLeft(userUuid);
+    } catch (error) {
+      console.error("Error reducing free stories left: ", error);
+      throw error;
+    }
+  }
+
   static async deductStory(userUuid: string): Promise<void> {
     try {
       return this.storyRepository.deductStoryCount(userUuid);
@@ -76,6 +85,15 @@ class StoryService {
       return this.storyRepository.hasUsedFreeStory(userUuid);
     } catch (error) {
       console.error("Error checking free story usage: ", error);
+      throw error;
+    }
+  }
+
+  static async getFreeStoriesLeft(userUuid: string): Promise<number> {
+    try {
+      return this.storyRepository.getFreeStoriesLeft(userUuid);
+    } catch (error) {
+      console.error("Error getting free stories left: ", error);
       throw error;
     }
   }

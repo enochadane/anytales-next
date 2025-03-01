@@ -107,6 +107,25 @@ export class UserRepository {
     return result;
   };
 
+  reduceFreeStoriesLeft = async (uuid: string) => {
+    const user = await this.db
+      .select({ freeStoriesLeft: Users.freeStoriesLeft })
+      .from(Users)
+      .where(eq(Users.uuid, uuid))
+      .limit(1);
+
+    if (!user.length) {
+      throw new Error("User not found");
+    }
+
+    const currentCount = user[0].freeStoriesLeft;
+
+    await this.db
+      .update(Users)
+      .set({ freeStoriesLeft: currentCount - 1 })
+      .where(eq(Users.uuid, uuid));
+  };
+
   deleteUser = async (uuid: any) => {
     const result = await this.db.delete(Users).where(eq(Users.uuid, uuid));
   };

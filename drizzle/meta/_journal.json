@@ -50,6 +50,13 @@
       "when": 1740554145758,
       "tag": "0006_public_shard",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1740854568513,
+      "tag": "0007_shallow_mongu",
+      "breakpoints": true
     }
   ]
 }
