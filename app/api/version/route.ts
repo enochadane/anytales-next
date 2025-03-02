@@ -6,18 +6,13 @@ export const GET = async (req: NextRequest) => {
     {
       ios: [
         {
-          version: "1.0.1",
-          build: ["61"],
-          isShowTopUpPlanSelectionInMySubscription: false,
-        },
-        {
-          version: "1.0.2",
-          build: ["62", "63"],
-          isShowTopUpPlanSelectionInMySubscription: false,
-        },
-        {
           version: "1.0.3",
-          build: ["64", "65"],
+          build: ["67"],
+          isShowTopUpPlanSelectionInMySubscription: false,
+        },
+        {
+          version: "1.0.4",
+          build: ["68", "69"],
           isShowTopUpPlanSelectionInMySubscription: true,
         },
       ],
