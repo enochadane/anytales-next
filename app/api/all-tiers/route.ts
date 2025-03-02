@@ -45,6 +45,7 @@ export const GET = async (req: NextRequest) => {
         subscriptions,
         totalStoriesLeft,
         freeStoriesLeft,
+        freeStories: 3,
       },
     });
   } catch (error) {
