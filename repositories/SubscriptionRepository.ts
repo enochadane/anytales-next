@@ -7,23 +7,70 @@ class SubscriptionRepository {
     return db.select().from(Subscriptions).where(eq(Subscriptions.id, uuid));
   }
 
-  async getActiveSubscriptionByUser(userUuid: string) {
+  async getActiveSubscriptionByUser(
+    userUuid: string,
+    storeTransactionId?: string | null,
+    storeOriginalTransactionId?: string | null
+  ) {
+    const conditions = [
+      eq(Subscriptions.userUuid, userUuid),
+      eq(Subscriptions.isActive, true),
+    ];
+
+    if (storeTransactionId)
+      conditions.push(eq(Subscriptions.storeTransactionId, storeTransactionId));
+    if (storeOriginalTransactionId)
+      conditions.push(
+        eq(Subscriptions.storeOriginalTransactionId, storeOriginalTransactionId)
+      );
+
     return db
       .select()
       .from(Subscriptions)
-      .where(
-        and(
-          eq(Subscriptions.userUuid, userUuid),
-          eq(Subscriptions.isActive, true)
-        )
-      );
+      .where(and(...conditions));
   }
 
-  async getAllSubscriptionsByUser(userUuid: string) {
+  async getInactiveSubscriptionsByUser(
+    userUuid: string,
+    storeTransactionId?: string | null,
+    storeOriginalTransactionId?: string | null
+  ) {
+    const conditions = [
+      eq(Subscriptions.userUuid, userUuid),
+      eq(Subscriptions.isActive, false),
+    ];
+
+    if (storeTransactionId)
+      conditions.push(eq(Subscriptions.storeTransactionId, storeTransactionId));
+    if (storeOriginalTransactionId)
+      conditions.push(
+        eq(Subscriptions.storeOriginalTransactionId, storeOriginalTransactionId)
+      );
+
     return db
       .select()
       .from(Subscriptions)
-      .where(eq(Subscriptions.userUuid, userUuid));
+      .where(and(...conditions));
+  }
+
+  async getAllSubscriptionsByUser(
+    userUuid: string,
+    storeTransactionId?: string | null,
+    storeOriginalTransactionId?: string | null
+  ) {
+    const conditions = [eq(Subscriptions.userUuid, userUuid)];
+
+    if (storeTransactionId)
+      conditions.push(eq(Subscriptions.storeTransactionId, storeTransactionId));
+    if (storeOriginalTransactionId)
+      conditions.push(
+        eq(Subscriptions.storeOriginalTransactionId, storeOriginalTransactionId)
+      );
+
+    return db
+      .select()
+      .from(Subscriptions)
+      .where(and(...conditions));
   }
 
   async createSubscription(subscriptionData: any) {
@@ -114,4 +161,3 @@ class SubscriptionRepository {
 }
 
 export default SubscriptionRepository;
-
