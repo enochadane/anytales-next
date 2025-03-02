@@ -5,6 +5,21 @@ import { SubscriptionInterval } from "@/schemas/subscriptions";
 export const GET = async (req: NextRequest) => {
   const { searchParams } = new URL(req.url);
   const userUuid = searchParams.get("userUuid");
+  const storeTransactionId = searchParams.get("storeTransactionId");
+  const storeOriginalTransactionId = searchParams.get(
+    "storeOriginalTransactionId"
+  );
+
+  let isActive: boolean | null = null;
+  const isActiveParam = searchParams.get("active");
+
+  if (isActiveParam !== null) {
+    if (isActiveParam.toLowerCase() === "true") {
+      isActive = true;
+    } else if (isActiveParam.toLowerCase() === "false") {
+      isActive = false;
+    }
+  }
 
   if (!userUuid) {
     console.error("Error: User UUID is required");
@@ -15,18 +30,37 @@ export const GET = async (req: NextRequest) => {
   }
 
   try {
-    console.log(`Fetching active subscriptions for user ${userUuid}`);
-    const subscriptions = await SubscriptionsService.getActiveSubscriptions(
-      userUuid
-    );
-    console.log(
-      `Successfully fetched active subscriptions for user ${userUuid}`
-    );
+    let subscriptions;
+
+    if (isActive === true) {
+      console.log(`Fetching active subscriptions for user ${userUuid}`);
+      subscriptions = await SubscriptionsService.getActiveSubscriptions(
+        userUuid,
+        storeTransactionId,
+        storeOriginalTransactionId
+      );
+    } else if (isActive === false) {
+      console.log(`Fetching inactive subscriptions for user ${userUuid}`);
+      subscriptions = await SubscriptionsService.getInactiveSubscriptions(
+        userUuid,
+        storeTransactionId,
+        storeOriginalTransactionId
+      );
+    } else {
+      console.log(`Fetching all subscriptions for user ${userUuid}`);
+      subscriptions = await SubscriptionsService.getAllSubscriptions(
+        userUuid,
+        storeTransactionId,
+        storeOriginalTransactionId
+      );
+    }
+
+    console.log(`Successfully fetched subscriptions for user ${userUuid}`);
     return NextResponse.json(subscriptions);
   } catch (error) {
-    console.error(`Error fetching active subscriptions: ${error}`);
+    console.error(`Error fetching subscriptions: ${error}`);
     return NextResponse.json(
-      { error: "Error fetching active subscriptions" },
+      { error: "Error fetching subscriptions" },
       { status: 500 }
     );
   }

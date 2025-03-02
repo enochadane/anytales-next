@@ -1,5 +1,4 @@
 import SubscriptionRepository from "@/repositories/SubscriptionRepository";
-import { Subscriptions } from "@/schemas/subscriptions";
 
 class SubscriptionsService {
   static subscriptionRepository = new SubscriptionRepository();
@@ -13,18 +12,51 @@ class SubscriptionsService {
     }
   }
 
-  static async getActiveSubscriptions(userUuid: string) {
+  static async getActiveSubscriptions(
+    userUuid: string,
+    storeTransactionId?: string | null,
+    storeOriginalTransactionId?: string | null
+  ) {
     try {
-      return this.subscriptionRepository.getActiveSubscriptionByUser(userUuid);
+      return this.subscriptionRepository.getActiveSubscriptionByUser(
+        userUuid,
+        storeTransactionId,
+        storeOriginalTransactionId
+      );
     } catch (error) {
       console.error("Error fetching active subscription: ", error);
       throw error;
     }
   }
 
-  static async getAllSubscriptions(userUuid: string) {
+  static async getInactiveSubscriptions(
+    userUuid: string,
+    storeTransactionId?: string | null,
+    storeOriginalTransactionId?: string | null
+  ) {
     try {
-      return this.subscriptionRepository.getAllSubscriptionsByUser(userUuid);
+      return this.subscriptionRepository.getInactiveSubscriptionsByUser(
+        userUuid,
+        storeTransactionId,
+        storeOriginalTransactionId
+      );
+    } catch (error) {
+      console.error("Error fetching inactive subscriptions: ", error);
+      throw error;
+    }
+  }
+
+  static async getAllSubscriptions(
+    userUuid: string,
+    storeTransactionId?: string | null,
+    storeOriginalTransactionId?: string | null
+  ) {
+    try {
+      return this.subscriptionRepository.getAllSubscriptionsByUser(
+        userUuid,
+        storeTransactionId,
+        storeOriginalTransactionId
+      );
     } catch (error) {
       console.error("Error fetching all subscriptions: ", error);
       throw error;
@@ -51,4 +83,3 @@ class SubscriptionsService {
 }
 
 export default SubscriptionsService;
-
