@@ -13,7 +13,7 @@ export const GET = async (req: NextRequest) => {
         {
           version: "1.0.4",
           build: ["68", "69"],
-          isShowTopUpPlanSelectionInMySubscription: true,
+          isShowTopUpPlanSelectionInMySubscription: false,
         },
       ],
       android: [
