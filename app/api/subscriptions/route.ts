@@ -166,6 +166,7 @@ export const PUT = async (req: NextRequest) => {
     storeOriginalTransactionId,
     expiryTimeMillis,
     receipt,
+    interval,
   } = body;
 
   try {
@@ -212,6 +213,10 @@ export const PUT = async (req: NextRequest) => {
 
     if (receipt) {
       updateData.receipt = receipt;
+    }
+
+    if (interval) {
+      updateData.interval = interval;
     }
 
     console.log(`Updating subscription ${id}`);
