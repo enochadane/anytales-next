@@ -88,6 +88,17 @@ class SubscriptionRepository {
       .returning();
   }
 
+  async updateSubscriptionByStripeId(
+    stripeId: string,
+    updatedData: Partial<typeof Subscriptions>
+  ) {
+    return db
+      .update(Subscriptions)
+      .set(updatedData)
+      .where(eq(Subscriptions.storeProductId, stripeId))
+      .returning();
+  }
+
   async getStoriesLeftByUser(userUuid: string): Promise<number> {
     const result = await db
       .select({

@@ -57,6 +57,13 @@
       "when": 1740854568513,
       "tag": "0007_shallow_mongu",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1741604450853,
+      "tag": "0008_famous_shadowcat",
+      "breakpoints": true
     }
   ]
 }

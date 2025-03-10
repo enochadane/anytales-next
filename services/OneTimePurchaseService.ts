@@ -1,5 +1,4 @@
 import OneTimePurchaseRepository from "@/repositories/OneTimePurchaseRepository";
-import { OneTimePurchases } from "@/schemas/oneTimePurchases";
 
 class OneTimePurchasesService {
   static oneTimePurchaseRepository = new OneTimePurchaseRepository();

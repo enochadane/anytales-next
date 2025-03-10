@@ -80,6 +80,21 @@ class SubscriptionsService {
       throw error;
     }
   }
+
+  static async updateSubscriptionByStripeId(
+    userUuid: string,
+    updatedData: any
+  ) {
+    try {
+      return this.subscriptionRepository.updateSubscriptionByStripeId(
+        userUuid,
+        updatedData
+      );
+    } catch (error) {
+      console.error("Error updating subscription: ", error);
+      throw error;
+    }
+  }
 }
 
 export default SubscriptionsService;

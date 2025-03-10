@@ -29,6 +29,7 @@
     "openai": "^4.29.2",
     "react": "^18",
     "react-dom": "^18",
+    "stripe": "^17.7.0",
     "uuid": "^9.0.1"
   },
   "devDependencies": {
