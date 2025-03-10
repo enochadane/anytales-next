@@ -126,6 +126,13 @@ export class UserRepository {
       .where(eq(Users.uuid, uuid));
   };
 
+  async updateHasUnlimitedAccess(userUuid: string, value: boolean) {
+    return this.db
+      .update(Users)
+      .set({ hasUnlimitedAccess: value })
+      .where(eq(Users.uuid, userUuid));
+  }
+
   deleteUser = async (uuid: any) => {
     const result = await this.db.delete(Users).where(eq(Users.uuid, uuid));
   };
