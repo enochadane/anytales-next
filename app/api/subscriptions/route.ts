@@ -101,7 +101,8 @@ export const POST = async (req: NextRequest) => {
   const {
     userUuid,
     interval,
-    totalStories,
+    totalStories = 0,
+    isUnlimited = false,
     storeProductId,
     storeTransactionId,
     storeOriginalTransactionId,
@@ -128,6 +129,7 @@ export const POST = async (req: NextRequest) => {
       interval,
       totalStories,
       storiesLeft: totalStories,
+      isUnlimited,
       storeProductId,
       storeTransactionId,
       storeOriginalTransactionId,
@@ -161,6 +163,7 @@ export const PUT = async (req: NextRequest) => {
   const {
     totalStories,
     isActive,
+    isUnlimited,
     storeProductId,
     storeTransactionId,
     storeOriginalTransactionId,
@@ -217,6 +220,10 @@ export const PUT = async (req: NextRequest) => {
 
     if (interval) {
       updateData.interval = interval;
+    }
+
+    if (isUnlimited !== undefined) {
+      updateData.isUnlimited = isUnlimited;
     }
 
     console.log(`Updating subscription ${id}`);
