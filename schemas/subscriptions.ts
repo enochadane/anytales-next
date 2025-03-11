@@ -36,6 +36,7 @@ export const Subscriptions = pgTable(
     interval: SubscriptionInterval("interval").notNull(),
     totalStories: integer("total_stories").notNull(),
     storiesLeft: integer("stories_left").notNull(),
+    isUnlimited: boolean("is_unlimited").notNull().default(false),
     isActive: boolean("is_active").notNull().default(true),
     subscriptionOrigin: SubscriptionOrigin("subscription_origin"),
     createdAt: timestamp("created_at", {
