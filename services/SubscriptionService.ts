@@ -12,6 +12,23 @@ class SubscriptionsService {
     }
   }
 
+  static async getUnlimitedSubscriptionByUser(
+    userUuid: string,
+    isUnlimited: boolean,
+    interval: "weekly" | "monthly" | "yearly"
+  ) {
+    try {
+      return this.subscriptionRepository.getUnlimitedSubscriptionByUser(
+        userUuid,
+        isUnlimited,
+        interval
+      );
+    } catch (error) {
+      console.error("Error fetching unlimited subscription: ", error);
+      throw error;
+    }
+  }
+
   static async getActiveSubscriptions(
     userUuid: string,
     storeTransactionId?: string | null,
