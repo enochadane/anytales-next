@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import StoryService from "@/services/StoryService";
+import SubscriptionsService from "@/services/SubscriptionService";
 
 export async function GET(req: NextRequest) {
   console.log("Received GET request:", req.url);
@@ -60,6 +61,19 @@ export async function PUT(req: NextRequest) {
     const freeStoriesLeft = await StoryService.getFreeStoriesLeft(userUuid);
     if (freeStoriesLeft > 0) {
       await StoryService.reduceFreeStoriesLeft(userUuid);
+      return NextResponse.json(
+        { message: "Stories updated successfully." },
+        { status: 200 }
+      );
+    }
+
+    const [unlimitedSubscription] =
+      await SubscriptionsService.getUnlimitedSubscriptionByUser(
+        userUuid,
+        true,
+        "yearly"
+      );
+    if (unlimitedSubscription) {
       return NextResponse.json(
         { message: "Stories updated successfully." },
         { status: 200 }

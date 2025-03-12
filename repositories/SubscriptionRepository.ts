@@ -7,6 +7,23 @@ class SubscriptionRepository {
     return db.select().from(Subscriptions).where(eq(Subscriptions.id, uuid));
   }
 
+  async getUnlimitedSubscriptionByUser(
+    userUuid: string,
+    isUnlimited: boolean,
+    interval: "weekly" | "monthly" | "yearly"
+  ) {
+    return db
+      .select()
+      .from(Subscriptions)
+      .where(
+        and(
+          eq(Subscriptions.userUuid, userUuid),
+          eq(Subscriptions.isUnlimited, isUnlimited),
+          eq(Subscriptions.interval, interval)
+        )
+      );
+  }
+
   async getActiveSubscriptionByUser(
     userUuid: string,
     storeTransactionId?: string | null,
