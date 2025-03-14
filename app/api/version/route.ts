@@ -13,7 +13,7 @@ export const GET = async (req: NextRequest) => {
         {
           version: "1.0.6",
           build: ["72", "73"],
-          isShowTopUpPlanSelectionInMySubscription: true,
+          isShowTopUpPlanSelectionInMySubscription: false,
         },
       ],
       android: [
@@ -25,7 +25,7 @@ export const GET = async (req: NextRequest) => {
         {
           version: "1.0.2",
           build: ["17", "18"],
-          isShowTopUpPlanSelectionInMySubscription: true,
+          isShowTopUpPlanSelectionInMySubscription: false,
         },
       ],
     },
