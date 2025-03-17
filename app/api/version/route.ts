@@ -18,13 +18,13 @@ export const GET = async (req: NextRequest) => {
       ],
       android: [
         {
-          version: "1.0.2",
-          build: ["18"],
+          version: "1.0.3",
+          build: ["19"],
           isShowTopUpPlanSelectionInMySubscription: false,
         },
         {
-          version: "1.0.3",
-          build: ["19", "20"],
+          version: "1.0.4",
+          build: ["20", "21"],
           isShowTopUpPlanSelectionInMySubscription: true,
         },
       ],
