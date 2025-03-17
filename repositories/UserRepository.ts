@@ -99,14 +99,6 @@ export class UserRepository {
     return result;
   };
 
-  markFreeStoryAsUsed = async (uuid: string) => {
-    const result = await this.db
-      .update(Users)
-      .set({ hasUsedFreeStory: true })
-      .where(eq(Users.uuid, uuid));
-    return result;
-  };
-
   reduceFreeStoriesLeft = async (uuid: string) => {
     const user = await this.db
       .select({ freeStoriesLeft: Users.freeStoriesLeft })

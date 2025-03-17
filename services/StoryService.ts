@@ -80,29 +80,11 @@ class StoryService {
     }
   }
 
-  static async hasUsedFreeStory(userUuid: string): Promise<boolean> {
-    try {
-      return this.storyRepository.hasUsedFreeStory(userUuid);
-    } catch (error) {
-      console.error("Error checking free story usage: ", error);
-      throw error;
-    }
-  }
-
   static async getFreeStoriesLeft(userUuid: string): Promise<number> {
     try {
       return this.storyRepository.getFreeStoriesLeft(userUuid);
     } catch (error) {
       console.error("Error getting free stories left: ", error);
-      throw error;
-    }
-  }
-
-  static async markFreeStoryAsUsed(userUuid: string): Promise<void> {
-    try {
-      return this.storyRepository.markFreeStoryAsUsed(userUuid);
-    } catch (error) {
-      console.error("Error marking free story as used: ", error);
       throw error;
     }
   }

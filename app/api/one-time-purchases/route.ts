@@ -39,7 +39,7 @@ export const POST = async (req: NextRequest) => {
     storeProductId,
     storeTransactionId,
     storeOriginalTransactionId,
-    expiryTimeMillis,
+    purchaseOrigin,
     receipt,
   } = body;
 
@@ -84,7 +84,7 @@ export const POST = async (req: NextRequest) => {
       storeProductId,
       storeTransactionId,
       storeOriginalTransactionId,
-      expiryTimeMillis,
+      purchaseOrigin,
       receipt,
     });
     console.log(

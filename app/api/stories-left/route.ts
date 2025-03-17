@@ -80,16 +80,6 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    const hasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
-    if (!hasUsedFreeStory) {
-      console.log(`Marking user ${userUuid} as used free story`);
-      await StoryService.markFreeStoryAsUsed(userUuid);
-      return NextResponse.json(
-        { message: "Stories updated successfully." },
-        { status: 200 }
-      );
-    }
-
     console.log(`Updating storiesLeft for user ${userUuid} by ${increment}`);
     await StoryService.updateStoriesLeft(userUuid, increment);
 

@@ -7,7 +7,6 @@ const usersData = [
     phone: "1234567890",
     firstName: "John",
     lastName: "Doe",
-    hasUsedFreeStory: false,
   },
   {
     uuid: uuidv4(),
@@ -15,7 +14,6 @@ const usersData = [
     phone: "0987654321",
     firstName: "Jane",
     lastName: "Smith",
-    hasUsedFreeStory: false,
   },
   {
     uuid: uuidv4(),
@@ -23,7 +21,6 @@ const usersData = [
     phone: "0987654312",
     firstName: "Bob",
     lastName: "Johnson",
-    hasUsedFreeStory: false,
   },
 ];
 

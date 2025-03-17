@@ -304,21 +304,10 @@ export class StoryRepository {
       .where(eq(Stories.uuid, storyUuid));
   };
 
-  async hasUsedFreeStory(userUuid: string): Promise<boolean> {
-    const userRepository = new UserRepository();
-    const [user] = await userRepository.getUserByUuid(userUuid);
-    return user.hasUsedFreeStory;
-  }
-
   async getFreeStoriesLeft(userUuid: string): Promise<number> {
     const userRepository = new UserRepository();
     const [user] = await userRepository.getUserByUuid(userUuid);
     return user.freeStoriesLeft;
-  }
-
-  async markFreeStoryAsUsed(userUuid: string): Promise<void> {
-    const userRepository = new UserRepository();
-    await userRepository.markFreeStoryAsUsed(userUuid);
   }
 
   async reduceFreeStoriesLeft(userUuid: string): Promise<void> {

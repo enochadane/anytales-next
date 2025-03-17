@@ -73,17 +73,4 @@ describe("StoryService", () => {
       );
     });
   });
-
-  describe("hasUsedFreeStory", () => {
-    it("should return false for new users", async () => {
-      const hasUsed = await StoryService.hasUsedFreeStory(usersData[0].uuid);
-      expect(hasUsed).toBe(false);
-    });
-
-    it("should return true after marking free story as used", async () => {
-      await StoryService.markFreeStoryAsUsed(usersData[0].uuid);
-      const hasUsed = await StoryService.hasUsedFreeStory(usersData[0].uuid);
-      expect(hasUsed).toBe(true);
-    });
-  });
 });

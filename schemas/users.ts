@@ -17,7 +17,6 @@ export const Users = pgTable("users", {
   extraDetails: json("extraDetails"),
   profiles: json("profiles"),
   favorites: json("favorites"),
-  hasUsedFreeStory: boolean("hasUsedFreeStory").notNull().default(false),
   freeStoriesLeft: integer("freeStoriesLeft").notNull().default(3),
   hasUnlimitedAccess: boolean("hasUnlimitedAccess").notNull().default(false),
   createdAt: timestamp("createdAt", { precision: 6, withTimezone: true }),

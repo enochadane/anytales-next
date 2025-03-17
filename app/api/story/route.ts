@@ -47,16 +47,6 @@ export const PUT = async (req: Request) => {
   console.log(process.env);
   console.log(data);
 
-  const userUuid = data.story.userUuid;
-  let totalStoriesLeft = await StoryService.getTotalStoriesLeft(userUuid);
-  const hasUsedFreeStory = await StoryService.hasUsedFreeStory(userUuid);
-  if (!hasUsedFreeStory) {
-    totalStoriesLeft = 1;
-  }
-  console.log(
-    `UUID: ${userUuid} - Has Used Free Story: ${hasUsedFreeStory} - tS LEFT: ${totalStoriesLeft}`
-  );
-
   const storyUuid = await storyDB.addStory(data.story, data.pages, data.errors);
   return NextResponse.json(
     { message: "success", storyUuid: storyUuid },

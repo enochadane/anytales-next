@@ -25,12 +25,11 @@ export const OneTimePurchases = pgTable(
     storeProductId: varchar("store_product_id"),
     storeTransactionId: varchar("store_transaction_id"),
     storeOriginalTransactionId: varchar("store_original_transaction_id"),
-    expiryTimeMillis: varchar("expiry_time_millis"),
     receipt: text("receipt"),
     type: PurchaseType("type").notNull(),
     totalStories: integer("total_stories").notNull(),
     storiesLeft: integer("stories_left").notNull(),
-    subscriptionOrigin: SubscriptionOrigin("subscription_origin"),
+    purchaseOrigin: SubscriptionOrigin("purchase_origin"),
     createdAt: timestamp("created_at", {
       precision: 6,
       withTimezone: true,

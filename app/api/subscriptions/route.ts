@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import SubscriptionsService from "@/services/SubscriptionService";
-import { SubscriptionInterval } from "@/schemas/subscriptions";
+import {
+  SubscriptionInterval,
+  SubscriptionOrigin,
+} from "@/schemas/subscriptions";
 
 export const GET = async (req: NextRequest) => {
   const { searchParams } = new URL(req.url);
@@ -69,7 +72,8 @@ export const GET = async (req: NextRequest) => {
 const validateSubscriptionFields = (
   userUuid: string,
   interval: any,
-  totalStories: number
+  totalStories: number,
+  subscriptionOrigin: any
 ) => {
   const missingFields = [];
   if (!userUuid) missingFields.push("userUuid");
@@ -83,6 +87,17 @@ const validateSubscriptionFields = (
   if (!SubscriptionInterval.enumValues.includes(interval)) {
     return [
       `Invalid interval type. Allowed values: ${SubscriptionInterval.enumValues.join(
+        ", "
+      )}`,
+    ];
+  }
+
+  if (
+    subscriptionOrigin &&
+    !SubscriptionOrigin.enumValues.includes(subscriptionOrigin)
+  ) {
+    return [
+      `Invalid subscription origin. Allowed values: ${SubscriptionOrigin.enumValues.join(
         ", "
       )}`,
     ];
@@ -107,13 +122,15 @@ export const POST = async (req: NextRequest) => {
     storeTransactionId,
     storeOriginalTransactionId,
     expiryTimeMillis,
+    subscriptionOrigin,
     receipt,
   } = body;
 
   const validationErrors = validateSubscriptionFields(
     userUuid,
     interval,
-    totalStories
+    totalStories,
+    subscriptionOrigin
   );
   if (validationErrors.length > 0) {
     return NextResponse.json(
@@ -134,6 +151,7 @@ export const POST = async (req: NextRequest) => {
       storeTransactionId,
       storeOriginalTransactionId,
       expiryTimeMillis,
+      subscriptionOrigin,
       receipt,
     });
     console.log(`Successfully created subscription with ID ${subscription.id}`);
@@ -168,6 +186,7 @@ export const PUT = async (req: NextRequest) => {
     storeTransactionId,
     storeOriginalTransactionId,
     expiryTimeMillis,
+    subscriptionOrigin,
     receipt,
     interval,
   } = body;
@@ -212,6 +231,10 @@ export const PUT = async (req: NextRequest) => {
 
     if (expiryTimeMillis) {
       updateData.expiryTimeMillis = expiryTimeMillis;
+    }
+
+    if (subscriptionOrigin) {
+      updateData.subscriptionOrigin = subscriptionOrigin;
     }
 
     if (receipt) {
